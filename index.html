@@ -254,7 +254,12 @@ async function adminLogin(){
 }
 async function newPass(){if(!window.crypto||!crypto.subtle)return;await setPass("Escribe tu nueva contraseña (mínimo 6 caracteres):");}
 let ip=null;
-let appInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const IN_APP = ["standalone","fullscreen","minimal-ui","window-controls-overlay"].some(m=>{try{return window.matchMedia("(display-mode: "+m+")").matches;}catch(e){return false;}})
+  || window.navigator.standalone === true
+  || (document.referrer||"").indexOf("android-app://")===0
+  || /;\s*wv\)/i.test(navigator.userAgent)
+  || /Version\/4\.0 .*Chrome/i.test(navigator.userAgent);
+let appInstalled = IN_APP;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;if(!dv&&!bo&&!ed&&!pe&&!pm)render();});
 window.addEventListener("appinstalled",()=>{ip=null;appInstalled=true;render();});
 if("serviceWorker" in navigator&&!window.claude&&/^https?:/.test(location.protocol))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
