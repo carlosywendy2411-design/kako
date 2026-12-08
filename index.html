@@ -408,7 +408,8 @@ document.addEventListener("click",e=>{
     if(d2&&u2){const im=new Image();im.src=u2;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(gi!==+D.g)return;d2.style.backgroundImage="url('"+u2+"')";d2.dataset.n=gi;});}
     document.querySelectorAll("#dm .gt").forEach((e,n)=>e.classList.toggle("on",n===gi));}
   else if(D.a==="inst"){
-    if(ip){
+    if(/Android/i.test(navigator.userAgent)&&!window.claude){const ak=document.createElement("a");ak.href="ElianArt.apk";ak.download="ElianArt.apk";document.body.appendChild(ak);ak.click();ak.remove();}
+    else if(ip){
       const promptEvent=ip;ip=null;
       promptEvent.prompt();
       promptEvent.userChoice.then(choice=>{
