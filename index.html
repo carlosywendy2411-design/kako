@@ -24,6 +24,17 @@ header{text-align:center;padding:48px 20px 24px;background:linear-gradient(180de
 header h1{font-size:clamp(34px,7vw,60px);color:var(--rose);font-weight:700;letter-spacing:.5px}
 header p{margin:6px auto 0;color:var(--mut);max-width:520px}
 .logo{display:block;margin:0 auto;width:min(380px,82vw);height:auto}
+.logo-wrap{position:relative;display:inline-block}
+.santa-hat{position:absolute;top:-22px;right:-14px;font-size:clamp(34px,7vw,52px);transform:rotate(18deg);pointer-events:none;z-index:2;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.xmas-lights{display:flex;justify-content:space-around;align-items:center;gap:8px;max-width:1200px;margin:0 auto 12px;padding:6px 12px;pointer-events:none;user-select:none}
+.xmas-lights i{display:block;width:10px;height:14px;border-radius:50%;position:relative;animation:bulbBlink 1.6s ease-in-out infinite alternate}
+.xmas-lights i::before{content:"";position:absolute;top:-5px;left:2px;width:6px;height:5px;background:#2a1b22;border-radius:2px}
+.xmas-lights i:nth-child(4n+1){background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;animation-delay:0s}
+.xmas-lights i:nth-child(4n+2){background:#ffd166;box-shadow:0 0 10px #ffd166;animation-delay:.4s}
+.xmas-lights i:nth-child(4n+3){background:#4ea8de;box-shadow:0 0 10px #4ea8de;animation-delay:.8s}
+.xmas-lights i:nth-child(4n){background:#80ed99;box-shadow:0 0 10px #80ed99;animation-delay:1.2s}
+@keyframes bulbBlink{0%{opacity:.22;filter:brightness(.6)}100%{opacity:1;filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.xmas-lights i{animation:none;opacity:1}}
 .pay{max-width:720px;margin:0 auto 40px;padding:24px 16px;text-align:center}.pay h2{font-size:34px;color:var(--rose)}.pay p{color:var(--mut);margin:0 0 14px}.paybox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;text-align:left;margin-bottom:16px}.paybox small{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.paybox b{font-size:18px;word-break:break-all}
 .fall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 .fall span{position:absolute;top:0;left:var(--l);font-size:var(--s);opacity:.6;animation:fall var(--d) linear var(--y) infinite;will-change:transform}
@@ -99,6 +110,17 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .mod label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 </style></head><body>
+  <header>
+  <div class="xmas-lights" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="orn">✦ ✦ ✦</div>
+  <div class="logo-wrap">
+    <span class="santa-hat" aria-hidden="true">🎅</span>
+    <h1><img class="logo" src="media/logo.png" alt="Elian Art’s - Rosas Eternas &amp; Detalles"></h1>
+  </div>
+  <p>${esc(S.cfg.tag)}</p>
+</header>
 <div class="fall" aria-hidden="true"><span style="--l:3%;--s:20px;--d:16s;--y:-2s">❄️</span><span style="--l:11%;--s:28px;--d:21s;--y:-12s">🌹</span><span style="--l:20%;--s:22px;--d:18s;--y:-7s">❄️</span><span style="--l:30%;--s:30px;--d:23s;--y:-16s">🎄</span><span style="--l:39%;--s:18px;--d:15s;--y:-4s">❄️</span><span style="--l:48%;--s:26px;--d:20s;--y:-10s">🌹</span><span style="--l:57%;--s:20px;--d:17s;--y:-14s">⭐</span><span style="--l:66%;--s:30px;--d:24s;--y:-1s">❄️</span><span style="--l:75%;--s:22px;--d:19s;--y:-9s">❄️</span><span style="--l:83%;--s:26px;--d:22s;--y:-18s">🎄</span><span style="--l:91%;--s:18px;--d:16s;--y:-6s">❄️</span><span style="--l:97%;--s:24px;--d:20s;--y:-13s">🌹</span></div>
 <div id="app"></div>
 <div id="dlg"></div>
