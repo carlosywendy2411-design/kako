@@ -119,11 +119,11 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 .pinfo{color:var(--mut);font-size:13px}
 /* ===== Navidad: gorro + guirnaldas ===== */
 header{position:relative;padding-top:74px}
-.logow{position:relative;display:block;width:min(380px,82vw);margin:0 auto;--hx:-3%;--hy:-18%;--hw:30%}
+.logow{position:relative;display:block;width:min(380px,82vw);margin:0 auto;--hx:35%;--hy:-10%;--hw:30%;--ha:-6deg}
 .logow .logo{width:100%}
-.hat{position:absolute;left:var(--hx);top:var(--hy);width:var(--hw);height:auto;overflow:visible;pointer-events:none;transform-origin:18% 92%;animation:hatsway 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px #0007)}
+.hat{position:absolute;left:var(--hx);top:var(--hy);width:var(--hw);height:auto;overflow:visible;pointer-events:none;transform:rotate(var(--ha));transform-origin:48% 78%;animation:hatsway 3.6s ease-in-out infinite;filter:drop-shadow(0 4px 6px #0007)}
 .hat .pom{transform-box:fill-box;transform-origin:center;animation:pom 1.7s ease-in-out infinite}
-@keyframes hatsway{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(-8deg) translateY(-2px)}}
+@keyframes hatsway{0%,100%{transform:rotate(var(--ha))}50%{transform:rotate(calc(var(--ha) + 3deg))}}
 @keyframes pom{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}
 .garl{position:absolute;top:0;left:0;right:0;height:50px;display:flex;overflow:hidden;pointer-events:none;z-index:4}
 .garl i{flex:0 0 84px;height:50px;--k1:#ff4d6d;--k2:#ffd166;--k3:#6ee7ff}
@@ -141,7 +141,7 @@ header{position:relative;padding-top:74px}
 .garl{animation:garin .9s ease both}
 @keyframes garin{from{transform:translateY(-100%)}to{transform:none}}
 .build{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){.hat,.hat .pom,.garl,.garl .bl{animation:none!important}.hat{transform:rotate(-12deg)}}
+@media (prefers-reduced-motion:reduce){.hat,.hat .pom,.garl,.garl .bl{animation:none!important}.hat{transform:rotate(var(--ha))}}
 /* ===== Notificación bonita de producto nuevo ===== */
 .nt{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;margin:0 auto;width:min(440px,calc(100vw - 20px));z-index:70;display:flex;gap:12px;align-items:center;padding:12px 42px 15px 12px;border-radius:18px;background:linear-gradient(135deg,#3d2233,#2a1b22);border:1px solid var(--gold);box-shadow:0 14px 36px #000b,0 0 26px #e07a9855;overflow:hidden;animation:ntin .6s cubic-bezier(.2,.9,.3,1.2)}
 .nt.out{animation:ntout .3s ease forwards}
@@ -198,12 +198,57 @@ function render(){
   <main>${(!appInstalled||canBell())?`<div class="build">${!appInstalled?`<button class="btn o" data-a="inst">📲 Instalar la app</button>`:""}${canBell()?`<button class="btn o" data-a="bell">🔔 Avisarme de novedades</button>`:""}</div>`:""}<div class="tools"><input id="q" placeholder="Buscar productos…" value="${esc(q)}">
   <nav class="cats" aria-label="Categorías"><button class="chip ${cat?"":"on"}" data-c="">Todos <span class="n">${S.items.length}</span></button>${cats.map(c=>`<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)} <span class="n">${S.items.filter(i=>i.cat===c).length}</span></button>`).join("")}</nav></div>
   <div class="grid" id="grid"></div><div class="pager" id="pager"></div></main><footer>© Elian Art’s${own&&!edit?` · <button class="lk" data-a="al">🔒 Administrador</button>`:""}</footer>${ed?form():""}${pm?payForm():""}<div id="dm">${dv?detail():""}</div><div id="sv"></div><div id="bl">${bo?builder():""}</div>`;
-  grid();
+  grid();hatInit();
 }
 /* ===== Gorro y guirnaldas ===== */
 const HAT=`<svg class="hat" viewBox="0 0 120 100" aria-hidden="true"><path d="M10 74C12 42 36 14 74 14c18 0 28 12 26 28-1 10 2 22 8 32z" fill="#d62839"/><path d="M10 74C12 42 36 14 74 14c-22 10-34 34-36 60z" fill="#f0525f" opacity=".55"/><rect x="2" y="66" width="112" height="24" rx="12" fill="#fff"/><rect x="2" y="66" width="112" height="24" rx="12" fill="none" stroke="#e6dce1" stroke-width="2"/><g class="pom"><circle cx="102" cy="44" r="12" fill="#fff"/><circle cx="99" cy="41" r="5" fill="#f1ebee"/></g></svg>`;
 const GSEG=`<svg viewBox="0 0 84 50" aria-hidden="true"><path class="w" d="M-2 5Q42 40 86 5"/><path class="w2" d="M-2 5Q42 40 86 5"/><g class="bl k1 d1"><rect x="13.6" y="17" width="4" height="4" rx="1" fill="#c9a24d"/><circle cx="15.6" cy="25" r="4.5"/></g><g class="bl k2 d2"><rect x="40" y="23.5" width="4" height="4" rx="1" fill="#c9a24d"/><circle cx="42" cy="31.5" r="4.5"/></g><g class="bl k3 d3"><rect x="66.4" y="17" width="4" height="4" rx="1" fill="#c9a24d"/><circle cx="68.4" cy="25" r="4.5"/></g></svg>`;
 const GARL=`<div class="garl" aria-hidden="true">${Array.from({length:24},()=>`<i>${GSEG}</i>`).join("")}</div>`;
+
+/* ===== El gorro se ajusta solo al contorno del logo (como si lo llevara puesto) ===== */
+let logoC=null,logoSrc="";
+function logoTop(im){
+  if(logoC&&logoSrc===im.currentSrc)return logoC.r;
+  const nw=im.naturalWidth,nh=im.naturalHeight;if(!nw||!nh)return null;
+  const sc=Math.min(1,240/nw),cw=Math.max(8,Math.round(nw*sc)),ch=Math.max(8,Math.round(nh*sc));
+  let r=null;
+  try{
+    const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;
+    const cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(im,0,0,cw,ch);
+    const d=cx.getImageData(0,0,cw,ch).data,px=(x,y)=>{const i=(y*cw+x)*4;return [d[i],d[i+1],d[i+2],d[i+3]];};
+    const cs=[px(0,0),px(cw-1,0),px(0,ch-1),px(cw-1,ch-1)],transp=cs.every(c=>c[3]<30);
+    const bg=[0,1,2].map(k=>cs.reduce((a,c)=>a+c[k],0)/4);
+    const fg=(x,y)=>{const c=px(x,y);if(c[3]<50)return false;return transp||(Math.abs(c[0]-bg[0])+Math.abs(c[1]-bg[1])+Math.abs(c[2]-bg[2]))>90;};
+    const top=new Array(cw).fill(ch);let any=false;
+    for(let x=0;x<cw;x++)for(let y=0;y<ch;y++)if(fg(x,y)){top[x]=y;any=true;break;}
+    if(any)r={top,cw,ch};
+  }catch(e){r=null;}
+  logoC={r};logoSrc=im.currentSrc;return r;
+}
+function fitHat(){
+  const w=document.querySelector(".logow"),im=w&&w.querySelector(".logo");if(!w||!im)return;
+  const W=im.clientWidth||w.clientWidth;if(!W)return;
+  const hw=W*0.30,hh=hw*100/120;let cxp=W*0.5,topY=(im.clientHeight||W)*0.04,ang=-6;
+  const t=logoTop(im);
+  if(t){
+    const {top,cw,ch}=t,k=Math.max(2,Math.round(cw*0.05)),
+      avg=(a,b)=>{let s=0,n=0;for(let x=Math.max(0,a);x<=Math.min(cw-1,b);x++){if(top[x]<ch){s+=top[x];n++;}}return n?s/n:null;},
+      mn=(a,b)=>{let m=ch;for(let x=Math.max(0,a);x<=Math.min(cw-1,b);x++)m=Math.min(m,top[x]);return m;};
+    let bx=Math.round(cw*0.5),bv=1e9;
+    for(let x=Math.round(cw*0.18);x<=Math.round(cw*0.82);x++){let v=0,n=0;for(let j=x-k;j<=x+k;j++){v+=(j>=0&&j<cw)?top[j]:ch;n++;}v/=n;if(v<bv){bv=v;bx=x;}}
+    const l=avg(bx-4*k,bx-2*k),r=avg(bx+2*k,bx+4*k),sl=(l!=null&&r!=null)?(r-l)/(6*k):0;
+    ang=Math.max(-16,Math.min(6,Math.atan(sl)*180/Math.PI*0.4-8));
+    const f=W/cw;cxp=bx*f;topY=mn(bx-k,bx+k)*f;
+  }
+  const left=cxp-hw*0.483,tp=topY-hh*0.03-hh*0.78;
+  w.style.setProperty("--hw",hw+"px");w.style.setProperty("--hx",left+"px");w.style.setProperty("--hy",tp+"px");w.style.setProperty("--ha",ang.toFixed(1)+"deg");
+  w.style.marginTop=Math.max(0,Math.ceil(-tp)+6)+"px";
+}
+function hatInit(){
+  const im=document.querySelector(".logow .logo");if(!im)return;
+  if(im.complete&&im.naturalWidth)fitHat();else{im.addEventListener("load",fitHat,{once:true});}
+}
+let hatT=0;window.addEventListener("resize",()=>{clearTimeout(hatT);hatT=setTimeout(fitHat,120);});
 /* ===== Botón atrás: cierra la capa abierta en vez de salir de la app ===== */
 const ovs=[];
 function ovOpen(n){try{history.pushState({ov:n},"");ovs.push(n);}catch(e){}}
@@ -216,18 +261,31 @@ function seenGet(){try{return JSON.parse(localStorage.getItem("ea_seen")||"null"
 function seenSet(a){try{localStorage.setItem("ea_seen",JSON.stringify(a));}catch(e){}}
 function markSeen(id){const s=seenGet()||[];if(!s.includes(id)){s.push(id);seenSet(s);}}
 let ntT=0;
+
+/* ===== Sonido de aviso ===== */
+let au=null;
+function audioUnlock(){try{if(!au){const A=window.AudioContext||window.webkitAudioContext;if(A)au=new A();}if(au&&au.state==="suspended")au.resume();}catch(e){}}
+["pointerdown","touchstart","keydown"].forEach(t=>document.addEventListener(t,audioUnlock,{passive:true}));
+function ding(){
+  try{audioUnlock();if(!au||au.state!=="running")return;const t0=au.currentTime;
+    [[880,0],[1174.7,.13],[1568,.27],[2093,.42]].forEach(([f,o])=>{
+      const g=au.createGain(),s=au.createOscillator();s.type="sine";s.frequency.value=f;s.connect(g);g.connect(au.destination);
+      g.gain.setValueAtTime(.0001,t0+o);g.gain.exponentialRampToValueAtTime(.28,t0+o+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+o+.9);
+      s.start(t0+o);s.stop(t0+o+.95);});
+  }catch(e){}
+}
 function hideToast(){clearTimeout(ntT);const e=document.querySelector("#nt .nt");if(e){e.classList.add("out");setTimeout(()=>{if(e.isConnected)e.remove();},320);}}
 function toast(o){
   const el=$("#nt");if(!el)return;clearTimeout(ntT);
   el.innerHTML=`<div class="nt" role="status"><div class="nti" ${o.img?`style="background-image:url('${esc(o.img)}')"`:""}>${o.img?"":"🌹"}</div><div class="ntb"><small>${esc(o.title)}</small><b>${esc(o.name||"")}</b><span>${esc(o.body||"")}</span>${o.id?`<em>Ver ahora ›</em>`:""}</div>${o.id?`<span class="ntg" data-a="nopen" data-n="${esc(o.id)}"></span>`:""}<button class="ntx" data-a="ncl" aria-label="Cerrar">✕</button><i class="ntp"></i></div>`;
   ntT=setTimeout(hideToast,9000);
-  try{if(navigator.vibrate)navigator.vibrate([80,40,80]);}catch(e){}
+  ding();try{if(navigator.vibrate)navigator.vibrate([80,40,80]);}catch(e){}
 }
 async function sysNotify(title,body,img,id){
   try{
     if(!("Notification" in window)||Notification.permission!=="granted")return;
     const abs=u=>{try{return new URL(u,location.href).href;}catch(e){return u;}};
-    const o={body,icon:img?abs(img):abs("./icons/icon-192.png"),badge:abs("./icons/icon-192.png"),tag:"ea-nuevo",renotify:true,vibrate:[120,60,120],data:{id}};
+    const o={body,icon:img?abs(img):abs("./icons/icon-192.png"),badge:abs("./icons/icon-192.png"),tag:"ea-nuevo",renotify:true,silent:false,vibrate:[120,60,120],data:{id}};
     if(img)o.image=abs(img);
     const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
     if(reg&&reg.showNotification){await reg.showNotification(title,o);return;}
@@ -241,29 +299,67 @@ function announce(fresh){
   if(document.visibilityState==="visible")toast({img:f.img,title,name:f.name,body,id:f.id});
   else sysNotify(title,f.name+(n>1?" y "+(n-1)+" más":"")+pr+" 🌹",f.img,f.id);
 }
+const RXD=/<script id="data" type="application\/json">([\s\S]*?)<\/script>/;
+let apiPause=0;
+function ghRepo(){
+  const g=S.cfg&&S.cfg.gh;if(g&&g.o&&g.r)return g;
+  const h=location.hostname;
+  if(/\.github\.io$/.test(h)){const o=h.split(".")[0],seg=location.pathname.split("/")[1],fn=location.pathname.split("/").pop();return {o,r:seg&&seg.indexOf(".")<0?seg:o+".github.io",p:fn.indexOf(".")>0?fn:"index.html"};}
+  return null;
+}
+/* Lee primero desde GitHub (disponible al instante, sin esperar los 1-2 min de la página); si no se puede, usa la página. */
+async function fetchData(){
+  const g=ghRepo();
+  if(g&&Date.now()>apiPause){
+    try{
+      const r=await fetch("https://api.github.com/repos/"+g.o+"/"+g.r+"/contents/"+g.p.split("/").map(encodeURIComponent).join("/"),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-cache"});
+      if(r.ok){const m=(await r.text()).match(RXD);if(m)return {d:JSON.parse(m[1]),g};}
+      else apiPause=Date.now()+(r.status===404?3600000:600000);
+    }catch(e){}
+  }
+  try{
+    const r=await fetch(location.href.split("#")[0].split("?")[0]+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)return null;
+    const m=(await r.text()).match(RXD);if(!m)return null;
+    return {d:JSON.parse(m[1]),g:null};
+  }catch(e){return null;}
+}
+function rawMedia(g,it){
+  const f=u=>/^media\//.test(u||"")?"https://raw.githubusercontent.com/"+g.o+"/"+g.r+"/HEAD/"+u:u;
+  it.img=f(it.img);it.imgs=(it.imgs||[]).map(f);if(it.vid)it.vid=f(it.vid);
+}
 async function checkNew(){
   if(window.claude||edit||dirty||!/^https?:/.test(location.protocol))return;
-  let d;
-  try{
-    const r=await fetch(location.href.split("#")[0].split("?")[0]+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)return;
-    const m=(await r.text()).match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);if(!m)return;
-    d=JSON.parse(m[1]);
-  }catch(e){return;}
-  if(!d||!Array.isArray(d.items))return;
+  const got=await fetchData();if(!got)return;
+  const d=got.d;if(!d||!Array.isArray(d.items))return;
   const seen=seenGet(),ids=d.items.map(x=>x.id);
-  if(!seen){seenSet(ids);return;}
+  if(!seen){seenSet(ids);syncMeta();return;}
   const fresh=d.items.filter(x=>x.ok&&!seen.includes(x.id));
   if(!fresh.length)return;
-  seenSet([...new Set([...seen,...ids])]);
+  seenSet([...new Set([...seen,...ids])]);syncMeta();
+  if(got.g&&!own)fresh.forEach(it=>rawMedia(got.g,it));
   S.items=d.items;if(d.parts)S.parts=d.parts;
-  if(!dv&&!bo&&!ed&&!pm&&!pe)render();else if($("#grid"))grid();
+  if(!dv&&!bo&&!ed&&!pm&&!pe)render();else if($(".grid")||$("#grid"))grid();
   announce(fresh);
+}
+/* Para la app cerrada (Chrome/Android instalada): el navegador revisa novedades por su cuenta de vez en cuando */
+function syncMeta(){
+  try{const g=ghRepo();if(!g||!navigator.serviceWorker)return;
+    navigator.serviceWorker.ready.then(r=>{if(r.active)r.active.postMessage({type:"ea-meta",meta:{gh:g,seen:seenGet()||[]}});}).catch(()=>{});}catch(e){}
+}
+async function regPeriodic(){
+  try{if(window.claude||!("Notification" in window)||Notification.permission!=="granted"||!navigator.serviceWorker)return;
+    const r=await navigator.serviceWorker.ready;if(!r.periodicSync)return;
+    const st=await navigator.permissions.query({name:"periodic-background-sync"});
+    if(st.state==="granted")await r.periodicSync.register("ea-nuevos",{minInterval:3600000});
+  }catch(e){}
 }
 function startNotifs(){
   if(window.claude||!/^https?:/.test(location.protocol))return;
   if(!seenGet())seenSet(S.items.map(x=>x.id));
-  setTimeout(checkNew,2500);setInterval(checkNew,60000);
+  setTimeout(checkNew,1500);setInterval(checkNew,20000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNew();});
+  window.addEventListener("online",checkNew);
+  syncMeta();regPeriodic();
 }
 let pg=0;
 const perPage=()=>{try{return window.matchMedia("(max-width:620px)").matches?8:12;}catch(e){return 12;}};
@@ -363,7 +459,7 @@ async function ghPublish(html){
     if((p.status===409||p.status===422)&&k===0)continue;
     chk(p);if(!p.ok){let gm="";try{gm=(await p.json()).message||"";}catch(e){}throw new Error("GitHub rechazó el guardado ("+p.status+"). "+gm);}
     dirty=false;const sp=document.querySelector(".adm span");if(sp)sp.textContent="Modo administrador · guardado en GitHub";
-    say("Guardado en GitHub. Los cambios se verán en la página en 1 o 2 minutos.");
+    say("Guardado. Quienes tengan la app abierta verán el producto nuevo en unos segundos; la página web tarda 1 o 2 minutos en actualizarse.");
     return;
   }
   throw new Error("GitHub rechazó el guardado. Intenta de nuevo.");
@@ -533,6 +629,7 @@ async function doPublish(){
   if(!window.claude){try{await ghMedia();}catch(e){say((e&&e.message)||"No se pudieron subir los archivos.");return;}}
   const c=document.documentElement.cloneNode(true);
   c.querySelector("#app").innerHTML="";c.classList.remove("inapp");c.querySelector("#dlg").innerHTML="";c.querySelector("#nt").innerHTML="";
+  if(!window.claude){const g=ghGet();if(g&&g.o&&g.r)S.cfg.gh={o:g.o,r:g.r,p:g.p||"index.html"};}
   c.querySelector("#data").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
   try{await art.publish("<!doctype html>\n"+c.outerHTML);}catch(e){if(e&&e.code!=="conflict")say((e&&e.message)||"No se pudo publicar.");}
 }
@@ -575,7 +672,7 @@ document.addEventListener("click",e=>{
   else if(D.a==="bx"){ovClose("bld");}
   else if(D.a==="bf"){bcat=D.n||"";$("#bl").innerHTML=builder();bupd();}
   else if(D.a==="bp"||D.a==="bn"){cart[D.n]=Math.max(0,(cart[D.n]||0)+(D.a==="bp"?1:-1));const qe=document.getElementById("q-"+D.n);if(qe)qe.textContent=cart[D.n];bupd();}
-  else if(D.a==="bell"){Notification.requestPermission().then(p=>{render();if(p==="granted")toast({title:"Avisos activados",name:"¡Listo! 🔔",body:"Te avisaremos cuando subamos un producto nuevo."});else say("No se activaron los avisos. Puedes habilitarlos en los ajustes del navegador.");}).catch(()=>{});}
+  else if(D.a==="bell"){Notification.requestPermission().then(p=>{render();if(p==="granted"){syncMeta();regPeriodic();toast({title:"Avisos activados",name:"¡Listo! 🔔",body:"Te avisaremos con sonido cuando subamos un producto nuevo."});}else say("No se activaron los avisos. Puedes habilitarlos en los ajustes del navegador.");}).catch(()=>{});}
   else if(D.a==="ncl"){hideToast();}
   else if(D.a==="nopen"){hideToast();q="";cat="";pg=0;dv=D.n;dp=false;gi=0;if(!ovs.includes("det"))ovOpen("det");$("#dm").className="first";$("#dm").innerHTML=detail();}
   else if(D.a==="sf"){shareFoto();}
