@@ -17,7 +17,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B1B1A;--ink:#f3e6ea;--mut:#b99aa5;--rose:#e07a98;--gold:#d3b06a;--card:#2a1b22;--line:#42303a}}
 html,body{margin:0;background-color:#2B1B1A !important;color:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b1b1a;--ink:#f3e6ea;--mut:#b99aa5;--rose:#e07a98;--gold:#d3b06a;--card:#2a1b22;--line:#42303a}}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}img,video{max-width:100%}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Jost,system-ui,sans-serif}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
 header{text-align:center;padding:48px 20px 24px;background:linear-gradient(180deg,color-mix(in srgb,var(--rose) 14%,var(--bg)),var(--bg))}
@@ -99,14 +99,14 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .mod label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 .build{text-align:center;margin:4px 0 8px}
-.tools{display:flex;flex-direction:column;align-items:center;gap:14px;margin:16px 0 22px}
+.tools{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:14px;margin:16px 0 22px;width:100%;min-width:0}
 #q{max-width:380px;text-align:center}
-.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;min-width:0}
 .chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;padding:7px 14px}
 .chip .n{font-size:11px;min-width:20px;text-align:center;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--mut)}
 .chip.on .n{background:#fff3;color:#fff}
 @media (max-width:760px){
-  .tools{align-items:stretch}#q{max-width:none}
+  .tools{align-items:stretch}#q{max-width:none}.cats{max-width:none}
   .cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   .cats::-webkit-scrollbar{display:none}.chip{scroll-snap-align:start;flex:0 0 auto}
 }
