@@ -111,16 +111,12 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 </style></head><body>
 </div>
-  <h1>
+<h1>
   <div class="logo-wrap">
     <svg class="santa-hat" viewBox="0 0 120 100" aria-hidden="true">
-      <!-- Cuerpo rojo del gorro -->
       <path d="M22 72 C24 30, 62 12, 98 34 C86 38, 76 48, 74 68 Z" fill="#c81d25"/>
-      <!-- Sombra sutil del gorro -->
       <path d="M52 24 C70 20, 86 26, 98 34 C84 36, 72 42, 64 52 C60 40, 56 30, 52 24 Z" fill="#a0141b"/>
-      <!-- Borde blanco afelpado -->
       <rect x="14" y="65" width="66" height="18" rx="9" fill="#ffffff" stroke="#ecdcd8" stroke-width="2"/>
-      <!-- Pompón blanco -->
       <circle cx="101" cy="36" r="11" fill="#ffffff" stroke="#ecdcd8" stroke-width="2"/>
     </svg>
     <img class="logo" src="media/logo.png" alt="Elian Art’s - Rosas Eternas &amp; Detalles">
@@ -129,27 +125,34 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 <style>
 .logo-wrap{
   position:relative;
-  display:inline-block;
+  display:block;
+  width:min(380px,82vw);
   margin:0 auto;
+}
+.logo-wrap .logo{
+  width:100%;
+  height:auto;
+  display:block;
 }
 .santa-hat{
   position:absolute;
-  top:-32px;
-  left:10px;
-  width:68px;
+  top:-62px;
+  left:50%;
+  width:120px;
   height:auto;
-  transform-origin:45px 75px;
-  animation:hatSwing 2.4s ease-in-out infinite;
+  transform-box:fill-box;
+  transform-origin:42% 82%;
+  animation:hatSwing 2.2s ease-in-out infinite;
   pointer-events:none;
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.22));
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));
   z-index:2;
 }
 @keyframes hatSwing{
-  0%,100%{transform:rotate(-16deg)}
-  50%{transform:rotate(12deg)}
+  0%,100%{transform:translateX(-45%) rotate(-15deg)}
+  50%{transform:translateX(-45%) rotate(15deg)}
 }
 @media (prefers-reduced-motion:reduce){
-  .santa-hat{animation:none}
+  .santa-hat{animation:none;transform:translateX(-45%)}
 }
 </style>
 <div class="fall" aria-hidden="true"><span style="--l:3%;--s:20px;--d:16s;--y:-2s">❄️</span><span style="--l:11%;--s:28px;--d:21s;--y:-12s">🌹</span><span style="--l:20%;--s:22px;--d:18s;--y:-7s">❄️</span><span style="--l:30%;--s:30px;--d:23s;--y:-16s">🎄</span><span style="--l:39%;--s:18px;--d:15s;--y:-4s">❄️</span><span style="--l:48%;--s:26px;--d:20s;--y:-10s">🌹</span><span style="--l:57%;--s:20px;--d:17s;--y:-14s">⭐</span><span style="--l:66%;--s:30px;--d:24s;--y:-1s">❄️</span><span style="--l:75%;--s:22px;--d:19s;--y:-9s">❄️</span><span style="--l:83%;--s:26px;--d:22s;--y:-18s">🎄</span><span style="--l:91%;--s:18px;--d:16s;--y:-6s">❄️</span><span style="--l:97%;--s:24px;--d:20s;--y:-13s">🌹</span></div>
