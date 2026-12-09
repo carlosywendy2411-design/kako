@@ -117,18 +117,63 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
 .pb:disabled{opacity:.35;cursor:default}
 .pdots{color:var(--mut);padding:0 4px}
 .pinfo{color:var(--mut);font-size:13px}
+/* ===== Navidad: gorro + guirnaldas ===== */
+header{position:relative;padding-top:74px}
+.logow{position:relative;display:block;width:min(380px,82vw);margin:0 auto;--hx:-3%;--hy:-18%;--hw:30%}
+.logow .logo{width:100%}
+.hat{position:absolute;left:var(--hx);top:var(--hy);width:var(--hw);height:auto;overflow:visible;pointer-events:none;transform-origin:18% 92%;animation:hatsway 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px #0007)}
+.hat .pom{transform-box:fill-box;transform-origin:center;animation:pom 1.7s ease-in-out infinite}
+@keyframes hatsway{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(-8deg) translateY(-2px)}}
+@keyframes pom{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}
+.garl{position:absolute;top:0;left:0;right:0;height:50px;display:flex;overflow:hidden;pointer-events:none;z-index:4}
+.garl i{flex:0 0 84px;height:50px;--k1:#ff4d6d;--k2:#ffd166;--k3:#6ee7ff}
+.garl i:nth-child(even){--k1:#ffd166;--k2:#6ee7ff;--k3:#ff4d6d}
+.garl i:nth-child(3n){--k1:#7cff8a}
+.garl svg{width:84px;height:50px;display:block;overflow:visible}
+.garl .w{fill:none;stroke:#1f6b44;stroke-width:6;stroke-linecap:round}
+.garl .w2{fill:none;stroke:#6fdc92;stroke-width:2;stroke-dasharray:1 4;stroke-linecap:round}
+.garl .bl{animation:twk 1.8s ease-in-out infinite}
+.garl .d2{animation-delay:-.6s}.garl .d3{animation-delay:-1.2s}
+.garl .k1 circle{fill:var(--k1);filter:drop-shadow(0 0 4px var(--k1))}
+.garl .k2 circle{fill:var(--k2);filter:drop-shadow(0 0 4px var(--k2))}
+.garl .k3 circle{fill:var(--k3);filter:drop-shadow(0 0 4px var(--k3))}
+@keyframes twk{0%,100%{opacity:1}50%{opacity:.28}}
+.garl{animation:garin .9s ease both}
+@keyframes garin{from{transform:translateY(-100%)}to{transform:none}}
+.build{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.hat,.hat .pom,.garl,.garl .bl{animation:none!important}.hat{transform:rotate(-12deg)}}
+/* ===== Notificación bonita de producto nuevo ===== */
+.nt{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;margin:0 auto;width:min(440px,calc(100vw - 20px));z-index:70;display:flex;gap:12px;align-items:center;padding:12px 42px 15px 12px;border-radius:18px;background:linear-gradient(135deg,#3d2233,#2a1b22);border:1px solid var(--gold);box-shadow:0 14px 36px #000b,0 0 26px #e07a9855;overflow:hidden;animation:ntin .6s cubic-bezier(.2,.9,.3,1.2)}
+.nt.out{animation:ntout .3s ease forwards}
+.nt::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff26 50%,transparent 70%);transform:translateX(-100%);animation:ntsh 2.2s .6s ease-in-out 2;pointer-events:none}
+.nti{flex:0 0 62px;height:62px;border-radius:14px;background:linear-gradient(135deg,#e9b5c3,#9e2a4a) center/cover;display:grid;place-items:center;font-size:28px;border:2px solid var(--gold);animation:ntpop 1.8s ease-in-out infinite}
+.ntb{display:grid;gap:1px;min-width:0}
+.ntb small{color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-size:10.5px}
+.ntb b{font:700 21px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--rose);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntb span{color:var(--ink);font-size:13px;opacity:.85}
+.ntb em{font-style:normal;color:var(--gold);font-size:12.5px;margin-top:2px}
+.ntx{position:absolute;top:6px;right:6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:#ffffff1f;color:var(--ink);cursor:pointer}
+.ntg{position:absolute;inset:0;cursor:pointer}
+.ntp{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold));animation:ntbar 9s linear forwards}
+@keyframes ntin{from{opacity:0;transform:translateY(-130%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes ntout{to{opacity:0;transform:translateY(-130%)}}
+@keyframes ntsh{to{transform:translateX(100%)}}
+@keyframes ntpop{0%,100%{transform:scale(1)}50%{transform:scale(1.07) rotate(-3deg)}}
+@keyframes ntbar{from{width:100%}to{width:0}}
+@media (prefers-reduced-motion:reduce){.nt,.nt::before,.nti{animation:none!important}}
 
 </style></head><body>
 <div class="fall" aria-hidden="true"><span style="--l:3%;--s:20px;--d:16s;--y:-2s">❄️</span><span style="--l:11%;--s:28px;--d:21s;--y:-12s">🌹</span><span style="--l:20%;--s:22px;--d:18s;--y:-7s">❄️</span><span style="--l:30%;--s:30px;--d:23s;--y:-16s">🎄</span><span style="--l:39%;--s:18px;--d:15s;--y:-4s">❄️</span><span style="--l:48%;--s:26px;--d:20s;--y:-10s">🌹</span><span style="--l:57%;--s:20px;--d:17s;--y:-14s">⭐</span><span style="--l:66%;--s:30px;--d:24s;--y:-1s">❄️</span><span style="--l:75%;--s:22px;--d:19s;--y:-9s">❄️</span><span style="--l:83%;--s:26px;--d:22s;--y:-18s">🎄</span><span style="--l:91%;--s:18px;--d:16s;--y:-6s">❄️</span><span style="--l:97%;--s:24px;--d:20s;--y:-13s">🌹</span></div>
 <div id="app"></div>
 <div id="dlg"></div>
 <div id="sbar"></div>
+<div id="nt"></div>
 <script id="data" type="application/json">{"cfg":{"wa":"593997925023","tag":"Flores que nunca se marchitan, detalles que se quedan para siempre","pay":{"bank":"Banco Pichincha","type":"Ahorros","num":"2213211340","name":"Wendy Verónica Santana Cedeño","id":"0940502750"},"ph":"5dd6b4ed540583c05b1bf1229061f22aafa8e34aede5c01ebac2fd39e8c9234f"},"items":[{"id":"p1796607407673","name":"Ramo sol de rosas","price":11,"cat":"Girasoles","desc":"incluye 1 girasol + 3 rosas eternas, color a tu elección, foto o dedicatoria","img":"media/p1796607407673-mxcluiqf0.jpg","ok":true,"imgs":[],"vid":"media/p1796607407673-mxclul0g1.mp4"},{"id":"p1796605910258","name":"Ramo de rosas con girasol","price":18,"cat":"Girasoles","desc":"incluye 8 rosas + 1 girasol \ncinta personalizada \nfoto o dedicatoria \nadicional corona, precio extra.","img":"media/p1796605910258-mxcl3ftg0.jpg","ok":true,"imgs":["media/p1796605910258-mxcl3ipd1.jpg","media/p1796605910258-mxcl3tyi0.jpg"],"vid":"media/p1796605910258-mxcl3v151.mp4"},{"id":"p1796605425102","name":"Ramo de 12 girasoles","price":35,"cat":"Girasoles","desc":"incluye 12 girasoles del color que desee con luces hada y cinta personalizada y birrete opcional","img":"media/p1796605425102-mxckquzf0.jpg","ok":true,"imgs":[],"vid":"media/p1796605425102-mxckqxtn1.mp4"},{"id":"p1796605201914","name":"Ramo de 7 girasoles","price":23,"cat":"Girasoles","desc":"7 girasoles + cinta personalizada \nmariposa + dedicatoria o foto \nadicional corona, precio extra.","img":"media/p1796605201914-mxckgwf70.jpg","ok":true,"imgs":["media/p1796605201914-mxckgxwj1.jpg","media/p1796605201914-mxckgzhj2.jpg"]},{"id":"p1796604917142","name":"Ramo de 3 girasoles","price":15,"cat":"Girasoles","desc":"3 girasoles +mariposa + dedicatoria o foto","img":"media/p1796604917142-mxckbsgy0.jpg","ok":true,"imgs":[]},{"id":"p1796604788131","name":"Girasol indvidual","price":4,"cat":"Girasoles","desc":"girasol en el color que desee, opcional foto o dedicatoria","img":"media/p1796604788131-mxck68re0.jpg","ok":true,"imgs":["media/p1796604788131-mxck6b711.jpg","media/p1796604788131-mxck6cu22.jpg"]},{"id":"p1796604114092","name":"Ramo con peluche","price":20,"cat":"Ramos con peluche","desc":"incluye un peluche + 2 rosas + 2 carritos hotwheels + dedicatoria o foto","img":"media/p1796604114092-mxcjtgp20.jpg","ok":true,"imgs":[],"vid":"media/p1796604114092-mxcjtj9a1.mp4"},{"id":"p1796603893248","name":"RAMO CON BOMBONES","price":13.5,"cat":"Ramos","desc":"incluye 5 rosas + 3 chocolates bon a bon y cinta personalizada, foto o dedicatoria","img":"media/p1796603893248-mxcjmdat0.jpg","ok":true,"imgs":[],"vid":"media/p1796603893248-mxcjmfu21.mp4"},{"id":"p1796603448545","name":"ramo con bombones","price":20,"cat":"Ramos","desc":"incluye 8 rosas + 10 bombones bon a bon y dedicatoria o foto+ cinta personalizada","img":"media/p1796603448545-mxcji4yk0.jpg","ok":true,"imgs":[],"vid":"media/p1796603448545-mxcji7vw1.mp4"},{"id":"p1796602885486","name":"ramo para caballero","price":25,"cat":"Ramos con gorra","desc":"incluye 8 rosas mas gorra \n4 dorales de dulce \nopcional foto o dedicatoria","img":"media/p1796602885486-mxcj3dml0.jpg","ok":true,"imgs":["media/p1796602885486-mxcj3g8g1.jpg"],"vid":"media/p1796602885486-mxcj3hk72.mp4"},{"id":"p1796602709194","name":"ramo para hombre","price":13,"cat":"Ramos con gorra","desc":"incluye una gorra mas 3 rosas\nopcional foto o dedicatoria","img":"media/p1796602709194-mxcix3p80.jpg","ok":true,"imgs":[],"vid":"media/p1796602709194-mxcix60v1.mp4"},{"id":"p1796602299913","name":"ramo personalizado para caballero","price":16,"cat":"Ramos con gorra","desc":"incluye 4 rosas mas gorra y cinta personalizadas y fotos","img":"media/p1796602299913-mxcisgz90.jpg","ok":true,"imgs":[],"vid":"media/p1796602299913-mxcixtnh0.mp4"},{"id":"p1796517802234","name":"Ramo personalizado","price":16,"cat":"Ramos con gorra","desc":"incluye una gorra y 5 rosas, el color es opcional.\nincluye fotos","img":"media/p1796517802234-mxb4jxog0.jpg","ok":true,"imgs":[],"vid":"media/p1796517802234-mxb4k0r61.mp4"},{"id":"p1796517613341","name":"Ramo de fuego","price":20,"cat":"Ramos","desc":"incluye 9 rosas mas la cajita en forma de corazón o redonda con la parte de encima que se puede quemar y dentro meter chocolates o cadenas o algo pequeño","img":"media/p1796517613341-mxb490y50.jpg","ok":true,"imgs":[],"vid":"media/p1796517613341-mxb493l31.mp4"},{"id":"p1796516824163","name":"Ramo buchon de 50 rosas en forma de corazon","price":65,"cat":"Ramos","desc":"INCLUYE:\nCORONA\nLUCES HADA \n3 O 4 MARIPOSAS \nCINTA PERSONALIZADA","img":"media/p1796516824163-mxb3wicd0.jpg","ok":true,"imgs":[],"vid":"media/p1796516824163-mxb3wkym1.mp4"},{"id":"p1796515857879","name":"Ramo de 25 rosas","price":35,"cat":"Ramos","desc":"INCLUYE:\nCORONA \n3 MARIPOSAS\nFOTO O DEDICATORIA\nCINTA PERSONALIZADA","img":"media/p1796515857879-mxb3hnc30.jpg","ok":true,"imgs":["media/p1796515857879-mxb3hq3c1.jpg"],"vid":"media/p1796515857879-mxb3hrjv2.mp4"},{"id":"p1796514248662","name":"Ramo de 20 rosas","price":26,"cat":"Ramos","desc":"Incluye 20 rosas, color a tu elección\ncinta personalizada \nmariposas  \nadicional la corona, precio extra.","img":"media/p1796514248662-0.jpg","ok":true,"imgs":[],"vid":"media/p1796514248662-mxb30ngz0.mp4"},{"id":"p1796512755568","name":"Ramo de 15 rosas","price":21,"cat":"Ramos","desc":"incluye 15 rosas y se personaliza de cualquier temática\ncinta personalizada, mariposas \nadicional corona, precio extra.","img":"media/p1796512755568-0.jpg","ok":true,"imgs":["media/p1796512755568-1.jpg","media/p1796512755568-2.jpg","media/p1796512755568-3.jpg","media/p1796512755568-4.jpg","media/p1796512755568-5.jpg"],"vid":"media/p1796512755568-v.mp4"},{"id":"p1796510583310","name":"Ramo de 12 rosas","price":17.5,"cat":"Ramos","desc":"un lindo detalle para graduación o cualquier evento social, incluye 12 rosas del color que desee , cinta personalizada y foto o dedicatoria","img":"media/p1796510583310-0.jpg","ok":true,"imgs":["media/p1796510583310-1.jpg","media/p1796510583310-0.jpg","media/p1796510583310-3.jpg","media/p1796510583310-4.jpg"],"vid":"media/p1796510583310-v.mp4"},{"id":"p1796509802026","name":"Ramo de 10 rosas","price":15.5,"cat":"Ramos","desc":"un lindo detalle para cualquier evento social, incluye 10 rosas del color que desee , cinta personalizada y foto o dedicatoria","img":"media/p1796509802026-0.jpg","ok":true,"imgs":["media/p1796509802026-1.jpg","media/p1796509802026-2.jpg","media/p1796509802026-3.jpg","media/p1796509802026-4.jpg","media/p1796509802026-5.jpg","media/p1796509802026-6.jpg","media/p1796509802026-7.jpg","media/p1796509802026-8.jpg","media/p1796509802026-9.jpg"],"vid":"media/p1796509802026-v.mp4"},{"id":"p1796508916290","name":"Ramo de 7 rosas","price":12.5,"cat":"Ramos","desc":"INCLUYE:\n7 ROSAS (COLOR A TU ELECCIÓN)\nLISTÓN CON FRASE\nFOTO O DEDICATORIA","img":"media/p1796508916290-0.jpg","ok":true,"imgs":["media/p1796508916290-1.jpg","media/p1796508916290-2.jpg","media/p1796508916290-3.jpg","media/p1796508916290-4.jpg","media/p1796508916290-5.jpg","media/p1796508916290-6.jpg"],"vid":"media/p1796508916290-v.mp4"},{"id":"p1796316804297","name":"Ramo de 6 rosas","price":11.5,"cat":"Ramos","desc":"un lindo detalle para cualquier evento social, incluye 6 rosas del color que desee , cinta personalizada y foto o dedicatoria","img":"media/p1796316804297-0.jpg","ok":true,"imgs":["media/p1796316804297-1.jpg","media/p1796316804297-2.jpg","media/p1796316804297-3.jpg","media/p1796316804297-4.jpg"],"vid":"media/p1796316804297-v.mp4"},{"id":"p1796316375684","name":"Ramo de 5 rosas","price":10,"cat":"Ramos","desc":"INCLUYE:\n5 ROSAS (COLOR A TU ELECCIÓN)\nLISTÓN CON FRASE\nFOTO O DEDICATORIA","img":"media/p1796316375684-0.jpg","ok":true,"imgs":["media/p1796316375684-1.jpg","media/p1796316375684-2.jpg","media/p1796316375684-3.jpg","media/p1796316375684-4.jpg","media/p1796316375684-5.jpg","media/p1796316375684-6.jpg","media/p1796316375684-7.jpg","media/p1796316375684-8.jpg","media/p1796316375684-9.jpg"],"vid":"media/p1796316375684-v.mp4"},{"id":"p1796314156518","name":"Ramo de 4 rosas","price":8,"cat":"Ramos","desc":"INCLUYE:\n4 ROSAS (COLOR A TU ELECCIÓN)\nFOTO O DEDICATORIA","img":"media/p1796314156518-0.jpg","ok":true,"imgs":["media/p1796314156518-1.jpg","media/p1796314156518-2.jpg","media/p1796314156518-3.jpg"]},{"id":"p1796312650691","name":"Ramo de 3 rosas","price":6.5,"cat":"Ramos","desc":"INCLUYE:\n3ROSAS (COLOR A TU ELECCIÓN)\nFOTO O DEDICATORIA","img":"media/p1796312650691-0.jpg","ok":true,"imgs":["media/p1796312650691-1.jpg","media/p1796312650691-2.jpg","media/p1796312650691-3.jpg","media/p1796312650691-4.jpg","media/p1796312650691-5.jpg","media/p1796312650691-6.jpg","media/p1796312650691-7.jpg","media/p1796312650691-8.jpg"],"vid":"media/p1796312650691-v.mp4"},{"id":"p1793996930910","name":"Ramo de dos rosas","price":5,"cat":"Ramos","desc":"Incluye dos rosas (color a tu elección) mas dedicatoria o foto","img":"media/p1793996930910-0.jpg","ok":true,"imgs":["media/p1793996930910-1.jpg"]},{"id":"p1793995776951","name":"Rosa individual","price":3.5,"cat":"Ramos","desc":"Regala un detalle único y lleno de elegancia: bouquet con rosa artesanal, detalles dorados, mariposa y personalizado con su nombre. Un recuerdo hermoso para celebrar este momento tan especial.","img":"media/p1793995776951-0.jpg","ok":true,"imgs":["media/p1793995776951-1.jpg","media/p1793995776951-2.jpg","media/p1793995776951-3.jpg","media/p1793995776951-4.jpg","media/p1793995776951-5.jpg"]},{"id":"p1793827898753","name":"Caja con portaretrato🖼️","price":12,"cat":"Cajas de regalo","desc":"✨ Caja sorpresa personalizada: Llena de tus fotos favoritas, frases especiales y detalles únicos para enamorar. ¡Haz que su día sea inolvidable! 💖📲","img":"media/p1793827898753-0.jpg","ok":true,"imgs":[],"vid":"media/p1793827898753-v.mp4"},{"id":"p1","name":"Cajita girasol 🌻","price":15,"cat":"Girasoles","desc":"6 girasoles+ cajita de madera+ dedicatoria","img":"media/p1-mxb43w8s0.jpg","ok":true,"imgs":["media/p1-mxchmvmp0.jpg"]},{"id":"p2","name":"Caja cumpleañera","price":13,"cat":"Girasoles","desc":"Incluye 1 girasol(color a elección)+ dulces+ globo con frase personalizada","img":"media/p2-mxchlue30.jpg","ok":true,"imgs":["media/p2-mxchlwvl1.jpg","media/p2-mxchlydm2.jpg"],"vid":"media/p2-mxchlzno3.mp4"},{"id":"p3","name":"Ramo de maquillaje","price":15,"cat":"Ramos","desc":"Maquillaje + envoltura","img":"media/p3-mxchpimt0.jpg","ok":true,"imgs":[],"vid":"media/p3-mxchpk1d1.mp4"},{"id":"p4","name":"Ramo Srt. deporte","price":18,"cat":"Ramos","desc":"6 rosas +balón + corona + lazo con frase","img":"media/p4-0.jpg","ok":true,"imgs":[],"vid":"media/p4-v.mp4"},{"id":"p5","name":"Cajita birrete","price":13,"cat":"Graduación","desc":"Cajita tipo birrete 🎓. Incluye 2 rosas + nombre+ figura de graduada","img":"media/p5-mxchrac90.jpg","ok":true,"imgs":[],"vid":"media/p5-mxchrbt41.mp4"},{"id":"p6","name":"Caja con letra y rosas","price":19,"cat":"Cajas de regalo","desc":"Doble caja con letra a elección+dulces + rosas +dedicatoria con la temática a gusto del cliente","img":"media/p6-mxchtwcu0.jpg","ok":true,"imgs":["media/p6-mxchtz7h1.jpg"],"vid":"media/p6-mxchu0in2.mp4"},{"id":"p7","name":"Caja para camisa","price":15,"cat":"Cajas de regalo","desc":"Caja para camisa con bombones y 3 rosas + frase personalizada","img":"media/p7-0.jpg","ok":true},{"id":"p8","name":"Caja para camisa o gorra","price":18,"cat":"Cajas de regalo","desc":"Caja para camisa con 3 rosas y 8 chocolates Ferrero y frase personalizada","img":"media/p8-0.jpg","ok":true},{"id":"p9","name":"Cajita para cadena","price":9,"cat":"Cajas de regalo","desc":"Cajita tipo libro\n con 2 rosas(color a tu elección) con dedicatoria","img":"media/p9-0.jpg","ok":true},{"id":"p10","name":"Cajita corazón","price":15,"cat":"Cajas de regalo","desc":"Cajita corazón +5 chocolates Ferrero+ dedicatoria","img":"media/p10-0.jpg","ok":true},{"id":"p11","name":"Caja para el día del niño","price":15,"cat":"Cajas de regalo","desc":"Caja con 4 rosas+ globo + dulces y dedicatoria o foto","img":"media/p11-0.jpg","ok":true},{"id":"p12","name":"Cajita para caballero","price":18,"cat":"Cajas de regalo","desc":"Incluye 3 cervezas corona+ 3 rosas + fotos o dedicatorias","img":"media/p12-0.jpg","ok":true},{"id":"p13","name":"Caja cumpleañera","price":8,"cat":"Cajas con tarjetas","desc":"Caja para peluche, incluye tarjetas personalizadas y papel picado","img":"media/p13-0.jpg","ok":true},{"id":"p14","name":"Cajita Emelec","price":7,"cat":"Cajas con tarjetas","desc":"Cajita personalizada para cerveza y dulces con temática de Emelec o cualquier temática,","img":"media/p14-0.jpg","ok":true},{"id":"p15","name":"Cajita Stitch","price":10,"cat":"Cajas con tarjetas","desc":"Incluye tarjetas personalizadas y $3 de dulces","img":"media/p15-0.jpg","ok":true},{"id":"p16","name":"Cajita cumpleañera","price":10,"cat":"Cajas con tarjetas","desc":"Incluye banderin  con la palabra cumpleaños + papel picado y decoración por dentro y por fuera","img":"media/p16-0.jpg","ok":true},{"id":"p17","name":"Cruz con rosas","price":13,"cat":"Cruces y coronas","desc":"Incluye 6 rosas (color a tu elección) +lazo con frase personalizada","img":"media/p17-0.jpg","ok":true,"imgs":["media/p17-1.jpg"]},{"id":"p18","name":"Coronas","price":13,"cat":"Cruces y coronas","desc":"Incluye 6 rosas +foto + lazo con frase","img":"media/p18-0.jpg","ok":true,"imgs":["media/p18-1.jpg"]},{"id":"p19","name":"Letra con frase","price":16,"cat":"Rosas eternas","desc":"Letra(opcional) + lazo con frase personalizada para tu ser querido","img":"media/p19-0.jpg","ok":true,"imgs":[]},{"id":"p20","name":"Alitas de ángel","price":12,"cat":"Rosas eternas","desc":"Alita de angel + 1 rosa( color a su elección )+  foto o imagen a su gusto","img":"media/p20-0.jpg","ok":true,"imgs":["media/p20-1.jpg"],"vid":"media/p20-v.mp4"}],"parts":[{"id":"b1","name":"Caja de regalo","price":0,"cat":"Base","e":"🎁","img":"","ok":true},{"id":"b2","name":"Cajita corazón","price":0,"cat":"Base","e":"💝","img":"","ok":true},{"id":"b3","name":"Base de ramo","price":0,"cat":"Base","e":"💐","img":"","ok":true},{"id":"f1","name":"Rosa eterna","price":0,"cat":"Flores","e":"🌹","img":"","ok":true},{"id":"f2","name":"Girasol","price":0,"cat":"Flores","e":"🌻","img":"","ok":true},{"id":"x1","name":"Globo","price":0,"cat":"Extras","e":"🎈","img":"","ok":true},{"id":"x2","name":"Dulces y bombones","price":0,"cat":"Extras","e":"🍫","img":"","ok":true},{"id":"x3","name":"Cuadro con foto","price":0,"cat":"Extras","e":"🖼️","img":"","ok":true},{"id":"x4","name":"Carro","price":0,"cat":"Extras","e":"🚗","img":"","ok":true},{"id":"x5","name":"Tarjetas con frases","price":0,"cat":"Extras","e":"💌","img":"","ok":true},{"id":"x6","name":"Mariposa decorativa","price":0,"cat":"Extras","e":"🦋","img":"","ok":true},{"id":"p1","name":"Nombre o frase en lazo","price":0,"cat":"Personalización","e":"🎀","img":"","ok":true}]}</script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let S=JSON.parse($("#data").textContent),edit=false,art=null,assets=null,dirty=false,q="",cat="",ed=null,pm=false,dv=null,dp=false,gi=0,bo=false,cart={},bnote="",bcat="",pe=null,own=false;
-async function init(){if(!S.parts)S.parts=JSON.parse(JSON.stringify(SEED));const hx=location.hash.slice(1);if(S.items.some(x=>x.id===hx))dv=hx;
+async function init(){if(!S.parts)S.parts=JSON.parse(JSON.stringify(SEED));const hx=location.hash.slice(1);if(S.items.some(x=>x.id===hx)){dv=hx;ovOpen("det");}
   render();
   try{
     if(window.claude){
@@ -141,6 +186,7 @@ async function init(){if(!S.parts)S.parts=JSON.parse(JSON.stringify(SEED));const
     }
   }catch(e){}
   render();
+  startNotifs();
 }
 function render(){
   const CAT_ORDER=["Ramos","Girasoles","Ramos con gorra","Ramos con peluche","Cajas de regalo","Cajas con tarjetas","Rosas eternas","Cruces y coronas","Graduación"];
@@ -148,11 +194,76 @@ function render(){
   $("#app").innerHTML=(edit?`<div class="adm"><span>Modo administrador${dirty?" · guardando y publicando…":""}</span>
     <button class="btn s" data-a="new">+ Producto</button><button class="btn s o" data-a="wa" style="color:#fff;border-color:#fff">WhatsApp</button><button class="btn s o" data-a="pay" style="color:#fff;border-color:#fff">Datos de pago</button><button class="btn s o" data-a="ap" style="color:#fff;border-color:#fff">Contraseña</button><button class="btn s o" data-a="ao" style="color:#fff;border-color:#fff">Salir</button>${window.claude?"":`<button class="btn s o" data-a="gh" style="color:#fff;border-color:#fff">GitHub</button>`}
     <button class="btn s" data-a="pub" ${dirty&&art?"":"disabled"}>Publicar cambios</button></div>`:"")+
-  `<header><div class="orn">✦ ✦ ✦</div><h1><img class="logo" src="media/logo.png" alt="Elian Art’s - Rosas Eternas &amp; Detalles"></h1><p>${esc(S.cfg.tag)}</p></header>
-  <main>${!appInstalled?`<div class="build"><button class="btn o" data-a="inst">📲 Instalar la app</button></div>`:""}<div class="tools"><input id="q" placeholder="Buscar productos…" value="${esc(q)}">
+  `<header>${GARL}<div class="orn">✦ ✦ ✦</div><h1><span class="logow"><img class="logo" src="media/logo.png" alt="Elian Art’s - Rosas Eternas &amp; Detalles">${HAT}</span></h1><p>${esc(S.cfg.tag)}</p></header>
+  <main>${(!appInstalled||canBell())?`<div class="build">${!appInstalled?`<button class="btn o" data-a="inst">📲 Instalar la app</button>`:""}${canBell()?`<button class="btn o" data-a="bell">🔔 Avisarme de novedades</button>`:""}</div>`:""}<div class="tools"><input id="q" placeholder="Buscar productos…" value="${esc(q)}">
   <nav class="cats" aria-label="Categorías"><button class="chip ${cat?"":"on"}" data-c="">Todos <span class="n">${S.items.length}</span></button>${cats.map(c=>`<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)} <span class="n">${S.items.filter(i=>i.cat===c).length}</span></button>`).join("")}</nav></div>
   <div class="grid" id="grid"></div><div class="pager" id="pager"></div></main><footer>© Elian Art’s${own&&!edit?` · <button class="lk" data-a="al">🔒 Administrador</button>`:""}</footer>${ed?form():""}${pm?payForm():""}<div id="dm">${dv?detail():""}</div><div id="sv"></div><div id="bl">${bo?builder():""}</div>`;
   grid();
+}
+/* ===== Gorro y guirnaldas ===== */
+const HAT=`<svg class="hat" viewBox="0 0 120 100" aria-hidden="true"><path d="M10 74C12 42 36 14 74 14c18 0 28 12 26 28-1 10 2 22 8 32z" fill="#d62839"/><path d="M10 74C12 42 36 14 74 14c-22 10-34 34-36 60z" fill="#f0525f" opacity=".55"/><rect x="2" y="66" width="112" height="24" rx="12" fill="#fff"/><rect x="2" y="66" width="112" height="24" rx="12" fill="none" stroke="#e6dce1" stroke-width="2"/><g class="pom"><circle cx="102" cy="44" r="12" fill="#fff"/><circle cx="99" cy="41" r="5" fill="#f1ebee"/></g></svg>`;
+const GSEG=`<svg viewBox="0 0 84 50" aria-hidden="true"><path class="w" d="M-2 5Q42 40 86 5"/><path class="w2" d="M-2 5Q42 40 86 5"/><g class="bl k1 d1"><rect x="13.6" y="17" width="4" height="4" rx="1" fill="#c9a24d"/><circle cx="15.6" cy="25" r="4.5"/></g><g class="bl k2 d2"><rect x="40" y="23.5" width="4" height="4" rx="1" fill="#c9a24d"/><circle cx="42" cy="31.5" r="4.5"/></g><g class="bl k3 d3"><rect x="66.4" y="17" width="4" height="4" rx="1" fill="#c9a24d"/><circle cx="68.4" cy="25" r="4.5"/></g></svg>`;
+const GARL=`<div class="garl" aria-hidden="true">${Array.from({length:24},()=>`<i>${GSEG}</i>`).join("")}</div>`;
+/* ===== Botón atrás: cierra la capa abierta en vez de salir de la app ===== */
+const ovs=[];
+function ovOpen(n){try{history.pushState({ov:n},"");ovs.push(n);}catch(e){}}
+function ovClose(n){if(ovs[ovs.length-1]===n){history.back();return;}const k=ovs.lastIndexOf(n);if(k>=0)ovs.splice(k,1);ovDo(n);}
+function ovDo(n){if(n==="story")closeStoryNow();else if(n==="det")closeDetNow();else if(n==="bld"){bo=false;pe=null;$("#bl").innerHTML="";}else if(n==="part"){pe=null;refB();}else if(n==="ed"){ed=null;render();}else if(n==="pay"){pm=false;render();}}
+window.addEventListener("popstate",()=>{const n=ovs.pop();if(n)ovDo(n);});
+/* ===== Avisos de productos nuevos ===== */
+function canBell(){try{return !window.claude&&"Notification" in window&&Notification.permission==="default";}catch(e){return false;}}
+function seenGet(){try{return JSON.parse(localStorage.getItem("ea_seen")||"null");}catch(e){return null;}}
+function seenSet(a){try{localStorage.setItem("ea_seen",JSON.stringify(a));}catch(e){}}
+function markSeen(id){const s=seenGet()||[];if(!s.includes(id)){s.push(id);seenSet(s);}}
+let ntT=0;
+function hideToast(){clearTimeout(ntT);const e=document.querySelector("#nt .nt");if(e){e.classList.add("out");setTimeout(()=>{if(e.isConnected)e.remove();},320);}}
+function toast(o){
+  const el=$("#nt");if(!el)return;clearTimeout(ntT);
+  el.innerHTML=`<div class="nt" role="status"><div class="nti" ${o.img?`style="background-image:url('${esc(o.img)}')"`:""}>${o.img?"":"🌹"}</div><div class="ntb"><small>${esc(o.title)}</small><b>${esc(o.name||"")}</b><span>${esc(o.body||"")}</span>${o.id?`<em>Ver ahora ›</em>`:""}</div>${o.id?`<span class="ntg" data-a="nopen" data-n="${esc(o.id)}"></span>`:""}<button class="ntx" data-a="ncl" aria-label="Cerrar">✕</button><i class="ntp"></i></div>`;
+  ntT=setTimeout(hideToast,9000);
+  try{if(navigator.vibrate)navigator.vibrate([80,40,80]);}catch(e){}
+}
+async function sysNotify(title,body,img,id){
+  try{
+    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    const abs=u=>{try{return new URL(u,location.href).href;}catch(e){return u;}};
+    const o={body,icon:img?abs(img):abs("./icons/icon-192.png"),badge:abs("./icons/icon-192.png"),tag:"ea-nuevo",renotify:true,vibrate:[120,60,120],data:{id}};
+    if(img)o.image=abs(img);
+    const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(reg&&reg.showNotification){await reg.showNotification(title,o);return;}
+    const n=new Notification(title,o);n.onclick=()=>{window.focus();n.close();};
+  }catch(e){}
+}
+function announce(fresh){
+  const f=fresh[0],n=fresh.length,pr=f.price>0?" · $"+Number(f.price).toFixed(2):"";
+  const title=n>1?"✨ ¡"+n+" novedades en Elian Art’s!":"✨ ¡Nuevo en Elian Art’s!";
+  const body=n>1?"y "+(n-1)+" más ya están disponibles 🌹":(f.cat||"Ya disponible")+pr;
+  if(document.visibilityState==="visible")toast({img:f.img,title,name:f.name,body,id:f.id});
+  else sysNotify(title,f.name+(n>1?" y "+(n-1)+" más":"")+pr+" 🌹",f.img,f.id);
+}
+async function checkNew(){
+  if(window.claude||edit||dirty||!/^https?:/.test(location.protocol))return;
+  let d;
+  try{
+    const r=await fetch(location.href.split("#")[0].split("?")[0]+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+    const m=(await r.text()).match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);if(!m)return;
+    d=JSON.parse(m[1]);
+  }catch(e){return;}
+  if(!d||!Array.isArray(d.items))return;
+  const seen=seenGet(),ids=d.items.map(x=>x.id);
+  if(!seen){seenSet(ids);return;}
+  const fresh=d.items.filter(x=>x.ok&&!seen.includes(x.id));
+  if(!fresh.length)return;
+  seenSet([...new Set([...seen,...ids])]);
+  S.items=d.items;if(d.parts)S.parts=d.parts;
+  if(!dv&&!bo&&!ed&&!pm&&!pe)render();else if($("#grid"))grid();
+  announce(fresh);
+}
+function startNotifs(){
+  if(window.claude||!/^https?:/.test(location.protocol))return;
+  if(!seenGet())seenSet(S.items.map(x=>x.id));
+  setTimeout(checkNew,2500);setInterval(checkNew,60000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNew();});
 }
 let pg=0;
 const perPage=()=>{try{return window.matchMedia("(max-width:620px)").matches?8:12;}catch(e){return 12;}};
@@ -190,8 +301,9 @@ function payForm(){
   <div class="r"><button class="btn o" data-a="px">Cancelar</button><button class="btn" data-a="psave">Guardar</button></div></div></div>`;
 }
 let sl=[],si=0,sx0=null;
-function openStory(n){const i=S.items.find(x=>x.id===dv);if(!i)return;sl=[i.img,...(i.imgs||[])].filter(Boolean).map(u=>({t:"i",u}));if(i.vid)sl.push({t:"v",u:i.vid});if(!sl.length)return;si=Math.min(n||0,sl.length-1);showStory();}
-function closeStory(){stTok++;$("#sv").innerHTML="";sl=[];}
+function openStory(n){const i=S.items.find(x=>x.id===dv);if(!i)return;sl=[i.img,...(i.imgs||[])].filter(Boolean).map(u=>({t:"i",u}));if(i.vid)sl.push({t:"v",u:i.vid});if(!sl.length)return;si=Math.min(n||0,sl.length-1);if(!ovs.includes("story"))ovOpen("story");showStory();}
+function closeStoryNow(){stTok++;$("#sv").innerHTML="";sl=[];}
+function closeStory(){ovClose("story");}
 function stNext(){if(si<sl.length-1){si++;showStory();}else closeStory();}
 function stPrev(){if(si>0)si--;showStory();}
 let stTok=0;
@@ -322,7 +434,7 @@ async function savePart(){
   const p=pe;p.name=$("#pt-n").value.trim()||"Componente";p.price=parseFloat($("#pt-p").value)||0;p.cat=$("#pt-c").value.trim();p.e=$("#pt-e").value.trim();p.ok=$("#pt-o").checked;
   const f=$("#pt-i").files[0];if(f){try{p.img=await pic(f);}catch(e){say("No se pudo cargar la foto.");}}
   const k=S.parts.findIndex(x=>x.id===p.id);k<0?S.parts.push(p):S.parts[k]=p;
-  pe=null;dirty=true;refB();if(art)publish();
+  pe=null;dirty=true;refB();ovClose("part");if(art)publish();
 }
 function bupd(){
   const s=document.getElementById("bsum"),a=document.getElementById("bwa");if(!s||!a)return;
@@ -348,7 +460,8 @@ async function shareFoto(){
 function pic(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.8));};im.onerror=no;im.src=u;});}
 function vidData(file){return new Promise((ok,no)=>{if(file.size>(window.claude?8:25)*1048576)return no(new Error("big"));const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file);});}
 function grab(){const i=ed;i.name=$("#f-n").value;i.price=parseFloat($("#f-p").value)||"";i.cat=$("#f-c").value;i.desc=$("#f-d").value;i.ok=$("#f-o").checked;}
-function closeDet(){dv=null;dp=false;$("#dm").innerHTML="";}
+function closeDetNow(){dv=null;dp=false;$("#dm").innerHTML="";}
+function closeDet(){ovClose("det");}
 function detail(){
   const i=S.items.find(x=>x.id===dv);if(!i)return "";
   const ph=[i.img,...(i.imgs||[])].filter(Boolean),cur=ph[gi]||ph[0]||"";
@@ -394,7 +507,7 @@ async function save(){const sb=document.querySelector('[data-a="save"]');if(sb){
   if(v){try{i.vid=await vidData(v);}catch(e){say("No se pudo agregar el video (máximo "+(window.claude?8:25)+" MB; comprime el video si pesa más).");}}
   if($("#f-vx")&&$("#f-vx").checked)i.vid="";
   const k=S.items.findIndex(x=>x.id===i.id);k<0?S.items.unshift(i):S.items[k]=i;
-  ed=null;dirty=true;render();if(art)publish();
+  markSeen(i.id);ed=null;dirty=true;render();ovClose("ed");if(art)publish();
 }
 let pq=Promise.resolve();
 function publish(){pq=pq.then(doPublish).catch(()=>{});return pq;}
@@ -419,7 +532,7 @@ async function ghMedia(){
 async function doPublish(){
   if(!window.claude){try{await ghMedia();}catch(e){say((e&&e.message)||"No se pudieron subir los archivos.");return;}}
   const c=document.documentElement.cloneNode(true);
-  c.querySelector("#app").innerHTML="";c.classList.remove("inapp");c.querySelector("#dlg").innerHTML="";
+  c.querySelector("#app").innerHTML="";c.classList.remove("inapp");c.querySelector("#dlg").innerHTML="";c.querySelector("#nt").innerHTML="";
   c.querySelector("#data").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
   try{await art.publish("<!doctype html>\n"+c.outerHTML);}catch(e){if(e&&e.code!=="conflict")say((e&&e.message)||"No se pudo publicar.");}
 }
@@ -453,33 +566,36 @@ document.addEventListener("click",e=>{
   else if(D.a==="al"){adminLogin();}
   else if(D.a==="ao"){edit=false;try{sessionStorage.removeItem("ea");}catch(e){}render();}
   else if(D.a==="ap"){newPass();}
-  else if(D.a==="pn"){pe={id:"c"+Date.now(),name:"",price:0,cat:"",e:"",img:"",ok:true};refB();}
-  else if(D.a==="pe"){pe={...S.parts.find(x=>x.id===D.n)};refB();}
+  else if(D.a==="pn"){pe={id:"c"+Date.now(),name:"",price:0,cat:"",e:"",img:"",ok:true};ovOpen("part");refB();}
+  else if(D.a==="pe"){pe={...S.parts.find(x=>x.id===D.n)};ovOpen("part");refB();}
   else if(D.a==="pd"){dlg({title:"¿Eliminar este componente?",yes:"Eliminar"}).then(ok=>{if(ok){S.parts=S.parts.filter(x=>x.id!==D.n);delete cart[D.n];dirty=true;refB();if(art)publish();}});}
-  else if(D.a==="px2"){pe=null;refB();}
+  else if(D.a==="px2"){ovClose("part");}
   else if(D.a==="ps"){savePart();}
-  else if(D.a==="bo"){bo=true;refB();}
-  else if(D.a==="bx"){bo=false;pe=null;$("#bl").innerHTML="";}
+  else if(D.a==="bo"){bo=true;ovOpen("bld");refB();}
+  else if(D.a==="bx"){ovClose("bld");}
   else if(D.a==="bf"){bcat=D.n||"";$("#bl").innerHTML=builder();bupd();}
   else if(D.a==="bp"||D.a==="bn"){cart[D.n]=Math.max(0,(cart[D.n]||0)+(D.a==="bp"?1:-1));const qe=document.getElementById("q-"+D.n);if(qe)qe.textContent=cart[D.n];bupd();}
+  else if(D.a==="bell"){Notification.requestPermission().then(p=>{render();if(p==="granted")toast({title:"Avisos activados",name:"¡Listo! 🔔",body:"Te avisaremos cuando subamos un producto nuevo."});else say("No se activaron los avisos. Puedes habilitarlos en los ajustes del navegador.");}).catch(()=>{});}
+  else if(D.a==="ncl"){hideToast();}
+  else if(D.a==="nopen"){hideToast();q="";cat="";pg=0;dv=D.n;dp=false;gi=0;if(!ovs.includes("det"))ovOpen("det");$("#dm").className="first";$("#dm").innerHTML=detail();}
   else if(D.a==="sf"){shareFoto();}
   else if(D.a==="st"){openStory(+D.n||0);}
   else if(D.a==="sc"){closeStory();}
   else if(D.a==="sn"){stNext();}
   else if(D.a==="sp"){stPrev();}
   else if(D.a==="rx"){grab();ed.imgs=(ed.imgs||[]).filter((_,k)=>k!==+D.n);render();}
-  else if(D.v){dv=D.v;dp=false;gi=0;$("#dm").className="first";$("#dm").innerHTML=detail();}
+  else if(D.v){dv=D.v;dp=false;gi=0;if(!ovs.includes("det"))ovOpen("det");$("#dm").className="first";$("#dm").innerHTML=detail();}
   else if(D.k){if(navigator.clipboard)navigator.clipboard.writeText(D.k).then(()=>{t.textContent="¡Copiado!"},()=>{});}
   else if(D.a==="dc"){closeDet();}
   else if(D.a==="dx"){if(e.target===t)closeDet();}
   else if(D.a==="dp"){dp=true;$("#dm").className="payin";$("#dm").innerHTML=detail();const el=$("#dpay");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});}
-  else if(D.e){ed={...S.items.find(x=>x.id===D.e)};render();}
+  else if(D.e){ed={...S.items.find(x=>x.id===D.e)};ovOpen("ed");render();}
   else if(D.d){dlg({title:"¿Eliminar este producto?",yes:"Eliminar"}).then(ok=>{if(ok){S.items=S.items.filter(x=>x.id!==D.d);dirty=true;render();if(art)publish();}});}
-  else if(D.a==="new"){ed={id:"p"+Date.now(),name:"",price:"",cat:"",desc:"",img:"",ok:true};render();}
-  else if(D.a==="x"){ed=null;render();}
-  else if(D.a==="pay"){pm=true;render();}
-  else if(D.a==="px"){pm=false;render();}
-  else if(D.a==="psave"){const v=s=>$(s).value.trim();S.cfg.pay={bank:v("#pb-b"),type:v("#pb-t"),num:v("#pb-n"),name:v("#pb-h"),id:v("#pb-i")};pm=false;dirty=true;render();if(art)publish();}
+  else if(D.a==="new"){ed={id:"p"+Date.now(),name:"",price:"",cat:"",desc:"",img:"",ok:true};ovOpen("ed");render();}
+  else if(D.a==="x"){ovClose("ed");}
+  else if(D.a==="pay"){pm=true;ovOpen("pay");render();}
+  else if(D.a==="px"){ovClose("pay");}
+  else if(D.a==="psave"){const v=s=>$(s).value.trim();S.cfg.pay={bank:v("#pb-b"),type:v("#pb-t"),num:v("#pb-n"),name:v("#pb-h"),id:v("#pb-i")};pm=false;dirty=true;render();ovClose("pay");if(art)publish();}
   else if(D.a==="save")save();
   else if(D.a==="pub")publish();
   else if(D.a==="wa"){dlg({title:"Número de WhatsApp",text:"Con código de país, sin + ni espacios (ej: 593999999999)",input:"tel",value:S.cfg.wa}).then(n=>{if(n!==null){S.cfg.wa=n.replace(/\D/g,"");dirty=true;render();if(art)publish();}});}
