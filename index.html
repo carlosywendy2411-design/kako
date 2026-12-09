@@ -162,6 +162,20 @@ header{position:relative;padding-top:74px}
 @keyframes ntbar{from{width:100%}to{width:0}}
 @media (prefers-reduced-motion:reduce){.nt,.nt::before,.nti{animation:none!important}}
 
+
+/* ===== Reproductor de video propio ===== */
+.sz.c{left:32%;right:32%;width:auto}
+.vbig{position:absolute;left:50%;top:50%;width:86px;height:86px;border-radius:50%;background:#0009;color:#fff;font-size:38px;display:grid;place-items:center;padding-left:6px;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:3;backdrop-filter:blur(6px)}
+.vbig.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.vc{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:4;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;background:#000a;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;box-shadow:0 6px 20px #0006}
+.vb{border:0;background:none;color:#fff;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0}
+.vb:active{background:#fff3}
+.vs{flex:1;height:26px;position:relative;cursor:pointer}
+.vs::before{content:"";position:absolute;left:0;right:0;top:10px;height:6px;border-radius:99px;background:#fff4}
+.vs i{position:absolute;left:0;top:10px;height:6px;border-radius:99px;background:linear-gradient(90deg,#f6c453,var(--rose));width:0}
+.vs i::after{content:"";position:absolute;right:-7px;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006}
+.vt{font-size:12px;min-width:68px;text-align:center;font-variant-numeric:tabular-nums;opacity:.9}
+.smedia video{border-radius:16px;box-shadow:0 10px 30px #0008}
 </style></head><body>
 <div class="fall" aria-hidden="true"><span style="--l:3%;--s:20px;--d:16s;--y:-2s">❄️</span><span style="--l:11%;--s:28px;--d:21s;--y:-12s">🌹</span><span style="--l:20%;--s:22px;--d:18s;--y:-7s">❄️</span><span style="--l:30%;--s:30px;--d:23s;--y:-16s">🎄</span><span style="--l:39%;--s:18px;--d:15s;--y:-4s">❄️</span><span style="--l:48%;--s:26px;--d:20s;--y:-10s">🌹</span><span style="--l:57%;--s:20px;--d:17s;--y:-14s">⭐</span><span style="--l:66%;--s:30px;--d:24s;--y:-1s">❄️</span><span style="--l:75%;--s:22px;--d:19s;--y:-9s">❄️</span><span style="--l:83%;--s:26px;--d:22s;--y:-18s">🎄</span><span style="--l:91%;--s:18px;--d:16s;--y:-6s">❄️</span><span style="--l:97%;--s:24px;--d:20s;--y:-13s">🌹</span></div>
 <div id="app"></div>
@@ -192,7 +206,7 @@ function render(){
   const CAT_ORDER=["Ramos","Girasoles","Ramos con gorra","Ramos con peluche","Cajas de regalo","Cajas con tarjetas","Rosas eternas","Cruces y coronas","Graduación"];
   const cats=[...new Set(S.items.map(i=>i.cat).filter(Boolean))].sort((a,b)=>{const x=CAT_ORDER.indexOf(a),y=CAT_ORDER.indexOf(b);return (x<0?99:x)-(y<0?99:y)||a.localeCompare(b);});
   $("#app").innerHTML=(edit?`<div class="adm"><span>Modo administrador${dirty?" · guardando y publicando…":""}</span>
-    <button class="btn s" data-a="new">+ Producto</button><button class="btn s o" data-a="wa" style="color:#fff;border-color:#fff">WhatsApp</button><button class="btn s o" data-a="pay" style="color:#fff;border-color:#fff">Datos de pago</button><button class="btn s o" data-a="ap" style="color:#fff;border-color:#fff">Contraseña</button><button class="btn s o" data-a="ao" style="color:#fff;border-color:#fff">Salir</button>${window.claude?"":`<button class="btn s o" data-a="gh" style="color:#fff;border-color:#fff">GitHub</button>`}
+    <button class="btn s" data-a="new">+ Producto</button><button class="btn s o" data-a="wa" style="color:#fff;border-color:#fff">WhatsApp</button><button class="btn s o" data-a="pay" style="color:#fff;border-color:#fff">Datos de pago</button><button class="btn s o" data-a="ap" style="color:#fff;border-color:#fff">Contraseña</button><button class="btn s o" data-a="ao" style="color:#fff;border-color:#fff">Salir</button>${window.claude?"":`<button class="btn s o" data-a="gh" style="color:#fff;border-color:#fff">GitHub</button><button class="btn s o" data-a="osid" style="color:#fff;border-color:#fff">Avisos</button>`}
     <button class="btn s" data-a="pub" ${dirty&&art?"":"disabled"}>Publicar cambios</button></div>`:"")+
   `<header>${GARL}<div class="orn">✦ ✦ ✦</div><h1><span class="logow"><img class="logo" src="media/logo.png" alt="Elian Art’s - Rosas Eternas &amp; Detalles">${HAT}</span></h1><p>${esc(S.cfg.tag)}</p></header>
   <main>${(!appInstalled||canBell())?`<div class="build">${!appInstalled?`<button class="btn o" data-a="inst">📲 Instalar la app</button>`:""}${canBell()?`<button class="btn o" data-a="bell">🔔 Avisarme de novedades</button>`:""}</div>`:""}<div class="tools"><input id="q" placeholder="Buscar productos…" value="${esc(q)}">
@@ -261,6 +275,19 @@ function seenGet(){try{return JSON.parse(localStorage.getItem("ea_seen")||"null"
 function seenSet(a){try{localStorage.setItem("ea_seen",JSON.stringify(a));}catch(e){}}
 function markSeen(id){const s=seenGet()||[];if(!s.includes(id)){s.push(id);seenSet(s);}}
 let ntT=0;
+let osReady=false;
+function initPush(){
+  try{
+    const id=S.cfg&&S.cfg.os;if(!id||osReady||!("serviceWorker" in navigator)||!("PushManager" in window))return;
+    osReady=true;window.OneSignalDeferred=window.OneSignalDeferred||[];
+    OneSignalDeferred.push(async function(OneSignal){
+      await OneSignal.init({appId:id,serviceWorkerPath:"push/OneSignalSDKWorker.js",serviceWorkerParam:{scope:new URL("push/",location.href).pathname},notifyButton:{enable:false}});
+      window.__os=OneSignal;
+      if(Notification.permission==="granted"){try{await OneSignal.User.PushSubscription.optIn();}catch(e){}}
+    });
+    const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;document.head.appendChild(sc);
+  }catch(e){}
+}
 
 /* ===== Sonido de aviso ===== */
 let au=null;
@@ -355,6 +382,7 @@ async function regPeriodic(){
 }
 function startNotifs(){
   if(window.claude||!/^https?:/.test(location.protocol))return;
+  initPush();
   if(!seenGet())seenSet(S.items.map(x=>x.id));
   setTimeout(checkNew,1500);setInterval(checkNew,20000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNew();});
@@ -403,6 +431,20 @@ function closeStory(){ovClose("story");}
 function stNext(){if(si<sl.length-1){si++;showStory();}else closeStory();}
 function stPrev(){if(si>0)si--;showStory();}
 let stTok=0;
+function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");}
+function videoUI(v,b){
+  const st=document.querySelector("#sv .story");if(!st)return;
+  st.insertAdjacentHTML("beforeend",`<div class="sz c" data-a="vp"></div><div class="vbig" id="vbig">▶</div><div class="vc"><button class="vb" id="vpb" data-a="vp" aria-label="Pausar">⏸</button><div class="vs" id="vseek" data-a="vs"><i id="vfill"></i></div><span class="vt" id="vtime">0:00</span><button class="vb" id="vmu" data-a="vm" aria-label="Sonido">🔊</button></div>`);
+  const pb=document.getElementById("vpb"),big=document.getElementById("vbig"),fill=document.getElementById("vfill"),tm=document.getElementById("vtime"),mu=document.getElementById("vmu");
+  const sync=()=>{const p=v.paused;pb.textContent=p?"▶":"⏸";pb.setAttribute("aria-label",p?"Reproducir":"Pausar");big.classList.toggle("on",p&&!v.ended);};
+  v.addEventListener("play",sync);v.addEventListener("pause",sync);
+  v.addEventListener("timeupdate",()=>{if(v.duration){const pc=v.currentTime/v.duration*100;fill.style.width=pc+"%";if(b)b.style.width=pc+"%";}tm.textContent=fmt(v.currentTime)+" / "+fmt(v.duration);});
+  v.addEventListener("loadedmetadata",()=>{tm.textContent="0:00 / "+fmt(v.duration);});
+  v.addEventListener("ended",stNext);
+  const ms=()=>{mu.textContent=v.muted?"🔇":"🔊";mu.setAttribute("aria-label",v.muted?"Activar sonido":"Silenciar");};
+  v.addEventListener("volumechange",ms);ms();
+  const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;ms();v.play().catch(()=>{});});
+}
 async function showStory(){
   const tk=++stTok,m=sl[si],sv=$("#sv");
   if(!sv.querySelector(".story")){sv.innerHTML=`<div class="story"><div class="sbars"></div><button class="sx" data-a="sc" aria-label="Cerrar">✕</button><div class="smedia"></div><div class="sz l" data-a="sp"></div><div class="sz r" data-a="sn"></div></div>`;}
@@ -410,14 +452,15 @@ async function showStory(){
   const box=sv.querySelector(".smedia"),b=document.getElementById("sb");
   let el;
   if(m.t==="i"){el=new Image();el.alt="";el.src=m.u;try{await el.decode();}catch(e){}}
-  else{el=document.createElement("video");el.id="svid";el.src=m.u;el.controls=true;el.playsInline=true;el.preload="auto";}
+  else{el=document.createElement("video");el.id="svid";el.src=m.u;el.controls=false;el.playsInline=true;el.preload="auto";}
   if(tk!==stTok)return;
+  sv.querySelectorAll(".vc,.vbig,.sz.c").forEach(e=>e.remove());
   box.replaceChildren(el);
   if(m.t==="i"){b.style.animation="sbar 5s linear forwards";b.addEventListener("animationend",stNext);}
-  else{el.addEventListener("timeupdate",()=>{if(el.duration)b.style.width=(el.currentTime/el.duration*100)+"%";});el.addEventListener("ended",stNext);el.play().catch(()=>{});}
+  else{videoUI(el,b);}
   const nx=sl[si+1];if(nx&&nx.t==="i"){const p=new Image();p.src=nx.u;if(p.decode)p.decode().catch(()=>{});}
 }
-document.addEventListener("touchstart",e=>{sx0=(e.target.closest&&e.target.closest(".story"))?e.touches[0].clientX:null;},{passive:true});
+document.addEventListener("touchstart",e=>{sx0=(e.target.closest&&e.target.closest(".story")&&!e.target.closest(".vc"))?e.touches[0].clientX:null;},{passive:true});
 document.addEventListener("touchend",e=>{if(sx0===null)return;const d=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(d)>50){d<0?stNext():stPrev();}},{passive:true});
 document.addEventListener("keydown",e=>{if(!sl.length)return;if(e.key==="ArrowRight")stNext();else if(e.key==="ArrowLeft")stPrev();else if(e.key==="Escape")closeStory();});
 function dlg(o){return new Promise(res=>{
@@ -628,7 +671,7 @@ async function ghMedia(){
 async function doPublish(){
   if(!window.claude){try{await ghMedia();}catch(e){say((e&&e.message)||"No se pudieron subir los archivos.");return;}}
   const c=document.documentElement.cloneNode(true);
-  c.querySelector("#app").innerHTML="";c.classList.remove("inapp");c.querySelector("#dlg").innerHTML="";c.querySelector("#nt").innerHTML="";
+  c.querySelector("#app").innerHTML="";c.querySelectorAll('script[src*="onesignal"],[id*="onesignal"],[class*="onesignal"],style[id*="onesignal"]').forEach(e=>e.remove());c.classList.remove("inapp");c.querySelector("#dlg").innerHTML="";c.querySelector("#nt").innerHTML="";
   if(!window.claude){const g=ghGet();if(g&&g.o&&g.r)S.cfg.gh={o:g.o,r:g.r,p:g.p||"index.html"};}
   c.querySelector("#data").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
   try{await art.publish("<!doctype html>\n"+c.outerHTML);}catch(e){if(e&&e.code!=="conflict")say((e&&e.message)||"No se pudo publicar.");}
@@ -672,9 +715,13 @@ document.addEventListener("click",e=>{
   else if(D.a==="bx"){ovClose("bld");}
   else if(D.a==="bf"){bcat=D.n||"";$("#bl").innerHTML=builder();bupd();}
   else if(D.a==="bp"||D.a==="bn"){cart[D.n]=Math.max(0,(cart[D.n]||0)+(D.a==="bp"?1:-1));const qe=document.getElementById("q-"+D.n);if(qe)qe.textContent=cart[D.n];bupd();}
-  else if(D.a==="bell"){Notification.requestPermission().then(p=>{render();if(p==="granted"){syncMeta();regPeriodic();toast({title:"Avisos activados",name:"¡Listo! 🔔",body:"Te avisaremos con sonido cuando subamos un producto nuevo."});}else say("No se activaron los avisos. Puedes habilitarlos en los ajustes del navegador.");}).catch(()=>{});}
+  else if(D.a==="bell"){(window.__os?window.__os.Notifications.requestPermission().then(async()=>{try{await window.__os.User.PushSubscription.optIn();}catch(e){}return Notification.permission;}):Notification.requestPermission()).then(p=>{render();if(p==="granted"){syncMeta();regPeriodic();toast({title:"Avisos activados",name:"¡Listo! 🔔",body:"Te avisaremos con sonido cuando subamos un producto nuevo."});}else say("No se activaron los avisos. Puedes habilitarlos en los ajustes del navegador.");}).catch(()=>{});}
   else if(D.a==="ncl"){hideToast();}
   else if(D.a==="nopen"){hideToast();q="";cat="";pg=0;dv=D.n;dp=false;gi=0;if(!ovs.includes("det"))ovOpen("det");$("#dm").className="first";$("#dm").innerHTML=detail();}
+  else if(D.a==="vp"){const v=document.getElementById("svid");if(v){if(v.paused)v.play().catch(()=>{});else v.pause();}}
+  else if(D.a==="vm"){const v=document.getElementById("svid");if(v)v.muted=!v.muted;}
+  else if(D.a==="vs"){const v=document.getElementById("svid"),r=t.getBoundingClientRect();if(v&&v.duration)v.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*v.duration;}
+  else if(D.a==="osid"){dlg({title:"App ID de OneSignal",text:"Pégalo aquí para activar los avisos con la app cerrada.",input:"text",value:(S.cfg&&S.cfg.os)||""}).then(v=>{if(v!==null){S.cfg.os=v.trim();dirty=true;render();if(art)publish();}});}
   else if(D.a==="sf"){shareFoto();}
   else if(D.a==="st"){openStory(+D.n||0);}
   else if(D.a==="sc"){closeStory();}
