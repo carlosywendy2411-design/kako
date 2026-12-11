@@ -694,7 +694,9 @@ function tagOf(i){
 const tagHtml=i=>{const t=tagOf(i);return t?`<span class="tag t-${t[0]}">${t[1]}</span>`:"";};
 /* ===== Pedido guiado ===== */
 const DEF_COLS=["Rojo","Rosado","Blanco","Azul","Morado","Amarillo","Negro","Otro"],HORS=["Mañana","Tarde","Noche"];
-function colList(i){const c=(i.cols||"").trim();if(c==="-")return[];return c?c.split(",").map(x=>x.trim()).filter(Boolean):DEF_COLS;}
+const llevaRosas=i=>/\brosas?\b/i.test((i.name||"")+" "+(i.desc||""));
+function colList(i){const c=(i.cols||"").trim();if(c==="-")return[];if(c)return c.split(",").map(x=>x.trim()).filter(Boolean);return llevaRosas(i)?DEF_COLS:[];}
+const colLabel=i=>llevaRosas(i)?"Color de las rosas":"Color";
 const lsg=k=>{try{return localStorage.getItem(k)||"";}catch(e){return"";}},lss=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let os=0,od=null;
 const newOd=()=>({color:"",ded:"",fecha:"",hor:"",ent:"Domicilio",dir:lsg("ea_dir"),nom:lsg("ea_nom"),url:""});
@@ -703,7 +705,7 @@ const fdate=v=>{const[y,m,d]=v.split("-").map(Number);return new Date(y,m-1,d).t
 function orderForm(i){
   const cols=colList(i),chip=(k,v)=>`<button type="button" class="chip ${od[k]===v?"on":""}" data-a="oc" data-f="${k}" data-n="${esc(v)}">${esc(v)}</button>`;
   return `<div class="ord" id="ord"><div class="ordh"><b>Arma tu pedido</b><small>Paso 1 de 2 · luego te mostramos cómo pagar</small></div>
-  ${cols.length?`<div class="of"><label>Color de las rosas</label><div class="oc">${cols.map(c=>chip("color",c)).join("")}</div></div>`:""}
+  ${cols.length?`<div class="of"><label>${colLabel(i)}</label><div class="oc">${cols.map(c=>chip("color",c)).join("")}</div></div>`:""}
   <div class="of"><label for="od-ded">Dedicatoria <small>(opcional)</small></label><textarea id="od-ded" data-od="ded" rows="3" maxlength="180" placeholder="Ej: Para mi mamá, con todo mi amor…">${esc(od.ded)}</textarea><small class="cnt" id="od-cnt">${od.ded.length}/180</small></div>
   <div class="of"><label for="od-fecha">Fecha de entrega</label><input id="od-fecha" type="date" data-od="fecha" min="${todayStr()}" value="${esc(od.fecha)}"></div>
   <div class="of"><label>Horario preferido <small>(opcional)</small></label><div class="oc">${HORS.map(h=>chip("hor",h)).join("")}</div></div>
@@ -715,7 +717,7 @@ function orderForm(i){
 }
 function orderMsg(i){
   const pr=i.price>0?" ($"+Number(i.price).toFixed(2)+")":"",L=["🌹 *Pedido – Elian Art’s*","*Producto:* "+i.name+pr];
-  if(colList(i).length)L.push("*Color:* "+od.color);
+  if(colList(i).length)L.push("*"+colLabel(i)+":* "+od.color);
   L.push("*Dedicatoria:* "+(od.ded.trim()?"“"+od.ded.trim()+"”":"Sin dedicatoria"));
   L.push("*Fecha de entrega:* "+fdate(od.fecha)+(od.hor?" · "+od.hor:""));
   L.push("*Entrega:* "+(od.ent==="Retiro"?"Retiro en tienda":"A domicilio – "+od.dir.trim()));
@@ -725,7 +727,7 @@ function orderMsg(i){
 function orderSend(){
   const i=S.items.find(x=>x.id===dv);if(!i||!od)return;
   const err=m=>{const e=$("#od-err");if(e)e.textContent=m;return false;};
-  if(colList(i).length&&!od.color)return err("Elige el color de las rosas.");
+  if(colList(i).length&&!od.color)return err(llevaRosas(i)?"Elige el color de las rosas.":"Elige el color.");
   if(!od.fecha)return err("Elige la fecha de entrega.");
   if(od.fecha<todayStr())return err("La fecha de entrega ya pasó, elige otra.");
   if(od.ent!=="Retiro"&&!od.dir.trim())return err("Escribe la dirección o sector de entrega.");
@@ -782,7 +784,7 @@ function form(){
   ${i.vid?`<label><span><input id="f-vx" type="checkbox" style="width:auto"> Quitar el video actual</span></label>`:""}`:"<small>La subida de fotos no está disponible en esta vista.</small>"}
   <label><span><input id="f-o" type="checkbox" style="width:auto" ${i.ok?"checked":""}> Disponible</span></label>
   <label>Etiqueta<select id="f-t"><option value="" ${!i.tag?"selected":""}>Sin etiqueta</option><option value="new" ${i.tag==="new"?"selected":""}>✨ Nuevo (se quita sola a los 10 días)</option><option value="top" ${i.tag==="top"?"selected":""}>🔥 Más pedido</option></select></label>
-  <label>Colores disponibles<input id="f-k" value="${esc(i.cols)}" placeholder="Rojo, Rosado, Blanco"><small style="color:var(--mut)">Vacío = colores estándar · escribe - si este producto no lleva color</small></label>
+  <label>Colores disponibles<input id="f-k" value="${esc(i.cols)}" placeholder="Rojo, Rosado, Blanco"><small style="color:var(--mut)">Vacío = automático (pide color solo si el producto lleva rosas) · escribe - para no pedir color</small></label>
   <div class="r"><button class="btn o" data-a="x">Cancelar</button><button class="btn" data-a="save">Guardar</button></div></div></div>`;
 }
 async function save(){const sb=document.querySelector('[data-a="save"]');if(sb){sb.disabled=true;sb.textContent="Subiendo…";}
