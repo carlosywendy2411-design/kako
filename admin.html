@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B1B1A">
+<title>Elian Art’s · Administración</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2B1B1A;--card:#2a1b22;--line:#42303a;--ink:#f3e6ea;--mut:#b99aa5;--rose:#e07a98;--gold:#d3b06a;--ok:#6fd49a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font:700 30px "Cormorant Garamond",Georgia,serif;margin:0;color:#f6c9d6}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+label{display:grid;gap:4px;color:var(--mut);font-size:14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mut{color:var(--mut)}
+.top{max-width:640px;margin:0 auto;padding:16px 16px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+main{max-width:640px;margin:0 auto;padding:8px 16px calc(96px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;align-content:start}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#21141a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;border:0;background:none;padding:14px 8px;color:var(--mut);cursor:pointer}
+.nav button.on{color:var(--gold);box-shadow:inset 0 2px var(--gold)}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--gold);color:#2b1b1a;font-weight:600;cursor:pointer}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:none;color:#ff8a9d;border:1px solid #ff8a9d66}
+.btn.arm{background:#ff5d7a;color:#fff;border-color:#ff5d7a}
+.btn.s{padding:6px 12px;font-size:14px}
+.bar{display:flex;gap:8px}
+.g{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.row.off{opacity:.6}
+.th{width:56px;height:56px;border-radius:8px;background:#3a2430 center/cover}
+.row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--mut)}
+.ac{display:grid;gap:6px;justify-items:end}
+.sw{width:46px;height:26px;border-radius:99px;border:0;background:#5a4150;position:relative;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(20px)}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.ord b{font:700 22px "Cormorant Garamond",Georgia,serif;color:#f6c9d6}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:none;border-radius:8px;padding:8px 2px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--gold);border-color:var(--gold);color:#2b1b1a;font-weight:600}
+.seg button.arm{background:#ff5d7a;border-color:#ff5d7a;color:#fff}
+.mod{position:fixed;inset:0;background:#000b;display:grid;place-items:end center;z-index:5}
+.sheet{background:var(--bg);border:1px solid var(--line);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.msg{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;z-index:9;text-align:center;pointer-events:none}
+.msg:not(:empty){background:#4a2230;border:1px solid var(--gold);border-radius:12px;padding:10px 14px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const b64=s=>btoa(unescape(encodeURIComponent(s))),un=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
+const RX=/(<script id="data" type="application\/json">)([\s\S]*?)(<\/script>)/,STEPS=["Recibido","Preparando","En camino","Entregado"];
+let G=null;try{G=JSON.parse(localStorage.getItem("gh")||"null")}catch(e){}
+let S=null,tab="p",q="",orders=null,ed=null,msg="",armed="",busy=false,photo=null;
+const PG=()=>(G&&G.p)||"index.html";
+const api=(p,o={})=>fetch("https://api.github.com/repos/"+G.o+"/"+G.r+"/contents/"+p,{...o,headers:{Authorization:"Bearer "+G.t,Accept:"application/vnd.github+json"},cache:"no-store"});
+const put=(p,c,sha,m)=>api(p,{method:"PUT",body:JSON.stringify({message:m,content:c,...(sha?{sha}:{})})});
+const img=p=>!p?"":/^https?:/.test(p)?p:"https://raw.githubusercontent.com/"+G.o+"/"+G.r+"/HEAD/"+p;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("elianart:"+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function say(t){msg=t;const m=$(".msg");if(m)m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>{msg="";const m=$(".msg");if(m)m.textContent=""},4500)}
+
+async function fetchPage(){
+  const r=await api(PG());if(r.status===401)throw Error("El token no es válido o venció. Pulsa Salir y conecta de nuevo.");
+  if(!r.ok)throw Error("No pude leer la página en GitHub ("+r.status+").");
+  const j=await r.json(),h=un(j.content),m=h.match(RX);if(!m)throw Error("No encontré el catálogo dentro de index.html.");
+  return{h,sha:j.sha,d:JSON.parse(m[2])};
+}
+async function mutate(fn,note){
+  const p=await fetchPage();fn(p.d);
+  const out=p.h.replace(RX,(_,a,b,c)=>a+JSON.stringify(p.d).replace(/<\//g,"<\\/")+c);
+  const r=await put(PG(),b64(out),p.sha,note);if(!r.ok)throw Error("GitHub no aceptó el guardado ("+r.status+"). Intenta de nuevo.");
+  S=p.d;
+}
+async function run(f,ok){
+  if(busy)return;busy=true;say("Guardando…");
+  try{await f();say(ok||"Guardado")}catch(e){say(e.message||"Algo falló. Revisa tu internet.")}
+  busy=false;armed="";draw();
+}
+
+/* ---------- pantallas ---------- */
+const setup=()=>`<main style="padding-top:48px"><h1>Elian Art’s</h1><p class="mut">Conecta tu catálogo de GitHub para administrarlo desde aquí.</p>
+<label>Repositorio<input id="rp" value="${esc(G&&G.o?G.o+"/"+G.r:"carlosywendy2411-design/kako")}"></label>
+<label>Token de GitHub (permiso Contents: lectura y escritura)<input id="tk" type="password" autocomplete="off"></label>
+<button class="btn" data-a="conn">Conectar</button></main><div class="msg">${esc(msg)}</div>`;
+const lock=()=>`<main style="padding-top:48px"><h1>Administración</h1><p class="mut">Escribe la contraseña de administrador de tu catálogo.</p>
+<input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn" data-a="unlock">Entrar</button></main><div class="msg">${esc(msg)}</div>`;
+const head=()=>`<header class="top"><div><h1>Elian Art’s</h1><span class="mut">Administración</span></div><button class="btn o s" data-a="out">Salir</button></header>`;
+
+function plist(){
+  const k=q.trim().toLowerCase(),L=S.items.filter(i=>!k||(i.name+" "+(i.cat||"")).toLowerCase().includes(k));
+  if(!L.length)return`<p class="mut">${S.items.length?"Ningún producto coincide con la búsqueda.":"Aún no hay productos. Toca «+ Nuevo» para agregar el primero."}</p>`;
+  return L.map(i=>`<div class="row${i.ok?"":" off"}"><div class="th" style="background-image:url('${esc(img(i.img))}')"></div>
+  <div><b>${esc(i.name)}</b><small>${i.price!==""&&i.price!=null?"$"+i.price:"Sin precio"} · ${esc(i.cat||"Sin categoría")}${i.ok?"":" · Agotado"}</small></div>
+  <div class="ac"><button class="sw${i.ok?" on":""}" data-a="tg" data-i="${esc(i.id)}" aria-label="Disponible"></button><button class="btn o s" data-a="ed" data-i="${esc(i.id)}">Editar</button></div></div>`).join("");
+}
+const prods=()=>`<div class="bar"><input id="q" placeholder="Buscar producto…" value="${esc(q)}"><button class="btn" data-a="new">+ Nuevo</button></div>
+<div class="g" id="list">${plist()}</div>`;
+
+const trkOf=code=>"r"+String(code).slice(2).toLowerCase().padEnd(6,"0");
+const codeOf=c=>c.length===7&&c[0]==="r"?"R-"+c.slice(1).toUpperCase():"";
+function olist(){
+  if(!orders)return`<p class="mut">Cargando pedidos…</p>`;
+  if(!orders.length)return`<p class="mut">No hay reservas pendientes. Cuando un cliente reserve, aparecerá aquí.</p>`;
+  return orders.map((o,n)=>`<div class="ord"><b>${esc(o.code||o.c)}</b>
+  <div class="seg">${STEPS.map((s,k)=>`<button class="${k===3&&armed===o.c?"arm":o.s===k?"on":""}" data-a="st" data-n="${n}" data-k="${k}">${k===3&&armed===o.c?"¿Seguro?":s}</button>`).join("")}</div>
+  ${armed===o.c?`<small class="mut">Al entregar se borra la reserva y el cliente deja de verla. Toca otra vez para confirmar.</small>`:""}</div>`).join("");
+}
+const ords=()=>`<div class="bar"><input id="lk" placeholder="Pegar enlace de seguimiento del cliente"><button class="btn o" data-a="addl">Abrir</button></div><div class="g" id="olist">${olist()}</div>`;
+
+function sheet(){
+  const i=ed.it;
+  return`<div class="mod" data-a="close"><div class="sheet" onclick="event.stopPropagation()">
+  <h1>${ed.nw?"Producto nuevo":"Editar producto"}</h1>
+  <label>Nombre<input id="f-n" value="${esc(i.name)}"></label>
+  <label>Precio en dólares (déjalo vacío si aún no lo defines)<input id="f-p" inputmode="decimal" value="${esc(i.price)}"></label>
+  <label>Categoría<input id="f-c" list="cats" value="${esc(i.cat)}"></label>
+  <datalist id="cats">${[...new Set(S.items.map(x=>x.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+  <label>Descripción<textarea id="f-d" rows="4">${esc(i.desc)}</textarea></label>
+  <label>${i.img?"Cambiar foto principal":"Foto principal"}<input id="f-f" type="file" accept="image/*"></label>
+  <div class="bar"><button class="btn" data-a="save" style="flex:1">Guardar</button><button class="btn o" data-a="close">Cancelar</button></div>
+  ${ed.nw?"":`<button class="btn d${armed==="del"?" arm":""}" data-a="del">${armed==="del"?"Toca otra vez para borrar":"Borrar producto"}</button>`}</div></div>`;
+}
+function draw(){
+  const a=$("#app");
+  if(!G||!G.t)return void(a.innerHTML=setup());
+  if(!S)return void(a.innerHTML=`<main><p class="mut" style="padding-top:60px">Cargando tu catálogo…</p></main><div class="msg">${esc(msg)}</div>`);
+  if(S.cfg&&S.cfg.ph&&sessionStorage.getItem("adm")!=="1")return void(a.innerHTML=lock());
+  a.innerHTML=head()+`<main>${tab==="p"?prods():ords()}</main>
+  <nav class="nav"><button class="${tab==="p"?"on":""}" data-a="tab" data-t="p">Productos</button><button class="${tab==="o"?"on":""}" data-a="tab" data-t="o">Pedidos</button></nav>
+  <div class="msg">${esc(msg)}</div>${ed?sheet():""}`;
+}
+
+/* ---------- datos ---------- */
+async function boot(){
+  if(!G||!G.t)return draw();
+  try{S=(await fetchPage()).d}catch(e){say(e.message);S=null;G.t="";localStorage.setItem("gh",JSON.stringify(G))}
+  draw();if(S&&tab==="o")loadOrders();
+}
+async function loadOrders(){
+  orders=null;draw();
+  try{
+    const r=await api("reservas"),L=r.ok?(await r.json()).filter(f=>/^R-.+\.json$/.test(f.name)).map(f=>f.name.slice(0,-5)).slice(0,40):[];
+    orders=await Promise.all(L.map(async code=>({code,c:trkOf(code),s:await stOf(trkOf(code))})));
+  }catch(e){orders=[]}
+  draw();
+}
+async function stOf(c){try{const r=await api("pedidos/"+c+".json");if(!r.ok)return 0;const s=JSON.parse(un((await r.json()).content)).s|0;return s===9?3:s}catch(e){return 0}}
+async function setStatus(o,k){
+  const u="pedidos/"+o.c+".json",a=await api(u),h=a.ok?(await a.json()).sha:undefined;
+  const r=await put(u,b64(JSON.stringify({s:k===3?9:k,u:Date.now()})),h,"Estado de pedido");if(!r.ok)throw Error("No se pudo guardar el estado. Revisa tu token.");
+  if(k===3&&o.code){const v="reservas/"+o.code+".json",b=await api(v);if(b.ok)await api(v,{method:"DELETE",body:JSON.stringify({message:"Pedido entregado",sha:(await b.json()).sha})});}
+  o.s=k;
+}
+async function shrink(f){
+  const i=await createImageBitmap(f),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");
+  c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.82).split(",")[1];
+}
+async function saveProduct(){
+  const v=id=>$("#"+id).value.trim(),i=ed.it,name=v("f-n");
+  if(!name)throw Error("Escribe el nombre del producto.");
+  const pr=v("f-p").replace(",","."),price=pr===""?"":Number(pr);if(pr!==""&&isNaN(price))throw Error("El precio debe ser un número, por ejemplo 12.5");
+  let path=i.img;const f=$("#f-f").files[0];
+  if(f){path="media/"+i.id+"-"+Date.now().toString(36)+".jpg";const r=await put(path,await shrink(f),"","Foto de producto");if(!r.ok)throw Error("No se pudo subir la foto ("+r.status+").")}
+  const n={...i,name,price,cat:v("f-c"),desc:$("#f-d").value.trim(),img:path};
+  await mutate(d=>{const k=d.items.findIndex(x=>x.id===i.id);if(k<0)d.items.unshift({...n,ok:true,tag:"new",tn:Date.now(),imgs:[],cols:""});else d.items[k]={...d.items[k],...n}},ed.nw?"Producto nuevo: "+name:"Producto editado: "+name);
+  ed=null;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;$("#list").innerHTML=plist()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"){const t=e.target.id;if(t==="pw")$("[data-a=unlock]").click();if(t==="lk")$("[data-a=addl]").click()}});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.i;
+  if(a==="conn"){
+    const [o,r]=$("#rp").value.trim().split("/"),t=$("#tk").value.trim();if(!o||!r||!t)return say("Completa el repositorio (usuario/nombre) y el token.");
+    G={o,r,t,p:(G&&G.p)||"index.html"};try{localStorage.setItem("gh",JSON.stringify(G))}catch(x){}draw();say("Conectando…");boot();
+  }else if(a==="unlock"){
+    if(await sha($("#pw").value)===S.cfg.ph){sessionStorage.setItem("adm","1");draw()}else say("Contraseña incorrecta.");
+  }else if(a==="out"){try{sessionStorage.removeItem("adm");G.t="";localStorage.setItem("gh",JSON.stringify(G))}catch(x){}S=null;orders=null;draw()}
+  else if(a==="tab"){tab=b.dataset.t;armed="";draw();if(tab==="o"&&!orders)loadOrders()}
+  else if(a==="tg"){const it=S.items.find(x=>x.id===id),on=!it.ok;run(()=>mutate(d=>{d.items.find(x=>x.id===id).ok=on},"Disponibilidad: "+it.name),on?"Disponible":"Marcado como agotado")}
+  else if(a==="new"){ed={nw:true,it:{id:"p"+Date.now(),name:"",price:"",cat:"",desc:"",img:""}};armed="";draw()}
+  else if(a==="ed"){ed={nw:false,it:S.items.find(x=>x.id===id)};armed="";draw()}
+  else if(a==="close"){if(e.target===b||b.tagName==="BUTTON"){ed=null;armed="";draw()}}
+  else if(a==="save")run(saveProduct,"Guardado. La app lo muestra en unos segundos; la web tarda 1 o 2 minutos.");
+  else if(a==="del"){
+    if(armed!=="del"){armed="del";draw();return}
+    const i=ed.it;run(async()=>{await mutate(d=>{d.items=d.items.filter(x=>x.id!==i.id)},"Producto borrado: "+i.name);ed=null},"Producto borrado");
+  }else if(a==="st"){
+    const o=orders[+b.dataset.n],k=+b.dataset.k;
+    if(k===3&&armed!==o.c){armed=o.c;draw();return}
+    run(()=>setStatus(o,k),"Estado: "+STEPS[k]).then(()=>{if(k===3)loadOrders()});
+  }else if(a==="addl"){
+    const c=($("#lk").value.split("s=").pop()||"").trim().split(".")[0].toLowerCase();if(!c)return say("Pega el enlace de seguimiento que recibió el cliente.");
+    if(!orders)orders=[];if(!orders.some(o=>o.c===c))orders.unshift({code:codeOf(c),c,s:await stOf(c)});draw();
+  }
+});
+boot();
+</script></body></html>
