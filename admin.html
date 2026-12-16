@@ -1,198 +1,203 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2B1B1A">
 <title>Elian Art’s · Administración</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2B1B1A">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Admin Elian">
+<link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
 <style>
-:root{--bg:#2B1B1A;--card:#2a1b22;--line:#42303a;--ink:#f3e6ea;--mut:#b99aa5;--rose:#e07a98;--gold:#d3b06a;--ok:#6fd49a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1{font:700 30px "Cormorant Garamond",Georgia,serif;margin:0;color:#f6c9d6}
-button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-label{display:grid;gap:4px;color:var(--mut);font-size:14px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.mut{color:var(--mut)}
-.top{max-width:640px;margin:0 auto;padding:16px 16px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-main{max-width:640px;margin:0 auto;padding:8px 16px calc(96px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;align-content:start}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#21141a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav button{flex:1;border:0;background:none;padding:14px 8px;color:var(--mut);cursor:pointer}
-.nav button.on{color:var(--gold);box-shadow:inset 0 2px var(--gold)}
-.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--gold);color:#2b1b1a;font-weight:600;cursor:pointer}
-.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
-.btn.d{background:none;color:#ff8a9d;border:1px solid #ff8a9d66}
-.btn.arm{background:#ff5d7a;color:#fff;border-color:#ff5d7a}
-.btn.s{padding:6px 12px;font-size:14px}
-.bar{display:flex;gap:8px}
-.g{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
-.row.off{opacity:.6}
-.th{width:56px;height:56px;border-radius:8px;background:#3a2430 center/cover}
-.row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--mut)}
-.ac{display:grid;gap:6px;justify-items:end}
-.sw{width:46px;height:26px;border-radius:99px;border:0;background:#5a4150;position:relative;cursor:pointer}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(20px)}
-.ord{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
-.ord b{font:700 22px "Cormorant Garamond",Georgia,serif;color:#f6c9d6}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.seg button{border:1px solid var(--line);background:none;border-radius:8px;padding:8px 2px;font-size:13px;cursor:pointer}
-.seg button.on{background:var(--gold);border-color:var(--gold);color:#2b1b1a;font-weight:600}
-.seg button.arm{background:#ff5d7a;border-color:#ff5d7a;color:#fff}
-.mod{position:fixed;inset:0;background:#000b;display:grid;place-items:end center;z-index:5}
-.sheet{background:var(--bg);border:1px solid var(--line);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
-.msg{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;z-index:9;text-align:center;pointer-events:none}
-.msg:not(:empty){background:#4a2230;border:1px solid var(--gold);border-radius:12px;padding:10px 14px}
-</style></head><body><div id="app"></div>
+:root{--bg:#2B1B1A;--ink:#f3e6ea;--mut:#b99aa5;--rose:#e07a98;--gold:#d3b06a;--card:#2a1b22;--line:#42303a;--ok:#6fd49a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;max-width:100%;overflow-x:hidden}
+body{padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(84px + env(safe-area-inset-bottom,0px))}
+h2{margin:6px 0 12px;font-size:26px;color:var(--rose)}h3{margin:0 0 10px;font-size:20px;color:var(--gold)}
+.m{color:var(--mut);font-size:14px}.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;display:grid;gap:8px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+label{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-top:4px;display:block}label.ck{display:flex;gap:8px;align-items:center;color:var(--ink);text-transform:none;font-size:16px;letter-spacing:0}label.ck input{width:auto}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:12px 14px;margin:6px 0 0;font:inherit;font-weight:600;background:var(--rose);color:#fff;cursor:pointer}
+.btn.o{background:transparent;color:var(--rose);border:1px solid var(--rose)}.btn.d{background:#8f2438}.btn:disabled{opacity:.5}
+.row{text-align:left;color:var(--ink);font:inherit;grid-template-columns:1fr auto;align-items:center;cursor:pointer;width:100%}.row small{grid-column:1/-1;color:var(--mut)}
+.pill{background:var(--rose);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px}.pill.off{background:#6b5a62}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.th{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:6px;font:inherit;display:grid;gap:4px;cursor:pointer}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1f1316;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:10.5px;display:grid;gap:2px;padding:4px 0;cursor:pointer}nav button span{font-size:20px}nav button.on{color:var(--rose)}
+#sh{position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:flex-end}#sh[hidden],#t[hidden]{display:none}
+.sb{background:var(--bg);border-radius:18px 18px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-height:92vh;overflow:auto;position:relative}
+.x{position:absolute;top:10px;right:10px;background:var(--card);color:var(--ink);border:0;border-radius:50%;width:34px;height:34px;font-size:15px}
+.big{width:100%;border-radius:10px;margin:6px 0}
+#t{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-weight:600}
+.tns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.tn{width:68px;height:68px;border-radius:10px;background:var(--card) center/cover;border:2px solid var(--line);cursor:pointer;display:block;padding:0}.tn.rm{opacity:.3;border-color:#c33}.sw{display:flex;gap:8px;margin-bottom:6px}.sw .btn{margin:0}.vd{font-size:13px;color:var(--mut)}
+</style></head><body>
+<main id="v"></main><nav id="nv"></nav><div id="sh" hidden></div><div id="t" hidden role="status"></div>
 <script>
-const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const b64=s=>btoa(unescape(encodeURIComponent(s))),un=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
-const RX=/(<script id="data" type="application\/json">)([\s\S]*?)(<\/script>)/,STEPS=["Recibido","Preparando","En camino","Entregado"];
-let G=null;try{G=JSON.parse(localStorage.getItem("gh")||"null")}catch(e){}
-let S=null,tab="p",q="",orders=null,ed=null,msg="",armed="",busy=false,photo=null;
-const PG=()=>(G&&G.p)||"index.html";
-const api=(p,o={})=>fetch("https://api.github.com/repos/"+G.o+"/"+G.r+"/contents/"+p,{...o,headers:{Authorization:"Bearer "+G.t,Accept:"application/vnd.github+json"},cache:"no-store"});
-const put=(p,c,sha,m)=>api(p,{method:"PUT",body:JSON.stringify({message:m,content:c,...(sha?{sha}:{})})});
-const img=p=>!p?"":/^https?:/.test(p)?p:"https://raw.githubusercontent.com/"+G.o+"/"+G.r+"/HEAD/"+p;
-async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("elianart:"+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-function say(t){msg=t;const m=$(".msg");if(m)m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>{msg="";const m=$(".msg");if(m)m.textContent=""},4500)}
-
-async function fetchPage(){
-  const r=await api(PG());if(r.status===401)throw Error("El token no es válido o venció. Pulsa Salir y conecta de nuevo.");
-  if(!r.ok)throw Error("No pude leer la página en GitHub ("+r.status+").");
-  const j=await r.json(),h=un(j.content),m=h.match(RX);if(!m)throw Error("No encontré el catálogo dentro de index.html.");
-  return{h,sha:j.sha,d:JSON.parse(m[2])};
+const $=s=>document.querySelector(s),v=$("#v"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let C={};try{C=JSON.parse(localStorage.getItem("adm")||"{}");}catch(e){}
+const H=()=>({Authorization:"Bearer "+C.t,Accept:"application/vnd.github+json"}),api=p=>"https://api.github.com/repos/"+C.r+"/contents/"+p;
+const toast=m=>{const t=$("#t");t.textContent=m;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,3800);};
+const sheet=h=>{const s=$("#sh");s.innerHTML='<div class="sb"><button class="x" onclick="shut()" aria-label="Cerrar">✕</button>'+h+'</div>';s.hidden=false;},shut=()=>{$("#sh").hidden=true;};
+const enc=s=>{const u=new TextEncoder().encode(s);let b="";for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b);};
+const dec=j=>new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const fd=u=>u?new Date(u).toLocaleString("es",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+async function gget(p){const r=await fetch(api(p)+"?t="+Date.now(),{headers:H(),cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw new Error("GitHub "+r.status+(r.status===401?": token no válido":""));return r.json();}
+async function gput(p,text,msg){for(let k=0;k<2;k++){const a=await gget(p).catch(()=>null);const r=await fetch(api(p),{method:"PUT",headers:H(),body:JSON.stringify({message:msg,content:enc(text),...(a&&a.sha?{sha:a.sha}:{})})});if(r.ok)return true;if(r.status!==409&&r.status!==422)return false;}return false;}
+async function gdel(p,msg){const a=await gget(p).catch(()=>null);if(!a)return true;const r=await fetch(api(p),{method:"DELETE",headers:H(),body:JSON.stringify({message:msg,sha:a.sha})});return r.ok;}
+/* ---- Cloudinary ---- */
+const cB=()=>"https://res.cloudinary.com/"+encodeURIComponent(C.n||"")+"/image/",sha1=s=>crypto.subtle.digest("SHA-1",new TextEncoder().encode(s));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""),b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_");
+async function cUrl(code){const pid="reservas/"+code,ok=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(1);i.onerror=()=>r(0);i.src=u;});
+  if(C.s){const u=cB()+"authenticated/s--"+b64u(await sha1(pid+C.s)).slice(0,8)+"--/"+pid;if(await ok(u))return u;}
+  const u=cB()+"upload/"+pid;return (await ok(u))?u:"";}
+async function cdel(code){if(!C.n||!C.k||!C.s)return false;
+  const one=async ty=>{try{const ts=Math.floor(Date.now()/1000),pid="reservas/"+code,sg=hex(await sha1("invalidate=true&public_id="+pid+"&timestamp="+ts+(ty?"&type="+ty:"")+C.s)),f=new FormData();
+    f.append("public_id",pid);f.append("timestamp",ts);f.append("api_key",C.k);f.append("signature",sg);f.append("invalidate","true");if(ty)f.append("type",ty);
+    const r=await fetch("https://api.cloudinary.com/v1_1/"+encodeURIComponent(C.n)+"/image/destroy",{method:"POST",body:f});return r.ok?((await r.json()).result||""):"";}catch(e){return"";}};
+  const a=await one("authenticated");if(a==="ok")return true;const b=await one("");return b==="ok"||(a==="not found"&&b==="not found");}
+/* ---- Pedidos ---- */
+const ST=["Recibido","Preparando","En camino","Entregado"];
+const codeOf=t=>{t=String(t||"").trim();if(/^r-[a-z0-9]{4,10}$/i.test(t))t=("r"+t.slice(2).toLowerCase()).padEnd(6,"0");else{if(t.includes("s="))t=t.split("s=").pop();t=t.split(".")[0].toLowerCase();}return /^[a-z0-9]{6,12}$/.test(t)?t:(toast("Código o enlace no válido"),"");};
+async function vPed(){
+  v.innerHTML='<h2>Pedidos</h2><div class="c"><input id="q" placeholder="Pega el enlace o el código (R-AB12CD)"><button class="btn" id="qb">Abrir pedido</button></div><div id="pl"><p class="m">Cargando…</p></div>';
+  $("#qb").onclick=()=>{const c=codeOf($("#q").value);if(c)pedOpen(c);};
+  try{const d=await gget("pedidos"),f=(Array.isArray(d)?d:[]).filter(x=>x.name.endsWith(".json")).slice(-40);
+    const rows=await Promise.all(f.map(async x=>{try{return{c:x.name.slice(0,-5),d:JSON.parse(dec(await gget("pedidos/"+x.name)))};}catch(e){return null;}}));
+    const L=rows.filter(x=>x&&x.d.s!==9).sort((a,b)=>(b.d.u||0)-(a.d.u||0));
+    $("#pl").innerHTML=L.length?L.map(x=>'<button class="c row" data-c="'+esc(x.c)+'"><b>'+esc(x.c)+'</b><span class="pill">'+(ST[x.d.s]||"?")+'</span><small>'+fd(x.d.u)+'</small></button>').join(""):'<p class="m">No hay pedidos con estado guardado. Pega arriba el enlace o el código del cliente.</p>';
+    document.querySelectorAll("#pl .row").forEach(b=>b.onclick=()=>pedOpen(b.dataset.c));
+  }catch(e){$("#pl").innerHTML='<p class="m">No se pudo cargar: '+esc(e.message)+'. Revisa Ajustes.</p>';}
 }
-async function mutate(fn,note){
-  const p=await fetchPage();fn(p.d);
-  const out=p.h.replace(RX,(_,a,b,c)=>a+JSON.stringify(p.d).replace(/<\//g,"<\\/")+c);
-  const r=await put(PG(),b64(out),p.sha,note);if(!r.ok)throw Error("GitHub no aceptó el guardado ("+r.status+"). Intenta de nuevo.");
-  S=p.d;
+async function pedOpen(c){
+  let d=null;try{const j=await gget("pedidos/"+c+".json");d=j&&JSON.parse(dec(j));}catch(e){return toast("No se pudo consultar: "+e.message);}
+  const [o,r]=C.r.split("/"),link="https://"+o.toLowerCase()+".github.io/"+r+"/#s="+c;
+  sheet('<h3>Pedido '+esc(c)+'</h3><p class="m">'+(d?(d.s===9?"Ya entregado":ST[d.s]||"?")+" · "+fd(d.u):"Aún sin estado")+'</p>'+ST.slice(0,3).map((x,k)=>'<button class="btn '+(d&&d.s===k?"":"o")+'" data-s="'+k+'">'+x+'</button>').join("")+'<button class="btn d" data-s="3">✔ Entregado y borrar datos</button><button class="btn o" id="cp">Copiar enlace del cliente</button>');
+  $("#cp").onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("Enlace copiado"),()=>toast(link));
+  document.querySelectorAll("#sh [data-s]").forEach(b=>b.onclick=async()=>{const s=+b.dataset.s;if(s===3)return entregar(c);b.disabled=true;
+    toast(await gput("pedidos/"+c+".json",JSON.stringify({s,u:Date.now()}),"Estado de pedido")?"Guardado: "+ST[s]:"No se pudo guardar");shut();vPed();});
 }
-async function run(f,ok){
-  if(busy)return;busy=true;say("Guardando…");
-  try{await f();say(ok||"Guardado")}catch(e){say(e.message||"Algo falló. Revisa tu internet.")}
-  busy=false;armed="";draw();
+async function entregar(c){
+  if(!confirm("¿Marcar como entregado?\nSe borra el comprobante y al cliente se le quita de «Mis reservas»."))return;toast("Procesando…");
+  const ok=await gput("pedidos/"+c+".json",JSON.stringify({s:9,u:Date.now()}),"Pedido entregado");let ok2=true,ok3=true;
+  if(ok&&/^r[a-z0-9]{6}$/.test(c)){const code="R-"+c.slice(1).toUpperCase();ok2=await gdel("reservas/"+code+".json","Pedido entregado");ok3=await cdel(code);}
+  shut();toast(!ok?"No se pudo. Revisa internet y token":ok2&&ok3?"Listo: entregado y comprobante borrado":"Entregado, pero el comprobante no se borró. Revisa la API de Cloudinary en Ajustes.");vPed();
 }
-
-/* ---------- pantallas ---------- */
-const setup=()=>`<main style="padding-top:48px"><h1>Elian Art’s</h1><p class="mut">Conecta tu catálogo de GitHub para administrarlo desde aquí.</p>
-<label>Repositorio<input id="rp" value="${esc(G&&G.o?G.o+"/"+G.r:"carlosywendy2411-design/kako")}"></label>
-<label>Token de GitHub (permiso Contents: lectura y escritura)<input id="tk" type="password" autocomplete="off"></label>
-<button class="btn" data-a="conn">Conectar</button></main><div class="msg">${esc(msg)}</div>`;
-const lock=()=>`<main style="padding-top:48px"><h1>Administración</h1><p class="mut">Escribe la contraseña de administrador de tu catálogo.</p>
-<input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn" data-a="unlock">Entrar</button></main><div class="msg">${esc(msg)}</div>`;
-const head=()=>`<header class="top"><div><h1>Elian Art’s</h1><span class="mut">Administración</span></div><button class="btn o s" data-a="out">Salir</button></header>`;
-
-function plist(){
-  const k=q.trim().toLowerCase(),L=S.items.filter(i=>!k||(i.name+" "+(i.cat||"")).toLowerCase().includes(k));
-  if(!L.length)return`<p class="mut">${S.items.length?"Ningún producto coincide con la búsqueda.":"Aún no hay productos. Toca «+ Nuevo» para agregar el primero."}</p>`;
-  return L.map(i=>`<div class="row${i.ok?"":" off"}"><div class="th" style="background-image:url('${esc(img(i.img))}')"></div>
-  <div><b>${esc(i.name)}</b><small>${i.price!==""&&i.price!=null?"$"+i.price:"Sin precio"} · ${esc(i.cat||"Sin categoría")}${i.ok?"":" · Agotado"}</small></div>
-  <div class="ac"><button class="sw${i.ok?" on":""}" data-a="tg" data-i="${esc(i.id)}" aria-label="Disponible"></button><button class="btn o s" data-a="ed" data-i="${esc(i.id)}">Editar</button></div></div>`).join("");
+/* ---- Comprobantes ---- */
+async function vCmp(){
+  v.innerHTML='<h2>Comprobantes</h2><div class="c"><input id="q" placeholder="Código, ej: R-AB12CD"><button class="btn" id="qb">Ver comprobante</button></div><div id="cl"><p class="m">Cargando…</p></div>';
+  $("#qb").onclick=()=>{const t=$("#q").value.trim().toUpperCase();/^R-[A-Z0-9]{4,10}$/.test(t)?cmpOpen(t):toast("Escribe el código así: R-AB12CD");};
+  if(!C.n)return $("#cl").innerHTML='<p class="m">Falta el cloud name en Ajustes.</p>';
+  let L=null;try{const r=await fetch(cB()+"list/reservas.json?_="+Date.now());if(r.ok)L=(await r.json()).resources||[];}catch(e){}
+  $("#cl").innerHTML=L===null||!L.length?'<p class="m">No hay comprobantes públicos en lista. Los privados se abren con el código que llega en el WhatsApp del cliente.</p>':'<p class="m">⚠ Estas fotos son públicas (subidas antes del preset privado). Bórralas al entregar el pedido.</p><div class="g">'+L.sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).map(x=>'<button class="th" data-c="'+esc(x.public_id.split("/").pop())+'"><img loading="lazy" alt="" src="'+esc(cB()+"upload/w_300,c_limit,q_auto/v"+x.version+"/"+x.public_id+"."+x.format)+'"><b>'+esc(x.public_id.split("/").pop())+'</b></button>').join("")+'</div>';
+  document.querySelectorAll("#cl .th").forEach(b=>b.onclick=()=>cmpOpen(b.dataset.c));
 }
-const prods=()=>`<div class="bar"><input id="q" placeholder="Buscar producto…" value="${esc(q)}"><button class="btn" data-a="new">+ Nuevo</button></div>
-<div class="g" id="list">${plist()}</div>`;
-
-const trkOf=code=>"r"+String(code).slice(2).toLowerCase().padEnd(6,"0");
-const codeOf=c=>c.length===7&&c[0]==="r"?"R-"+c.slice(1).toUpperCase():"";
-function olist(){
-  if(!orders)return`<p class="mut">Cargando pedidos…</p>`;
-  if(!orders.length)return`<p class="mut">No hay reservas pendientes. Cuando un cliente reserve, aparecerá aquí.</p>`;
-  return orders.map((o,n)=>`<div class="ord"><b>${esc(o.code||o.c)}</b>
-  <div class="seg">${STEPS.map((s,k)=>`<button class="${k===3&&armed===o.c?"arm":o.s===k?"on":""}" data-a="st" data-n="${n}" data-k="${k}">${k===3&&armed===o.c?"¿Seguro?":s}</button>`).join("")}</div>
-  ${armed===o.c?`<small class="mut">Al entregar se borra la reserva y el cliente deja de verla. Toca otra vez para confirmar.</small>`:""}</div>`).join("");
+async function cmpOpen(code){
+  sheet('<h3>'+esc(code)+'</h3><p class="m">Buscando…</p>');
+  const [u,j]=await Promise.all([cUrl(code),gget("reservas/"+code+".json").catch(()=>null)]),s=j?(JSON.parse(dec(j)).s|0):0;
+  sheet('<h3>'+esc(code)+'</h3>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img class="big" alt="Comprobante" src="'+esc(u)+'"></a>':'<p class="m">No se encontró. Si es de un preset privado, guarda la API secret en Ajustes.</p>')+'<p><b>'+(s===1?"✓ Verificado":"En verificación")+'</b></p><button class="btn '+(s?"o":"")+'" data-v="0">En verificación</button><button class="btn '+(s?"":"o")+'" data-v="1">Verificado</button>'+(u?'<button class="btn d" id="cx">🗑 Borrar comprobante</button>':""));
+  document.querySelectorAll("#sh [data-v]").forEach(b=>b.onclick=async()=>{toast(await gput("reservas/"+code+".json",JSON.stringify({s:+b.dataset.v,u:Date.now()}),"Estado de reserva")?"Guardado":"No se pudo guardar");cmpOpen(code);});
+  const x=$("#cx");if(x)x.onclick=async()=>{if(!confirm("¿Borrar este comprobante? Es definitivo."))return;toast("Borrando…");toast(await cdel(code)?"Comprobante borrado":"No se pudo borrar. Revisa la API de Cloudinary en Ajustes");shut();vCmp();};
 }
-const ords=()=>`<div class="bar"><input id="lk" placeholder="Pegar enlace de seguimiento del cliente"><button class="btn o" data-a="addl">Abrir</button></div><div class="g" id="olist">${olist()}</div>`;
-
-function sheet(){
-  const i=ed.it;
-  return`<div class="mod" data-a="close"><div class="sheet" onclick="event.stopPropagation()">
-  <h1>${ed.nw?"Producto nuevo":"Editar producto"}</h1>
-  <label>Nombre<input id="f-n" value="${esc(i.name)}"></label>
-  <label>Precio en dólares (déjalo vacío si aún no lo defines)<input id="f-p" inputmode="decimal" value="${esc(i.price)}"></label>
-  <label>Categoría<input id="f-c" list="cats" value="${esc(i.cat)}"></label>
-  <datalist id="cats">${[...new Set(S.items.map(x=>x.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-  <label>Descripción<textarea id="f-d" rows="4">${esc(i.desc)}</textarea></label>
-  <label>${i.img?"Cambiar foto principal":"Foto principal"}<input id="f-f" type="file" accept="image/*"></label>
-  <div class="bar"><button class="btn" data-a="save" style="flex:1">Guardar</button><button class="btn o" data-a="close">Cancelar</button></div>
-  ${ed.nw?"":`<button class="btn d${armed==="del"?" arm":""}" data-a="del">${armed==="del"?"Toca otra vez para borrar":"Borrar producto"}</button>`}</div></div>`;
+/* ---- Productos ---- */
+let IT=null;
+async function loadIdx(){const j=await gget(C.p||"index.html");if(!j)throw new Error("No encontré index.html");const t=dec(j),m=t.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);if(!m)throw new Error("No encontré el catálogo");return{t,d:JSON.parse(m[1])};}
+async function vPro(){
+  v.innerHTML='<h2>Productos</h2>'+parSwitch(0)+'<button class="btn" id="np">+ Nuevo producto</button><div class="c" style="margin-top:10px"><input id="q" placeholder="Buscar producto…"></div><div id="pl"><p class="m">Cargando…</p></div>';
+  try{IT=(await loadIdx()).d.items;}catch(e){return $("#pl").innerHTML='<p class="m">No se pudo cargar el catálogo: '+esc(e.message)+'</p>';}
+  const draw=()=>{const q=$("#q").value.toLowerCase();$("#pl").innerHTML=IT.filter(i=>((i.name||"")+" "+(i.cat||"")).toLowerCase().includes(q)).map(i=>'<button class="c row" data-i="'+esc(i.id)+'"><b>'+esc(i.name)+'</b><span class="pill '+(i.ok?"":"off")+'">'+(i.ok?"$"+esc(i.price):"Agotado")+'</span><small>'+esc(i.cat||"")+'</small></button>').join("")||'<p class="m">Sin resultados.</p>';document.querySelectorAll("#pl .row").forEach(b=>b.onclick=()=>proOpen(b.dataset.i));};
+  $("#np").onclick=()=>proOpen(null);$("#tp2").onclick=vPar;$("#q").oninput=draw;draw();
 }
-function draw(){
-  const a=$("#app");
-  if(!G||!G.t)return void(a.innerHTML=setup());
-  if(!S)return void(a.innerHTML=`<main><p class="mut" style="padding-top:60px">Cargando tu catálogo…</p></main><div class="msg">${esc(msg)}</div>`);
-  if(S.cfg&&S.cfg.ph&&sessionStorage.getItem("adm")!=="1")return void(a.innerHTML=lock());
-  a.innerHTML=head()+`<main>${tab==="p"?prods():ords()}</main>
-  <nav class="nav"><button class="${tab==="p"?"on":""}" data-a="tab" data-t="p">Productos</button><button class="${tab==="o"?"on":""}" data-a="tab" data-t="o">Pedidos</button></nav>
-  <div class="msg">${esc(msg)}</div>${ed?sheet():""}`;
+const pic=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8));};im.onerror=no;im.src=u;});
+const fb64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f);});
+function proOpen(id){
+  const nw=!id,i=nw?{id:"p"+Date.now(),name:"",price:"",cat:"",desc:"",ok:true,tag:"new",cols:"",imgs:[],img:"",vid:""}:IT.find(x=>x.id===id);if(!i)return;
+  const rm=new Set(),cats=[...new Set(IT.map(x=>x.cat).filter(Boolean))],ex=[i.img,...(i.imgs||[])].filter(Boolean);
+  sheet('<h3>'+(nw?"Nuevo producto":"Editar producto")+'</h3><label>Nombre</label><input id="e-n" value="'+esc(i.name)+'"><label>Precio (USD)</label><input id="e-p" type="number" step="0.01" min="0" inputmode="decimal" value="'+esc(i.price)+'"><label>Categoría</label><input id="e-c" list="cl" value="'+esc(i.cat||"")+'" placeholder="Ej: Ramos"><datalist id="cl">'+cats.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><label>Descripción</label><textarea id="e-d" rows="3">'+esc(i.desc||"")+'</textarea>'
+   +(ex.length?'<label>Fotos actuales (toca para quitar)</label><div class="tns">'+(i.imgs||[]).map(u=>'<button type="button" class="tn" data-u="'+esc(u)+'" style="background-image:url(\''+esc(u)+'\')" aria-label="Quitar foto"></button>').join("")+'</div>'+(i.img?'<p class="vd">La foto principal se cambia subiendo otra abajo.</p>':""):"")
+   +'<label>'+(i.img?"Cambiar foto principal":"Foto principal")+'</label><input id="e-i" type="file" accept="image/*"><label>Más fotos (puedes elegir varias)</label><input id="e-m" type="file" accept="image/*" multiple><label>Video (máximo 25 MB)</label><input id="e-v" type="file" accept="video/*">'
+   +(i.vid?'<label class="ck"><input type="checkbox" id="e-vx"> Quitar el video actual</label>':"")
+   +'<label class="ck"><input type="checkbox" id="e-o" '+(i.ok?"checked":"")+'> Disponible</label><label>Etiqueta</label><select id="e-t"><option value="">Sin etiqueta</option><option value="new" '+(i.tag==="new"?"selected":"")+'>✨ Nuevo (se quita sola a los 10 días)</option><option value="top" '+(i.tag==="top"?"selected":"")+'>🔥 Más pedido</option></select><label>Colores disponibles</label><input id="e-k" value="'+esc(i.cols||"")+'" placeholder="Rojo, Rosado, Blanco"><p class="vd">Vacío = automático. Escribe - para no pedir color.</p><button class="btn" id="e-s">'+(nw?"Crear producto":"Guardar cambios")+'</button>'+(nw?"":'<button class="btn d" id="e-x">Eliminar producto</button>'));
+  document.querySelectorAll("#sh .tn").forEach(b=>b.onclick=()=>{const u=b.dataset.u;rm.has(u)?rm.delete(u):rm.add(u);b.classList.toggle("rm",rm.has(u));});
+  const run=async(fn,okm)=>{try{const x=await loadIdx(),a=x.d.items.findIndex(z=>z.id===i.id);if(a<0&&!nw)throw new Error("El producto ya no existe");fn(x.d,a);
+    const js=JSON.stringify(x.d).replace(/</g,"\\u003c"),t=x.t.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,p,q)=>p+js+q).replace(/const BUILD=(\d+)/,(m,n)=>"const BUILD="+(+n+1));
+    if(!(await gput(C.p||"index.html",t,"Catálogo desde la app de administración")))throw new Error("GitHub no aceptó el guardado");toast(okm+" La web se actualiza en 1 o 2 minutos.");shut();vPro();return true;}catch(e){toast(e.message);return false;}};
+  $("#e-s").onclick=async()=>{const bt=$("#e-s");
+    const name=$("#e-n").value.trim();if(!name)return toast("Escribe el nombre del producto");
+    const f=$("#e-i").files[0],ms=[...$("#e-m").files],vf=$("#e-v").files[0];if(vf&&vf.size>25*1048576)return toast("El video pesa más de 25 MB. Comprímelo e inténtalo otra vez.");
+    bt.disabled=true;let n=0;const tot=(f?1:0)+ms.length+(vf?1:0);
+    try{const up=async(file,vid)=>{toast("Subiendo archivo "+(++n)+" de "+tot+"…");const ext=vid?(file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4"):"jpg",path="media/"+i.id+"-"+Date.now().toString(36)+n+"."+ext,b=vid?await fb64(file):(await pic(file)).split(",")[1];
+        const r=await fetch(api(path),{method:"PUT",headers:H(),body:JSON.stringify({message:"Agregar archivo del catálogo",content:b})});if(!r.ok)throw new Error("GitHub no aceptó un archivo ("+r.status+")");return path;};
+      const img=f?await up(f):"",more=[];for(const g of ms)more.push(await up(g));const vid=vf?await up(vf,1):"";
+      toast("Guardando en el catálogo…");
+      const ok=await run((d,a)=>{const o=a<0?{id:i.id,imgs:[]}:d.items[a],pt=o.tag,t=$("#e-t").value;
+        Object.assign(o,{name,price:parseFloat($("#e-p").value)||0,cat:$("#e-c").value.trim(),desc:$("#e-d").value.trim(),ok:$("#e-o").checked,tag:t,cols:$("#e-k").value.trim()});
+        if(t==="new"&&(pt!=="new"||!o.tn))o.tn=Date.now();
+        if(img)o.img=img;o.imgs=(o.imgs||[]).filter(u=>!rm.has(u)).concat(more);
+        if(vid)o.vid=vid;else if($("#e-vx")&&$("#e-vx").checked)o.vid="";
+        if(a<0)d.items.unshift(o);},nw?"Producto creado.":"Guardado.");
+      if(!ok)bt.disabled=false;
+    }catch(e){toast(e.message||"No se pudo subir el archivo");bt.disabled=false;}};
+  const dx=$("#e-x");if(dx)dx.onclick=()=>{if(confirm("¿Eliminar «"+i.name+"» del catálogo?"))run((d,a)=>d.items.splice(a,1),"Eliminado.");};
 }
-
-/* ---------- datos ---------- */
-async function boot(){
-  if(!G||!G.t)return draw();
-  try{S=(await fetchPage()).d}catch(e){say(e.message);S=null;G.t="";localStorage.setItem("gh",JSON.stringify(G))}
-  draw();if(S&&tab==="o")loadOrders();
+/* ---- Más gustados y datos ---- */
+async function vLik(){
+  v.innerHTML='<h2>Más gustados</h2><div id="ll"><p class="m">Cargando…</p></div>';
+  if(!C.n)return $("#ll").innerHTML='<p class="m">Falta el cloud name en Ajustes.</p>';
+  let L=null;try{const r=await fetch(cB()+"list/likes.json?_="+Date.now());if(r.ok)L=(await r.json()).resources||[];}catch(e){}
+  if(!IT)try{IT=(await loadIdx()).d.items;}catch(e){IT=[];}
+  const cnt={};(L||[]).forEach(x=>{const p=x.public_id.split("/")[1];if(p)cnt[p]=(cnt[p]||0)+1;});
+  const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  $("#ll").innerHTML='<div class="c"><b>'+IT.length+' productos · '+IT.filter(i=>i.ok).length+' disponibles</b><span class="m">'+(L===null?"No se pudo cargar la lista de «me gusta» (activa «Resource list» en Cloudinary).":(L.length+" «me gusta» en total"))+'</span></div>'+(rows.length?rows.map(([p,n])=>{const i=IT.find(x=>x.id===p);return '<div class="c row"><b>'+esc(i?i.name:"Producto eliminado")+'</b><span class="pill">♥ '+n+'</span><small>'+esc(i?i.cat||"":"")+'</small></div>';}).join(""):"");
 }
-async function loadOrders(){
-  orders=null;draw();
-  try{
-    const r=await api("reservas"),L=r.ok?(await r.json()).filter(f=>/^R-.+\.json$/.test(f.name)).map(f=>f.name.slice(0,-5)).slice(0,40):[];
-    orders=await Promise.all(L.map(async code=>({code,c:trkOf(code),s:await stOf(trkOf(code))})));
-  }catch(e){orders=[]}
-  draw();
+/* ---- Guardado general del catálogo ---- */
+async function saveData(fn,okm){try{const x=await loadIdx();fn(x.d);const js=JSON.stringify(x.d).replace(/</g,"\\u003c"),t=x.t.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,p,q)=>p+js+q).replace(/const BUILD=(\d+)/,(m,n)=>"const BUILD="+(+n+1));
+  if(!(await gput(C.p||"index.html",t,"Cambios desde la app de administración")))throw new Error("GitHub no aceptó el guardado");IT=x.d.items;toast(okm+" La web se actualiza en 1 o 2 minutos.");return true;}catch(e){toast(e.message);return false;}}
+async function upMedia(file,id,n){const path="media/"+id+"-"+Date.now().toString(36)+n+".jpg",b=(await pic(file)).split(",")[1],r=await fetch(api(path),{method:"PUT",headers:H(),body:JSON.stringify({message:"Agregar archivo del catálogo",content:b})});if(!r.ok)throw new Error("GitHub no aceptó la foto ("+r.status+")");return path;}
+const parSwitch=a=>'<div class="sw"><button class="btn '+(a?"o":"")+'" id="tp1">Productos</button><button class="btn '+(a?"":"o")+'" id="tp2">Componentes</button></div>';
+/* ---- Componentes (armar el detalle) ---- */
+async function vPar(){
+  v.innerHTML='<h2>Componentes</h2>'+parSwitch(1)+'<button class="btn" id="pn">+ Nuevo componente</button><div id="pl" style="margin-top:10px"><p class="m">Cargando…</p></div>';
+  $("#tp1").onclick=vPro;let P;
+  try{P=(await loadIdx()).d.parts||[];}catch(e){return $("#pl").innerHTML='<p class="m">No se pudo cargar: '+esc(e.message)+'</p>';}
+  $("#pn").onclick=()=>parOpen(null,P);
+  $("#pl").innerHTML=P.length?P.map(x=>'<button class="c row" data-i="'+esc(x.id)+'"><b>'+esc((x.e||"")+" "+x.name)+'</b><span class="pill '+(x.ok?"":"off")+'">'+(x.ok?"$"+esc(x.price):"Agotado")+'</span><small>'+esc(x.cat||"")+'</small></button>').join(""):'<p class="m">Aún no hay componentes.</p>';
+  document.querySelectorAll("#pl .row").forEach(b=>b.onclick=()=>parOpen(b.dataset.i,P));
 }
-async function stOf(c){try{const r=await api("pedidos/"+c+".json");if(!r.ok)return 0;const s=JSON.parse(un((await r.json()).content)).s|0;return s===9?3:s}catch(e){return 0}}
-async function setStatus(o,k){
-  const u="pedidos/"+o.c+".json",a=await api(u),h=a.ok?(await a.json()).sha:undefined;
-  const r=await put(u,b64(JSON.stringify({s:k===3?9:k,u:Date.now()})),h,"Estado de pedido");if(!r.ok)throw Error("No se pudo guardar el estado. Revisa tu token.");
-  if(k===3&&o.code){const v="reservas/"+o.code+".json",b=await api(v);if(b.ok)await api(v,{method:"DELETE",body:JSON.stringify({message:"Pedido entregado",sha:(await b.json()).sha})});}
-  o.s=k;
+function parOpen(id,P){
+  const nw=!id,i=nw?{id:"c"+Date.now(),name:"",price:0,cat:"",e:"",img:"",ok:true}:P.find(x=>x.id===id);if(!i)return;
+  const cats=[...new Set(P.map(x=>x.cat).filter(Boolean))];
+  sheet('<h3>'+(nw?"Nuevo componente":"Editar componente")+'</h3><label>Nombre</label><input id="c-n" value="'+esc(i.name)+'"><label>Precio (USD)</label><input id="c-p" type="number" step="0.01" min="0" inputmode="decimal" value="'+esc(i.price)+'"><label>Categoría</label><input id="c-c" list="cc" value="'+esc(i.cat||"")+'" placeholder="Ej: Base"><datalist id="cc">'+cats.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><label>Emoji (se ve si no hay foto)</label><input id="c-e" maxlength="4" value="'+esc(i.e||"")+'"><label>'+(i.img?"Cambiar foto":"Foto (opcional)")+'</label><input id="c-i" type="file" accept="image/*">'+(i.img?'<label class="ck"><input type="checkbox" id="c-ix"> Quitar la foto actual</label>':"")+'<label class="ck"><input type="checkbox" id="c-o" '+(i.ok?"checked":"")+'> Disponible</label><button class="btn" id="c-s">Guardar</button>'+(nw?"":'<button class="btn d" id="c-x">Eliminar componente</button>'));
+  $("#c-s").onclick=async()=>{const name=$("#c-n").value.trim();if(!name)return toast("Escribe el nombre");const bt=$("#c-s");bt.disabled=true;
+    try{const f=$("#c-i").files[0];let img="";if(f){toast("Subiendo foto…");img=await upMedia(f,i.id,0);}
+      const ok=await saveData(d=>{d.parts=d.parts||[];let o=d.parts.find(x=>x.id===i.id);if(!o){o={id:i.id};d.parts.push(o);}
+        Object.assign(o,{name,price:parseFloat($("#c-p").value)||0,cat:$("#c-c").value.trim(),e:$("#c-e").value.trim(),ok:$("#c-o").checked,img:img||(($("#c-ix")&&$("#c-ix").checked)?"":(o.img||""))});},nw?"Componente creado.":"Guardado.");
+      if(ok){shut();vPar();}else bt.disabled=false;}catch(e){toast(e.message);bt.disabled=false;}};
+  const x=$("#c-x");if(x)x.onclick=async()=>{if(confirm("¿Eliminar «"+i.name+"»?")&&await saveData(d=>{d.parts=(d.parts||[]).filter(z=>z.id!==i.id);},"Eliminado.")){shut();vPar();}};
 }
-async function shrink(f){
-  const i=await createImageBitmap(f),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");
-  c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
-  return c.toDataURL("image/jpeg",.82).split(",")[1];
+/* ---- Negocio: WhatsApp, frase, datos de pago, Cloudinary, avisos ---- */
+async function vNeg(){
+  v.innerHTML='<h2>Negocio</h2><p class="m">Cargando…</p>';let d;
+  try{d=(await loadIdx()).d;}catch(e){return v.innerHTML='<h2>Negocio</h2><p class="m">No se pudo cargar: '+esc(e.message)+'</p>';}
+  const c=d.cfg,p=c.pay||{},k=c.cld||{},f=(id,l,val,ph,ex)=>'<label>'+l+'</label><input id="'+id+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'" '+(ex||"")+'>';
+  v.innerHTML='<h2>Negocio</h2><div class="c"><h3>Contacto</h3>'+f("n-wa","WhatsApp (con código de país, solo números)",c.wa,"593999999999",'inputmode="numeric"')+f("n-tg","Frase debajo del logo",c.tag)+'</div><div class="c"><h3>Datos de pago</h3>'+f("n-b","Banco",p.bank)+f("n-ty","Tipo de cuenta",p.type,"Ahorros")+f("n-nu","Número de cuenta",p.num,"",'inputmode="numeric"')+f("n-nm","Titular",p.name)+f("n-id","Cédula",p.id,"",'inputmode="numeric"')+'</div><div class="c"><h3>Fotos de clientes (Cloudinary)</h3>'+f("n-cn","Cloud name",k.n)+f("n-cp","Preset de subida (me gusta)",k.p)+f("n-cq","Preset privado de comprobantes",k.pc,"Solo el nombre, o vacío")+'<p class="m">Escribe el nombre del preset, no su descripción. Vacío = los comprobantes se suben con el preset normal (públicos).</p></div><div class="c"><h3>Avisos</h3>'+f("n-os","ID de OneSignal",c.os)+'</div><button class="btn" id="n-s">Guardar y publicar</button>';
+  $("#n-s").onclick=async()=>{const wa=$("#n-wa").value.replace(/[\s+()-]/g,""),pq=$("#n-cq").value.trim();
+    if(wa&&!/^\d{8,15}$/.test(wa))return toast("El WhatsApp debe tener solo números, con código de país");
+    if(/[:]/.test(pq))return toast("El preset privado es solo el nombre, sin descripciones");
+    const bt=$("#n-s");bt.disabled=true;
+    const ok=await saveData(d=>{const c=d.cfg;c.wa=wa;c.tag=$("#n-tg").value.trim();c.pay=Object.assign(c.pay||{},{bank:$("#n-b").value.trim(),type:$("#n-ty").value.trim(),num:$("#n-nu").value.trim(),name:$("#n-nm").value.trim(),id:$("#n-id").value.trim()});
+      c.cld=Object.assign(c.cld||{},{n:$("#n-cn").value.trim(),p:$("#n-cp").value.trim(),pc:pq});c.os=$("#n-os").value.trim();},"Guardado.");
+    bt.disabled=false;if(ok)toast("Guardado. Los cambios llegan a la web en 1 o 2 minutos.");};
 }
-async function saveProduct(){
-  const v=id=>$("#"+id).value.trim(),i=ed.it,name=v("f-n");
-  if(!name)throw Error("Escribe el nombre del producto.");
-  const pr=v("f-p").replace(",","."),price=pr===""?"":Number(pr);if(pr!==""&&isNaN(price))throw Error("El precio debe ser un número, por ejemplo 12.5");
-  let path=i.img;const f=$("#f-f").files[0];
-  if(f){path="media/"+i.id+"-"+Date.now().toString(36)+".jpg";const r=await put(path,await shrink(f),"","Foto de producto");if(!r.ok)throw Error("No se pudo subir la foto ("+r.status+").")}
-  const n={...i,name,price,cat:v("f-c"),desc:$("#f-d").value.trim(),img:path};
-  await mutate(d=>{const k=d.items.findIndex(x=>x.id===i.id);if(k<0)d.items.unshift({...n,ok:true,tag:"new",tn:Date.now(),imgs:[],cols:""});else d.items[k]={...d.items[k],...n}},ed.nw?"Producto nuevo: "+name:"Producto editado: "+name);
-  ed=null;
+/* ---- Ajustes ---- */
+function vAj(){
+  v.innerHTML='<h2>Ajustes</h2><div class="c"><label>Repositorio de GitHub</label><input id="a-r" value="'+esc(C.r||"carlosywendy2411-design/kako")+'"><label>Token de GitHub (Contents: lectura y escritura)</label><input id="a-t" type="password" autocomplete="off" value="'+esc(C.t||"")+'"><label>Cloudinary: cloud name</label><input id="a-n" value="'+esc(C.n||"nui4u1co")+'"><label>Cloudinary: API key</label><input id="a-k" inputmode="numeric" autocomplete="off" value="'+esc(C.k||"")+'"><label>Cloudinary: API secret</label><input id="a-s" type="password" autocomplete="off" value="'+esc(C.s||"")+'"><button class="btn" id="a-g">Guardar y probar</button><button class="btn o" id="a-q">Cerrar sesión y borrar datos de este celular</button></div><p class="m">Todo se guarda solo en este dispositivo. Sin el token esta app no puede ver ni cambiar nada, y las fotos privadas solo se abren con la API secret.</p>';
+  $("#a-g").onclick=async()=>{const r=$("#a-r").value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(r))return toast("Escribe el repositorio como usuario/repositorio");
+    C={r,t:$("#a-t").value.trim(),n:$("#a-n").value.trim(),k:$("#a-k").value.trim(),s:$("#a-s").value.trim(),p:C.p||"index.html"};localStorage.setItem("adm",JSON.stringify(C));IT=null;
+    try{const x=await fetch("https://api.github.com/repos/"+r,{headers:H()});toast(x.ok?"✓ Guardado. GitHub responde bien.":"Guardado, pero GitHub dice "+x.status+": revisa token y repositorio.");}catch(e){toast("Guardado, pero no hay internet.");}};
+  $("#a-q").onclick=()=>{if(confirm("¿Borrar el token y las claves de este celular?")){localStorage.removeItem("adm");C={};IT=null;go("aj");}};
 }
-
-/* ---------- eventos ---------- */
-document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;$("#list").innerHTML=plist()}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"){const t=e.target.id;if(t==="pw")$("[data-a=unlock]").click();if(t==="lk")$("[data-a=addl]").click()}});
-document.addEventListener("click",async e=>{
-  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.i;
-  if(a==="conn"){
-    const [o,r]=$("#rp").value.trim().split("/"),t=$("#tk").value.trim();if(!o||!r||!t)return say("Completa el repositorio (usuario/nombre) y el token.");
-    G={o,r,t,p:(G&&G.p)||"index.html"};try{localStorage.setItem("gh",JSON.stringify(G))}catch(x){}draw();say("Conectando…");boot();
-  }else if(a==="unlock"){
-    if(await sha($("#pw").value)===S.cfg.ph){sessionStorage.setItem("adm","1");draw()}else say("Contraseña incorrecta.");
-  }else if(a==="out"){try{sessionStorage.removeItem("adm");G.t="";localStorage.setItem("gh",JSON.stringify(G))}catch(x){}S=null;orders=null;draw()}
-  else if(a==="tab"){tab=b.dataset.t;armed="";draw();if(tab==="o"&&!orders)loadOrders()}
-  else if(a==="tg"){const it=S.items.find(x=>x.id===id),on=!it.ok;run(()=>mutate(d=>{d.items.find(x=>x.id===id).ok=on},"Disponibilidad: "+it.name),on?"Disponible":"Marcado como agotado")}
-  else if(a==="new"){ed={nw:true,it:{id:"p"+Date.now(),name:"",price:"",cat:"",desc:"",img:""}};armed="";draw()}
-  else if(a==="ed"){ed={nw:false,it:S.items.find(x=>x.id===id)};armed="";draw()}
-  else if(a==="close"){if(e.target===b||b.tagName==="BUTTON"){ed=null;armed="";draw()}}
-  else if(a==="save")run(saveProduct,"Guardado. La app lo muestra en unos segundos; la web tarda 1 o 2 minutos.");
-  else if(a==="del"){
-    if(armed!=="del"){armed="del";draw();return}
-    const i=ed.it;run(async()=>{await mutate(d=>{d.items=d.items.filter(x=>x.id!==i.id)},"Producto borrado: "+i.name);ed=null},"Producto borrado");
-  }else if(a==="st"){
-    const o=orders[+b.dataset.n],k=+b.dataset.k;
-    if(k===3&&armed!==o.c){armed=o.c;draw();return}
-    run(()=>setStatus(o,k),"Estado: "+STEPS[k]).then(()=>{if(k===3)loadOrders()});
-  }else if(a==="addl"){
-    const c=($("#lk").value.split("s=").pop()||"").trim().split(".")[0].toLowerCase();if(!c)return say("Pega el enlace de seguimiento que recibió el cliente.");
-    if(!orders)orders=[];if(!orders.some(o=>o.c===c))orders.unshift({code:codeOf(c),c,s:await stOf(c)});draw();
-  }
-});
-boot();
+/* ---- Navegación ---- */
+const TABS=[["ped","📦","Pedidos",vPed],["cmp","🧾","Pagos",vCmp],["pro","🌹","Productos",vPro],["lik","♥","Gustados",vLik],["neg","🏪","Negocio",vNeg],["aj","⚙️","Ajustes",vAj]];
+$("#nv").innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join("");
+function go(k){shut();document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));TABS.find(t=>t[0]===k)[3]();scrollTo(0,0);}
+document.querySelectorAll("#nv button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+go(C.t?"ped":"aj");
 </script></body></html>
