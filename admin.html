@@ -62,8 +62,11 @@ async function vPed(){
   $("#qb").onclick=()=>{const c=codeOf($("#q").value);if(c)pedOpen(c);};
   try{const d=await gget("pedidos"),f=(Array.isArray(d)?d:[]).filter(x=>x.name.endsWith(".json")).slice(-40);
     const rows=await Promise.all(f.map(async x=>{try{return{c:x.name.slice(0,-5),d:JSON.parse(dec(await gget("pedidos/"+x.name)))};}catch(e){return null;}}));
-    const L=rows.filter(x=>x&&x.d.s!==9).sort((a,b)=>(b.d.u||0)-(a.d.u||0));
-    $("#pl").innerHTML=L.length?L.map(x=>'<div class="c ord"><button class="ob" data-c="'+esc(x.c)+'"><b>'+esc(x.c)+'</b><span class="pill">'+(ST[x.d.s]||"?")+'</span><small>'+fd(x.d.u)+'</small></button>'+(isR(x.c)?'<button class="btn o sm" data-r="'+esc(rc(x.c))+'" data-c="'+esc(x.c)+'">🧾 Comprobante</button>':"")+'</div>').join(""):'<p class="m">No hay pedidos con estado guardado. Pega arriba el enlace o el código del cliente.</p>';
+    const L=rows.filter(x=>x&&x.d.s!==9),done=new Set(rows.filter(x=>x&&x.d.s===9).map(x=>x.c));
+    let pg=[];try{const r=await fetch(cB()+"list/pedidos.json?_="+Date.now());if(r.ok)pg=(await r.json()).resources||[];}catch(e){}
+    pg.forEach(y=>{const m=y.public_id.split("/").pop().match(/^(R-[A-Z0-9]+)_t(\d+)_a(\d+)$/);if(!m)return;const c="r"+m[1].slice(2).toLowerCase();if(done.has(c))return;const o=L.find(z=>z.c===c);if(o){o.t=+m[2];o.a=+m[3];}else L.push({c,d:{s:-1,u:Date.parse(y.created_at)||0},t:+m[2],a:+m[3]});});
+    L.sort((a,b)=>(b.d.u||0)-(a.d.u||0));
+    $("#pl").innerHTML=L.length?L.map(x=>'<div class="c ord"><button class="ob" data-c="'+esc(x.c)+'"><b>'+esc(x.c)+'</b><span class="pill">'+(x.d.s<0?"🆕 Nuevo":ST[x.d.s]||"?")+'</span><small>'+fd(x.d.u)+(x.t?" · Total $"+(x.t/100).toFixed(2)+" · Pagó $"+(x.a/100).toFixed(2):"")+'</small></button>'+(isR(x.c)?'<button class="btn o sm" data-r="'+esc(rc(x.c))+'" data-c="'+esc(x.c)+'">🧾 Comprobante</button>':"")+'</div>').join(""):'<p class="m">Aún no hay pedidos. Cuando un cliente reserve con su comprobante aparecerá aquí solo. También puedes pegar arriba un código.</p>';
     document.querySelectorAll("#pl .ob").forEach(b=>b.onclick=()=>pedOpen(b.dataset.c));
     document.querySelectorAll("#pl [data-r]").forEach(b=>b.onclick=()=>cmpOpen(b.dataset.r,b.dataset.c));
   }catch(e){$("#pl").innerHTML='<p class="m">No se pudo cargar: '+esc(e.message)+'. Revisa Ajustes.</p>';}
