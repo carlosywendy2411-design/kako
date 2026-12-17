@@ -1,0 +1,55 @@
+name: Notificar nuevo producto
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "productos.json"
+      - "index.html"
+
+jobs:
+  enviar-notificacion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar notificación a FCM (tema novedades)
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          pip install -q google-auth requests
+          python3 - << 'EOF'
+          import json
+          import os
+          import requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+
+          info = json.loads(os.environ["SERVICE_ACCOUNT_JSON"])
+          project_id = os.environ["PROJECT_ID"]
+
+          creds = service_account.Credentials.from_service_account_info(
+              info,
+              scopes=["https://www.googleapis.com/auth/firebase.messaging"]
+          )
+          creds.refresh(Request())
+
+          url = f"https://fcm.googleapis.com/v1/projects/{project_id}/messages:send"
+          headers = {
+              "Authorization": f"Bearer {creds.token}",
+              "Content-Type": "application/json; UTF-8"
+          }
+          payload = {
+              "message": {
+                  "topic": "novedades",
+                  "notification": {
+                      "title": "¡Nuevo producto en Elian Art's!",
+                      "body": "Acabamos de subir novedades. Entra a verlas."
+                  }
+              }
+          }
+
+          resp = requests.post(url, headers=headers, json=payload)
+          print("Estado FCM:", resp.status_code, resp.text)
+          resp.raise_for_status()
+          EOF
