@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elian Art’s · Cómo usar la app</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2B1B1A;--card:#2a1b22;--line:#4a3441;--rose:#e07a98;--gold:#d3b06a;--ink:#f3e6ea;--mut:#b99aa5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f080b;overflow:hidden;font-family:Jost,system-ui,sans-serif;color:var(--ink)}
+#st{position:fixed;left:50%;top:50%;width:540px;height:960px;transform:translate(-50%,-50%) scale(var(--s,1));background:radial-gradient(circle at 50% 14%,#7a2740,#2B1B1A 58%,#150a0f);overflow:hidden}
+.pt{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--rose);opacity:.3;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(1020px) rotate(420deg)}}
+.sc{position:absolute;inset:0;padding:46px 28px 170px;display:flex;flex-direction:column;align-items:center;animation:scin .8s both}
+@keyframes scin{from{opacity:0;transform:scale(1.04)}}
+.stp{color:var(--gold);font-size:15px;letter-spacing:4px;text-transform:uppercase;font-weight:500}
+.sc h2{font:700 44px/1.05 "Cormorant Garamond",serif;text-align:center;margin:6px 0 20px}
+.a{opacity:0;animation:up .7s cubic-bezier(.2,.9,.3,1.1) forwards;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+.ph{width:320px;height:585px;border:8px solid #4a2f3b;border-radius:40px;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 30px 70px -20px #000,0 0 70px -20px var(--rose)}
+.ph::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:20px;margin-left:-42px;border-radius:12px;background:#150a0f;z-index:9}
+.scr{padding:44px 14px 14px;height:100%;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;gap:6px;align-items:center;justify-content:center}
+.btn{border:1px solid var(--rose);color:var(--ink);background:var(--card);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;white-space:nowrap}
+.btn.f{background:linear-gradient(135deg,var(--rose),#c9567a);border-color:transparent;color:#fff;text-align:center;border-radius:14px;padding:12px;font-size:15px;box-shadow:0 10px 22px -10px var(--rose)}
+.strip{display:flex;gap:9px;justify-content:space-between}
+.cs{width:44px;text-align:center;font-size:10px;color:var(--mut)}
+.cs div{position:relative;width:44px;height:44px;border-radius:50%;padding:2px;background:var(--line);margin-bottom:4px}
+.cs img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg);display:block}
+.cs.on div{background:conic-gradient(var(--rose),var(--gold),#fff9,var(--rose));transform:scale(1.14);animation:pop .5s}
+.cs.on{color:var(--ink)}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.28)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cd{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:12px}
+.cd img{width:100%;height:120px;object-fit:cover;display:block}
+.cd b{display:block;padding:7px 9px 0;font-weight:500}.cd span{display:block;padding:1px 9px 8px;color:var(--rose);font-weight:600}
+.heart{position:absolute;right:7px;top:7px;width:28px;height:28px;border-radius:50%;background:#0008;display:grid;place-items:center;font-size:15px}
+.heart i{font-style:normal;position:absolute;color:#fff}.heart i+i{color:#ff5b86;opacity:0;animation:hp .6s 4.2s forwards}
+@keyframes hp{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.7)}100%{opacity:1;transform:scale(1)}}
+.q{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font-size:14px;color:var(--mut)}
+.ty{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:2px solid var(--rose);width:0;color:var(--ink);animation:ty var(--t,1.6s) steps(var(--n,10)) var(--d,0s) forwards}
+@keyframes ty{to{width:calc(var(--n,10)*.62em)}}
+.story{position:absolute;inset:0}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 2.7s linear var(--d) both}
+@keyframes kb{0%{opacity:0;transform:scale(1)}12%{opacity:1}88%{opacity:1}100%{opacity:1;transform:scale(1.14)}}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009 0,#0000 22%,#0000 55%,#000d 100%)}
+.seg{position:absolute;top:36px;left:12px;right:12px;display:flex;gap:5px;z-index:3}
+.seg i{flex:1;height:3px;border-radius:3px;background:#fff4;overflow:hidden}
+.seg i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:fill 2.7s linear var(--d) forwards}
+@keyframes fill{to{transform:none}}
+.cap2{position:absolute;left:14px;right:14px;bottom:16px;z-index:3}
+.fld{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:13px}
+.chip.s{animation:sel .5s var(--d) forwards}
+@keyframes sel{to{background:var(--rose);border-color:var(--rose);color:#fff;transform:scale(1.06)}}
+.row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:14px}
+.row small{color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase;display:block}
+.cnt{display:flex;gap:11px;align-items:center}.cnt u{text-decoration:none;width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center}
+.cnt em{line-height:18px;font-style:normal;width:14px;text-align:center;position:relative;height:18px;overflow:hidden}.cnt em span{display:block;animation:cn .4s var(--d) forwards}
+@keyframes cn{to{transform:translateY(-50%)}}
+.tl{display:grid;gap:0;padding-left:8px}
+.tl div{position:relative;padding:0 0 30px 38px;font-size:17px;color:var(--mut)}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--line);animation:dot .5s var(--d) forwards}
+.tl div::after{content:"";position:absolute;left:11px;top:24px;width:2px;height:calc(100% - 24px);background:var(--line)}
+.tl div:last-child::after{display:none}
+.tl div{animation:tc .5s var(--d) forwards}
+@keyframes dot{to{background:var(--rose);box-shadow:0 0 0 6px #e07a9833}}
+@keyframes tc{to{color:var(--ink)}}
+.nt{background:#3a2530ee;border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;gap:11px;align-items:center;box-shadow:0 14px 30px -12px #000}
+.nt img{width:38px;height:38px;border-radius:10px;object-fit:cover}.nt small{color:var(--mut);display:block;font-size:11px}.nt b{font-weight:500;font-size:14px}
+.big{font:700 54px/1 "Cormorant Garamond",serif;text-align:center}
+.logo{width:380px;max-width:86%;filter:drop-shadow(0 12px 30px #e07a9866)}
+.tag{color:var(--gold);font:600 25px/1.3 "Cormorant Garamond",serif;text-align:center;max-width:430px}
+.url{border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:11px 22px;font-size:17px;font-weight:500}
+.dl{background:linear-gradient(135deg,var(--rose),#c9567a);border-radius:18px;padding:16px 30px;font-size:22px;font-weight:600;box-shadow:0 16px 36px -12px var(--rose);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#cap{position:absolute;left:26px;right:26px;bottom:62px;min-height:84px;display:grid;place-items:center;text-align:center;font-size:24px;line-height:1.3;font-weight:500;background:#0009;border-radius:18px;padding:12px 18px;backdrop-filter:blur(6px);transition:opacity .4s}
+#pg{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--rose),var(--gold));width:0;transition:width .6s linear}
+#intro{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#7a2740,#150a0f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:30px;text-align:center}
+#intro label{font-size:17px;display:flex;gap:10px;align-items:center}
+#intro small{color:var(--mut);font-size:14px;line-height:1.5;max-width:380px}
+#go{font:600 24px Jost;color:#fff;border:0;border-radius:99px;padding:16px 40px;background:linear-gradient(135deg,var(--rose),#c9567a);box-shadow:0 14px 34px -10px var(--rose)}
+#again{position:absolute;right:14px;top:12px;z-index:15;font-size:13px;color:var(--mut);background:#0006;border:0;border-radius:99px;padding:6px 12px;display:none}
+</style></head><body>
+<div id="st">
+ <div id="bg"></div><div id="sc"></div><button id="again">↻ Ver otra vez</button>
+ <div id="cap"></div><div id="pg"></div>
+ <div id="intro"><img class="logo" src="media/logo.png" alt="Elian Art’s">
+  <div class="tag">Video: cómo usar la app</div>
+  <label><input type="checkbox" id="vz" checked> 🎙️ Voz narrada</label>
+  <label><input type="checkbox" id="mu" checked> 🎵 Música suave</label>
+  <button id="go">▶ Reproducir</button>
+  <small>Para guardarlo como video: activa la grabación de pantalla de tu celular (con sonido interno) y toca Reproducir. Se ve mejor con el celular en vertical.</small></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const P={ram:"p1797367274331-mxp63c7m0.jpg",gir:"p1797360144874-mxp1wi620.jpg",caj:"p1797471759182-mxqwdtka1.jpg",dal:"p1797360359212-mxp239q10.jpg",anc:"p1797554924445-mxs9x97u1.jpg",sor:"p1797554296963-mxs9h47k1.jpg",rd:"p1797304933902-mxo50ckr0.jpg",jar:"p1797304689875-mxo4v3a00.jpg",hw:"p1797367562918-mxp6bgqj0.jpg",rh:"p1797304379752-mxo4nr090.jpg"};
+const im=k=>`<img src="media/${P[k]}" alt="">`;
+const cd=(k,n,p,d,h="")=>`<div class="cd a" style="--d:${d}s">${im(k)}${h}<b>${n}</b><span>${p}</span></div>`;
+const hd=(n,t)=>`<div class="stp a">${n}</div><h2 class="a" style="--d:.1s">${t}</h2>`;
+const cat=[["ram","Ramos"],["gir","Girasoles"],["caj","Cajas"],["dal","Dalias"],["anc","Anchetas"],["sor","Sorpresa"]];
+const G={0:[["ram","Rosa individual","$2.50"],["rh","Ramo hotwheels","$8.50"]],1:[["gir","Cajita girasol","$10.00"],["jar","Jardín de amor","$15.00"]],3:[["dal","Dalia gigante","$23.00"],["rd","Ramo de Dalias","$20.00"]]};
+const strip=()=>`<div class="strip a" style="--d:.3s">${cat.map((c,i)=>`<div class="cs" data-i="${i}"><div>${im(c[0])}</div>${c[1]}</div>`).join("")}</div>`;
+const S=[
+{say:"Bienvenido a Elian Art’s: rosas eternas y detalles hechos con mucho amor. En este video te mostramos cómo usar nuestra app, paso a paso.",min:7,
+ html:()=>`<div style="margin-top:150px;display:grid;gap:30px;justify-items:center"><img class="logo a" src="media/logo.png" alt=""><div class="tag a" style="--d:.8s">Flores que nunca se marchitan,<br>detalles que se quedan para siempre</div><div class="a" style="--d:1.6s;display:flex;gap:14px"><img src="media/${P.ram}" style="width:120px;height:120px;border-radius:24px;object-fit:cover;transform:rotate(-6deg)"><img src="media/${P.gir}" style="width:120px;height:120px;border-radius:24px;object-fit:cover;transform:translateY(-14px)"><img src="media/${P.dal}" style="width:120px;height:120px;border-radius:24px;object-fit:cover;transform:rotate(6deg)"></div></div>`},
+{say:"Primero, explora el catálogo por categorías: ramos, girasoles, cajas de regalo, dalias, anchetas y mucho más. Toca una categoría y verás solo esos productos.",min:8,
+ html:()=>`${hd("Paso 1","Explora el catálogo")}<div class="ph a" style="--d:.2s"><div class="scr">${strip()}<div class="grid" id="g"></div></div></div>`,
+ run(){const sel=i=>{document.querySelectorAll(".cs").forEach(e=>e.classList.toggle("on",+e.dataset.i===i));$("#g").innerHTML=G[i].map((x,j)=>cd(x[0],x[1],x[2],j*.12)).join("")+G[i].map((x,j)=>cd(x[0],x[1],x[2],.3+j*.12)).reverse().join("")};sel(0);T(()=>sel(1),2800);T(()=>sel(3),5200)}},
+{say:"¿Buscas algo en especial? Escríbelo en el buscador. Y si algo te encanta, tócale el corazón para guardarlo.",min:7,
+ html:()=>`${hd("Paso 2","Busca y guarda tus favoritos")}<div class="ph a" style="--d:.2s"><div class="scr"><div class="q">🔍 <span class="ty" style="--n:7;--d:.8s">girasol</span></div><div class="grid">${cd("gir","Cajita girasol","$10.00",2.4,'<div class="heart"><i>♡</i><i>♥</i></div>')}${cd("jar","Jardín de amor","$15.00",2.6)}</div></div></div>`},
+{say:"Con el modo Descubre, mira los productos como historias, con todas sus fotos y videos.",min:7,
+ html:()=>`${hd("Paso 3","Descubre")}<div class="ph a" style="--d:.2s"><div class="story">${im("sor").replace("<img",'<img style="--d:.4s"')}${im("anc").replace("<img",'<img style="--d:3s"')}${im("dal").replace("<img",'<img style="--d:5.6s"')}</div><div class="seg"><i style="--d:.4s"></i><i style="--d:3s"></i><i style="--d:5.6s"></i></div><div class="cap2"><div class="btn" style="display:inline-block;margin-bottom:10px">✨ Descubre</div><div style="font:700 26px 'Cormorant Garamond',serif">Mira cada detalle</div><div style="font-size:13px;color:#ffd9e4">▶ Ver fotos y video</div></div></div>`},
+{say:"Cuando elijas tu detalle, personalízalo: escoge el color, escribe tu dedicatoria, indica el horario y si lo quieres a domicilio o prefieres retirarlo.",min:9,
+ html:()=>`${hd("Paso 4","Personaliza tu pedido")}<div class="ph a" style="--d:.2s"><div class="scr" style="gap:9px"><div class="row" style="padding:0;overflow:hidden;gap:10px;justify-content:flex-start">${im("dal").replace("<img",'<img style="width:64px;height:64px;object-fit:cover"')}<div><div>Dalia gigante</div><div style="color:var(--rose);font-weight:600">$23.00</div></div></div>
+ <div><div class="fld">Color</div><div class="chips"><span class="chip">Rojo</span><span class="chip s" style="--d:1.4s">Rosado</span><span class="chip">Blanco</span></div></div>
+ <div><div class="fld">Dedicatoria</div><div class="q"><span class="ty" style="--n:19;--d:2.2s;--t:2.4s">Te amo, feliz día ❤️</span></div></div>
+ <div><div class="fld">Horario preferido</div><div class="chips"><span class="chip s" style="--d:5s">🕒 Elige tu hora</span></div></div>
+ <div><div class="fld">¿Cómo lo recibes?</div><div class="chips"><span class="chip s" style="--d:6.2s">Domicilio</span><span class="chip">Retiro</span></div></div>
+ <div class="btn f a" style="--d:7s;margin-top:auto">Continuar y pagar →</div></div></div>`},
+{say:"¿Quieres algo único? En Crea tu regalo, arma tu detalle desde cero eligiendo cada componente y la cantidad, y cotízalo por WhatsApp.",min:8,
+ html:()=>{const r=(g,n,c,d)=>`<div class="row a" style="--d:${d}s"><div><small>${g}</small>${n}</div><div class="cnt"><u>−</u><em><span style="--d:${d+1}s">${c-1}<br>${c}</span></em><u>+</u></div></div>`;
+ return `${hd("Paso 5","Crea tu regalo")}<div class="ph a" style="--d:.2s"><div class="scr"><div style="font-size:13px;color:var(--mut)">Elige cada componente y la cantidad</div>${r("Base","Caja de regalo",1,.5)}${r("Flores","Rosa eterna",3,.8)}${r("Flores","Girasol",2,1.1)}${r("Extras","Globo",1,1.4)}${r("Extras","Dulces y bombones",2,1.7)}<div class="btn f a" style="--d:2.6s;margin-top:auto;background:linear-gradient(135deg,#2bb673,#1c8f58)">Cotizar mi regalo por WhatsApp</div></div></div>`}},
+{say:"Para reservar, paga un abono o el valor completo por depósito o transferencia, sube tu comprobante, y nosotros lo verificamos.",min:8,
+ html:()=>`${hd("Paso 6","Reserva y paga")}<div class="ph a" style="--d:.2s"><div class="scr"><div style="font-size:12px;color:var(--gold)">PASO 2 DE 3 · ¿CUÁNTO QUIERES PAGAR HOY?</div><div class="chips"><span class="chip">Abono 25%</span><span class="chip s" style="--d:1.2s">Abono 50%</span><span class="chip">Pago completo</span></div><div class="row a" style="--d:1.6s;display:block;text-align:center;border-style:dashed;border-color:var(--gold)"><small>Depósito o transferencia bancaria</small><span style="font:700 30px 'Cormorant Garamond',serif;color:var(--rose)">Tu abono listo</span></div><div class="btn f a" style="--d:3s">📎 Ya pagué: subir mi comprobante</div><div class="a" style="--d:4.6s;text-align:center"><span class="chip s" style="--d:4.6s;display:inline-block">En verificación</span> <span style="color:var(--mut)">→</span> <span class="chip s" style="--d:6.2s;display:inline-block">✓ Verificado</span></div></div></div>`},
+{say:"Después, sigue tu pedido en cualquier momento: recibido, preparando, en camino y entregado.",min:7,
+ html:()=>`${hd("Paso 7","Sigue tu pedido")}<div class="ph a" style="--d:.2s"><div class="scr"><div class="btn" style="align-self:flex-start">📦 Mi pedido</div><div class="tl" style="margin-top:14px"><div style="--d:1s">Recibido</div><div style="--d:2.4s">Preparando</div><div style="--d:3.8s">En camino</div><div style="--d:5.2s">Entregado 🌹</div></div></div></div>`},
+{say:"Instala la app y activa los avisos para enterarte de cada novedad, incluso con la pantalla apagada.",min:7,
+ html:()=>`${hd("Paso 8","Instala la app")}<div class="ph a" style="--d:.2s"><div class="scr" style="justify-content:center"><div class="nt a" style="--d:1.2s"><img src="media/logo.png" style="object-fit:contain;background:#2b1b1a" alt=""><div><small>Elian Art’s · ahora</small><b>✨ Ya disponible: Caja cumpleañera</b></div></div><div class="btn f a" style="--d:2.6s">📲 Instalar la app</div><div class="btn a" style="--d:3.2s;text-align:center">🔔 Avisarme de novedades</div></div></div>`},
+{say:"Visita nuestra web, descarga la app y pide ese detalle especial. Elian Art’s: flores que nunca se marchitan.",min:8,
+ html:()=>`<div style="margin-top:120px;display:grid;gap:26px;justify-items:center"><img class="logo a" src="media/logo.png" alt=""><div class="big a" style="--d:.6s">Visita la web<br>y descarga la app</div><div class="dl a" style="--d:1.2s">⬇ Descargar la app gratis</div><div class="url a" style="--d:1.8s">carlosywendy2411-design.github.io/kako</div><div class="a" style="--d:2.4s;font-size:20px;color:var(--gold)">WhatsApp 0997 925 023</div></div>`}
+];
+let tm=[],run=0,ac=null;
+const T=(f,ms)=>tm.push(setTimeout(f,ms));
+function fit(){document.documentElement.style.setProperty("--s",Math.min(innerWidth/540,innerHeight/960))}
+addEventListener("resize",fit);fit();
+for(let i=0;i<9;i++){const p=document.createElement("i");p.className="pt";p.style.cssText=`left:${i*12+Math.random()*30}px;animation-duration:${9+Math.random()*7}s;animation-delay:${-Math.random()*12}s;transform:scale(${.7+Math.random()*.8})`;$("#bg").appendChild(p)}
+function music(){const C=new(window.AudioContext||window.webkitAudioContext)(),m=C.createGain();m.gain.value=.05;m.connect(C.destination);const n=[261.6,329.6,392,523.3,392,329.6,440,349.2];let k=0;
+ [130.8,196,261.6].forEach(f=>{const o=C.createOscillator();o.type="sine";o.frequency.value=f;const g=C.createGain();g.gain.value=.5;o.connect(g).connect(m);o.start()});
+ const iv=setInterval(()=>{const o=C.createOscillator(),g=C.createGain();o.type="triangle";o.frequency.value=n[k++%n.length]*(k%16>8?1.125:1);g.gain.setValueAtTime(.0001,C.currentTime);g.gain.exponentialRampToValueAtTime(.6,C.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+1.4);o.connect(g).connect(m);o.start();o.stop(C.currentTime+1.5)},700);
+ return()=>{clearInterval(iv);m.gain.linearRampToValueAtTime(0,C.currentTime+1.5);setTimeout(()=>C.close(),1800)}}
+function say(t,done){if(!$("#vz").checked||!window.speechSynthesis)return done();const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));u.voice=v.find(x=>/es-(MX|US|419)/i.test(x.lang))||v[0]||null;u.lang=u.voice?u.voice.lang:"es-MX";u.rate=.96;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function play(i){tm.forEach(clearTimeout);tm=[];const my=run,s=S[i];
+ $("#sc").innerHTML=`<div class="sc">${s.html()}</div>`;$("#cap").textContent=s.say;$("#cap").style.opacity=1;
+ $("#pg").style.width=((i+1)/S.length*100)+"%";if(s.run)s.run();
+ let a=0,b=0;const nx=()=>{if(a&&b&&my===run){if(i<S.length-1)play(i+1);else setTimeout(()=>{if(my===run){if(ac){ac();ac=null}$("#again").style.display="block"}},2500)}};
+ T(()=>{a=1;nx()},s.min*1000);say(s.say,()=>{b=1;nx()})}
+$("#go").onclick=()=>{$("#intro").style.display="none";run++;if(window.speechSynthesis)speechSynthesis.cancel();if($("#mu").checked&&!ac)ac=music();play(0)};
+$("#again").onclick=()=>{run++;if($("#mu").checked&&!ac)ac=music();$("#again").style.display="none";if(window.speechSynthesis)speechSynthesis.cancel();play(0)};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+</script></body></html>
