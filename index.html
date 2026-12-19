@@ -499,7 +499,7 @@ function render(){
     <button class="btn s" data-a="pub" ${dirty&&art?"":"disabled"}>Publicar cambios</button></div>`:"")+
   `<header>${GARL}<div class="orn">✦ ✦ ✦</div><h1><span class="logow"><img class="logo" src="media/logo.png" alt="Elian Art’s - Rosas Eternas &amp; Detalles">${HAT}</span></h1><p>${esc(S.cfg.tag)}</p></header>
   <main><div class="build"><button class="btn" data-xa="disc">✨ Descubre</button>${lsg("ea_trk")?`<button class="btn o" data-xa="mine">📦 Mi pedido</button>`:""}<button class="btn o" data-xa="rdr">🧾 Mis reservas</button>${!appInstalled?`<button class="btn o" data-a="inst">📲 Instalar la app</button>`:""}${canBell()?`<button class="btn o" data-a="bell">🔔 Avisarme de novedades</button>`:""}</div><div class="tools"><input id="q" placeholder="Buscar productos…" value="${esc(q)}"></div>
-  ${catStrip()}${catBar()}
+  ${catStrip()}
   <div class="grid" id="grid"></div><div class="pager" id="pager"></div></main><footer>© Elian Art’s${own&&!edit?` · <button class="lk" data-a="al">🔒 Administrador</button>`:""}<small class="ver">versión ${BUILD}</small></footer>${ed?form():""}${pm?payForm():""}<div id="dm">${dv?detail():""}</div><div id="sv"></div><div id="bl">${bo?builder():""}</div>`;
   grid();hatInit();
   /* la barra de categorías conserva su desplazamiento y deja la categoría elegida a la vista */
