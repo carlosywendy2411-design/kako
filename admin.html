@@ -28,6 +28,7 @@ nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-si
 .big{width:100%;border-radius:10px;margin:6px 0}
 #t{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-weight:600}
 .tns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.tn{width:68px;height:68px;border-radius:10px;background:var(--card) center/cover;border:2px solid var(--line);cursor:pointer;display:block;padding:0}.tn.rm{opacity:.3;border-color:#c33}.sw{display:flex;gap:8px;margin-bottom:6px}.sw .btn{margin:0}.hp{grid-template-columns:64px 1fr auto}.hp .pt{grid-row:1/3}.hp small{grid-column:2/-1}.pt{width:64px;height:64px;border-radius:10px;background:var(--bg) center/cover;display:grid;place-items:center;font-size:26px}.ord{display:flex;align-items:center;gap:8px;padding:8px}.ord .ob{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 8px;cursor:pointer;padding:4px}.ord .ob small{grid-column:1/-1;color:var(--mut)}.ord .sm{width:auto;margin:0;padding:10px 12px;white-space:nowrap}.vd{font-size:13px;color:var(--mut)}
+.ql{display:grid;grid-template-columns:1fr 58px 78px 34px;gap:6px;margin:6px 0}.ql input{padding:9px 8px}.x2{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;cursor:pointer}.qt{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-top:6px}.qt b{color:var(--rose);font-size:26px}
 </style></head><body>
 <main id="v"></main><nav id="nv"></nav><div id="sh" hidden></div><div id="t" hidden role="status"></div>
 <script>
@@ -203,6 +204,45 @@ function vAj(){
     try{const x=await fetch("https://api.github.com/repos/"+r,{headers:H()});toast(x.ok?"✓ Guardado. GitHub responde bien.":"Guardado, pero GitHub dice "+x.status+": revisa token y repositorio.");}catch(e){toast("Guardado, pero no hay internet.");}};
   $("#a-q").onclick=()=>{if(confirm("¿Borrar el token y las claves de este celular?")){localStorage.removeItem("adm");C={};IT=null;go("aj");}};
 }
+/* ---- Cotizaciones por enlace ---- */
+const QCH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const qCode=()=>"Q-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>QCH[b%QCH.length]).join("");
+const qLink=c=>{const [o,r]=C.r.split("/");return "https://"+o.toLowerCase()+".github.io/"+r+"/#q="+c;};
+const qMoney=n=>"$"+(Math.round((+n||0)*100)/100).toFixed(2);
+function qShare(c,canDel){
+  const link=qLink(c);
+  sheet('<h3>Cotización '+esc(c)+'</h3><p class="m">Envía este enlace al cliente. Hasta que confirme y pague en la app, no hay pedido.</p><div class="c"><b style="word-break:break-all">'+esc(link)+'</b></div><button class="btn" id="qs-w">💬 Enviar por WhatsApp</button><button class="btn o" id="qs-c">Copiar enlace</button>'+(canDel?'<button class="btn d" id="qs-x">🗑 Borrar cotización</button>':""));
+  $("#qs-w").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("Hola 🌹 Esta es tu cotización de Elian Art’s:\n"+link+"\nEntra, revísala y toca «Confirmar y pagar»."),"_blank");
+  $("#qs-c").onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("Enlace copiado"),()=>toast(link));
+  const x=$("#qs-x");if(x)x.onclick=async()=>{if(!confirm("¿Borrar esta cotización? El enlace dejará de funcionar."))return;toast((await gdel("cotizaciones/"+c+".json","Cotización borrada"))?"Cotización borrada":"No se pudo borrar");shut();vCot();};
+}
+function vCot(){
+  v.innerHTML='<h2>Cotizar</h2><div class="c"><label>Nombre del cliente (opcional)</label><input id="q-n" placeholder="Ej: Ana"><label>Lo que pidió</label><div id="q-l"></div><button class="btn o" id="q-add">+ Agregar línea</button><div class="qt">Total <b id="q-t">$0.00</b></div><label>Válida por (días)</label><input id="q-d" type="number" min="1" max="30" value="7" inputmode="numeric"><label>Nota para el cliente (opcional)</label><textarea id="q-nt" rows="2" placeholder="Ej: incluye entrega a domicilio"></textarea><button class="btn" id="q-go">Crear cotización y obtener enlace</button></div><datalist id="q-dl"></datalist><h3>Recientes</h3><div id="q-rc"><p class="m">Cargando…</p></div>';
+  const L=$("#q-l"),calc=()=>{let t=0;L.querySelectorAll(".ql").forEach(r=>{t+=(+r.querySelector(".q-q").value||0)*(+r.querySelector(".q-p").value||0);});$("#q-t").textContent=qMoney(t);return t;};
+  const fill=()=>{$("#q-dl").innerHTML=(IT||[]).map(x=>'<option value="'+esc(x.name)+'">').join("");};
+  const add=()=>{const r=document.createElement("div");r.className="ql";
+    r.innerHTML='<input class="q-d" list="q-dl" placeholder="Qué lleva" aria-label="Descripción"><input class="q-q" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad"><input class="q-p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$" aria-label="Precio"><button class="x2" type="button" aria-label="Quitar">✕</button>';
+    r.querySelector(".x2").onclick=()=>{r.remove();calc();};
+    r.querySelector(".q-d").onchange=e=>{const it=(IT||[]).find(x=>(x.name||"").toLowerCase()===e.target.value.trim().toLowerCase()),p=r.querySelector(".q-p");if(it&&!p.value){p.value=it.price;calc();}};
+    r.oninput=calc;L.appendChild(r);};
+  $("#q-add").onclick=add;add();
+  if(IT)fill();else loadIdx().then(x=>{IT=x.d.items;fill();}).catch(()=>{});
+  $("#q-go").onclick=async()=>{
+    const l=[...L.querySelectorAll(".ql")].map(r=>[r.querySelector(".q-d").value.trim(),+r.querySelector(".q-q").value||0,+r.querySelector(".q-p").value||0]).filter(x=>x[0]&&x[1]>0);
+    if(!l.length)return toast("Agrega al menos una línea con descripción");
+    const t=l.reduce((s,x)=>s+x[1]*x[2],0);if(!(t>0))return toast("Ponle precio a lo que pidió");
+    const c=qCode(),o={c,n:$("#q-n").value.trim(),l,t:Math.round(t*100)/100,nota:$("#q-nt").value.trim(),u:Date.now(),d:Math.min(30,Math.max(1,parseInt($("#q-d").value)||7))};
+    const b=$("#q-go");b.disabled=true;toast("Creando cotización…");
+    const ok=await gput("cotizaciones/"+c+".json",JSON.stringify(o),"Cotización "+c);b.disabled=false;
+    if(!ok)return toast("No se pudo guardar. Revisa internet y el token en Ajustes.");
+    toast("✓ Cotización creada");qShare(c,false);vCot();
+  };
+  (async()=>{try{const d=await gget("cotizaciones"),f=(Array.isArray(d)?d:[]).filter(x=>x.name.endsWith(".json")).slice(-12);
+    const rows=(await Promise.all(f.map(async x=>{try{return JSON.parse(dec(await gget("cotizaciones/"+x.name)));}catch(e){return null;}}))).filter(Boolean).sort((a,b)=>(b.u||0)-(a.u||0));
+    $("#q-rc").innerHTML=rows.length?rows.map(q=>'<button class="c row" data-q="'+esc(q.c)+'"><b>'+esc(q.c)+(q.n?" · "+esc(q.n):"")+'</b><span class="pill">'+qMoney(q.t)+'</span><small>'+fd(q.u)+' · válida '+(q.d||7)+' días</small></button>').join(""):'<p class="m">Aún no creas cotizaciones.</p>';
+    document.querySelectorAll("#q-rc [data-q]").forEach(b=>b.onclick=()=>qShare(b.dataset.q,true));
+  }catch(e){$("#q-rc").innerHTML='<p class="m">No se pudo cargar: '+esc(e.message)+'</p>';}})();
+}
 /* ---- Avisos de pedidos nuevos ---- */
 let NN=0,TAB="aj",WL=null;const baseTitle=document.title;
 function setNew(n){NN=n;document.title=n?"("+n+") "+baseTitle:baseTitle;const b=document.querySelector('#nv [data-t="ped"]');if(b){b.classList.toggle("has",!!n);b.dataset.n=n;}}
@@ -234,7 +274,7 @@ async function pollPedidos(){
   if(nu.length)avisar(nu);
 }
 /* ---- Navegación ---- */
-const TABS=[["ped","📦","Pedidos",vPed],["pro","🌹","Productos",vPro],["lik","♥","Gustados",vLik],["neg","🏪","Negocio",vNeg],["aj","⚙️","Ajustes",vAj]];
+const TABS=[["ped","📦","Pedidos",vPed],["pro","🌹","Productos",vPro],["lik","♥","Gustados",vLik],["cot","🧮","Cotizar",vCot],["neg","🏪","Negocio",vNeg],["aj","⚙️","Ajustes",vAj]];
 $("#nv").innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join("");
 function go(k){TAB=k;if(k==="ped")setNew(0);shut();document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));TABS.find(t=>t[0]===k)[3]();scrollTo(0,0);}
 document.querySelectorAll("#nv button").forEach(b=>b.onclick=()=>go(b.dataset.t));
