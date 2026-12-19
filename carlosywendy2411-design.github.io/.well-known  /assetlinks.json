@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common/handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kako.app",
+      "sha256_cert_fingerprints": [
+        "E7:C9:66:4F:EF:F5:EA:34:38:79:8C:30:C7:9D:02:C0:71:32:CB:AB:47:01:5A:F3:92:6A:9B:E8:61:14:BB:CC"
+      ]
+    }
+  }
+]
