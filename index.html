@@ -391,6 +391,13 @@ header{position:relative;padding-top:74px}
 @keyframes cardin{from{opacity:0;transform:translateY(20px) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.cs,.cs *,.cs::before,.csr,.csr::before,.csr::after,.cstrip.in .cs,.catbtn.pop .cbi,.catbtn.pop .ct b,.cst.on::before,.cst.on::after,.cst.picked,.card.cin{animation:none!important}.csi,.cim,.csr{transition:none}}
 .qrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qrow small{display:block;color:var(--mut)}.qtot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:20px}.qtot b{color:var(--rose);font-size:28px}
+
+/* portadas con fotos que se deslizan */
+.slx{position:absolute;inset:0;display:flex;transition:transform .75s cubic-bezier(.65,0,.25,1);will-change:transform}
+.slx span{flex:0 0 100%;height:100%;background:center/cover no-repeat}
+.sdt{position:absolute;left:0;right:0;bottom:9px;z-index:1;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.sdt i{width:6px;height:6px;border-radius:99px;background:#fff7;box-shadow:0 1px 4px #0006;transition:width .35s,background .35s}
+.sdt i.on{width:17px;background:#fff}
 </style></head><body>
 <div id="splash" aria-hidden="true" class=""><style id="splash-css">
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);background:radial-gradient(ellipse at 50% 36%,#4d2536 0%,#31202a 46%,#241615 100%);color:#f3e6ea;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .8s ease,transform .8s ease,filter .8s ease}
@@ -698,6 +705,26 @@ function pager(total,per){
   const from=pg*per+1,to=Math.min(total,(pg+1)*per);
   el.innerHTML=`<div class="pbar"><button class="pb" data-a="pg" data-n="${pg-1}" ${pg===0?"disabled":""} aria-label="Página anterior">‹</button>${nums.map(n=>n==="…"?`<span class="pdots">…</span>`:`<button class="pb ${n===pg?"on":""}" data-a="pg" data-n="${n}" ${n===pg?'aria-current="page"':""}>${n+1}</button>`).join("")}<button class="pb" data-a="pg" data-n="${pg+1}" ${pg===pages-1?"disabled":""} aria-label="Página siguiente">›</button></div><div class="pinfo">Mostrando ${from}–${to} de ${total}</div>`;
 }
+/* ===== Portadas con fotos que se deslizan ===== */
+const slPics=i=>[i.img,...(i.imgs||[])].filter(Boolean);
+const slx=i=>{const P=slPics(i);if(P.length<2)return "";const b=u=>`background-image:url('${esc(u)}')`;
+  return `<div class="slx" data-n="${P.length}">${P.map((u,n)=>n?`<span data-u="${esc(u)}"></span>`:`<span style="${b(u)}"></span>`).join("")}<span style="${b(P[0])}"></span></div><div class="sdt">${P.map((_,n)=>`<i${n?"":' class="on"'}></i>`).join("")}</div>`;};
+let _slT=null,_slO=null;
+function slNext(t){
+  const n=t._n;t._i++;t.style.transform=`translateX(-${t._i*100}%)`;
+  [...t.nextElementSibling.children].forEach((d,j)=>d.classList.toggle("on",j===t._i%n));
+  if(t._i===n){const f=()=>{t.removeEventListener("transitionend",f);t.style.transition="none";t._i=0;t.style.transform="translateX(0)";void t.offsetWidth;t.style.transition="";};t.addEventListener("transitionend",f);}
+}
+function slLoad(t){if(t._ld)return;t._ld=1;t.querySelectorAll("span[data-u]").forEach(x=>{x.style.backgroundImage=`url('${x.dataset.u}')`;});}
+function slInit(){
+  if(_slT){clearInterval(_slT);_slT=null;}if(_slO){_slO.disconnect();_slO=null;}
+  const T=[...document.querySelectorAll("#grid .slx")];if(!T.length)return;
+  T.forEach((t,k)=>{t._i=0;t._n=+t.dataset.n;t._vis=!window.IntersectionObserver;t._due=Date.now()+2200+(k%5)*500;});
+  if(window.IntersectionObserver){_slO=new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting;if(e.isIntersecting)slLoad(e.target);}),{rootMargin:"150px"});T.forEach(t=>_slO.observe(t));}
+  else T.forEach(slLoad);
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  _slT=setInterval(()=>{if(document.hidden)return;const now=Date.now();T.forEach(t=>{if(!t._vis||now<t._due||!t.isConnected)return;if(t.parentElement.matches(":hover"))return;t._due=now+3200;slNext(t);});},400);
+}
 function grid(){
   const all=S.items.filter(i=>(!cat||i.cat===cat)&&(i.name+" "+i.desc+" "+i.cat).toLowerCase().includes(q.toLowerCase()));
   const per=perPage();pg=Math.max(0,Math.min(pg,Math.ceil(all.length/per)-1));
@@ -705,11 +732,11 @@ function grid(){
   pager(all.length,per);
   $("#grid").innerHTML=l.length?l.map((i,k)=>{
     const LK=lkSet(),msg=encodeURIComponent("Hola, quiero cotizar: "+i.name+"\n"+BASE+i.id);
-    return `<article class="card${_ga?" cin":""}" style="--k:${k}"><div class="ph${i.ok?"":" sold"}" data-v="${i.id}" ${i.img?`style="background-image:url('${esc(i.img)}')"`:""}>${i.img?"":"🌹"}${tagHtml(i)}</div>${cld()?`<button class="lk${LK.has(i.id)?" on":""}" data-xa="lk" data-n="${i.id}" aria-label="Me gusta">${LK.has(i.id)?"♥":"♡"}</button>`:""}
+    return `<article class="card${_ga?" cin":""}" style="--k:${k}"><div class="ph${i.ok?"":" sold"}" data-v="${i.id}" ${i.img?`style="background-image:url('${esc(i.img)}')"`:""}>${i.img?"":"🌹"}${slx(i)}${tagHtml(i)}</div>${cld()?`<button class="lk${LK.has(i.id)?" on":""}" data-xa="lk" data-n="${i.id}" aria-label="Me gusta">${LK.has(i.id)?"♥":"♡"}</button>`:""}
     <div class="b"><small>${esc(i.cat)}</small><h3 data-v="${i.id}">${esc(i.name)}</h3><p>${esc(i.desc)}</p>
     <div class="r"><b>${i.price>0?"$"+Number(i.price).toFixed(2):"Consultar"}</b></div>
     ${edit?`<div class="r"><button class="btn s o" data-e="${i.id}">Editar</button><button class="btn s o" data-d="${i.id}">Eliminar</button></div>`:""}</div></article>`}).join(""):`<div class="empty">No hay productos todavía.</div>`;
-  _ga=0;
+  _ga=0;slInit();
 }
 function paySec(){
   const p=S.cfg.pay;if(!p||!p.num)return "";
