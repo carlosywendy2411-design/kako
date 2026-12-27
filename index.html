@@ -1769,21 +1769,48 @@ function draw(){
   spot(s.q);
 }
 /* ---- guía en vivo: sigue la compra real ---- */
+/* dentro de un formulario avanza solo con «Siguiente», dato por dato (también los opcionales) */
+let fi=0,fref=null,flen=0,warn="";
+function campos(ref,list,n,fin){
+  if(ref!==fref){fref=ref;fi=0;warn="";}
+  flen=list.length;
+  if(fi>=flen)return fin;
+  const [q,x]=list[fi];
+  return{k:"c"+n+"-"+fi,n,q,x:x+(warn?`<br><b>⚠️ ${warn}</b>`:""),campo:list[fi],num:`Dato ${fi+1} de ${flen}`};
+}
+function camposPedido(i){
+  const L=[],v=(c,m)=>()=>c()?"":m;
+  if(colList(i).length)L.push(["#ord .oc","Elige el color.",v(()=>od.color,"Falta elegir el color.")]);
+  L.push(["#od-ded","Escribe tu dedicatoria. Si no quieres ninguna, déjala vacía y toca «Siguiente»."]);
+  L.push(["#od-extra","¿Algún cambio o detalle extra? Escríbelo, o toca «Siguiente»."]);
+  L.push(["#od-fecha","Elige la fecha de entrega.",v(()=>od.fecha&&od.fecha>=todayStr(),"Elige una fecha válida.")]);
+  L.push(['#ord .oc:has([data-f="hor"])',"Elige el horario preferido (opcional) y toca «Siguiente»."]);
+  L.push(['#ord .oc:has([data-f="ent"])',"¿Cómo lo recibes? Elige «Domicilio» o «Retiro»."]);
+  if(od.ent!=="Retiro")L.push(["#od-dir","Escribe tu dirección o sector de entrega, con una referencia.",v(()=>od.dir.trim(),"Falta la dirección.")]);
+  L.push(["#od-nom","Escribe tu nombre.",v(()=>od.nom.trim(),"Falta tu nombre.")]);
+  return L;
+}
+function camposReserva(){
+  const val=id=>(document.getElementById(id)||{}).value||"",L=[];
+  if(document.getElementById("rv-job"))L.push(["#rv-job","Escribe qué trabajo quieres reservar.",()=>val("rv-job").trim()?"":"Falta describir el trabajo."]);
+  L.push([".x-rsv .oc","Elige cuánto quieres pagar hoy."]);
+  L.push(["#rv-total","Revisa el valor total."]);
+  L.push(["#rv-nom","Escribe tu nombre.",()=>val("rv-nom").trim()?"":"Falta tu nombre."]);
+  L.push(["#rv-fecha","¿Para qué fecha lo necesitas? (opcional)"]);
+  L.push(["#rv-nota","Escribe colores, dedicatoria u otros detalles (opcional)."]);
+  return L;
+}
 function stage(){
   try{
     if(typeof rv!=="undefined"&&rv&&document.querySelector(".x-rsv")){
       if(rv.step===3)return{k:"done",n:6,q:'.x-rsv [data-xa=rvs],.x-rsv a[href*="wa.me"]',x:"¡Tu reserva quedó registrada! 🎉 Descarga tu comprobante y envía el mensaje por WhatsApp para que verifiquemos tu pago."};
       if(rv.step===2)return rv.cmp?{k:"cmp2",n:5,q:".x-rsv [data-xa=rvc]",x:"Perfecto, ya tienes tu comprobante. Toca el botón verde para confirmar."}:{k:"cmp",n:5,q:".x-rsv .rvup",x:"Sube la foto de tu comprobante de transferencia: toca aquí y elige la imagen."};
-      return{k:"rv1",n:4,q:".x-rsv [data-xa=rvn]",x:"Revisa el monto y escribe tu nombre. Luego toca «Continuar y pagar»."};
+      return campos(rv,camposReserva(),4,{k:"rv1",n:4,q:".x-rsv [data-xa=rvn]",x:"¡Datos revisados! Toca «Continuar y pagar»."});
     }
     if(dv&&ovs.includes("det")){
       const i=S.items.find(x=>x.id===dv);
       if(ds===1&&od&&i){
-        if(colList(i).length&&!od.color)return{k:"f1",n:2,q:"#ord .oc",x:"Paso 1: elige el color de tu detalle."};
-        if(!od.fecha)return{k:"f2",n:2,q:"#od-fecha",x:"Elige la fecha en que necesitas tu pedido."};
-        if(od.ent!=="Retiro"&&!od.dir.trim())return{k:"f3",n:2,q:"#od-dir",x:"Escribe tu dirección o sector de entrega. Si prefieres recogerlo, elige «Retiro»."};
-        if(!od.nom.trim())return{k:"f4",n:2,q:"#od-nom",x:"Escribe tu nombre."};
-        return{k:"f5",n:2,q:"[data-a=ds2]",x:"¡Todo listo! La dedicatoria y el horario son opcionales. Toca «Continuar →»."};
+        return campos(od,camposPedido(i),2,{k:"f5",n:2,q:"[data-a=ds2]",x:"¡Todo listo! Toca «Continuar →»."});
       }
       if(ds===2)return{k:"amt",n:3,q:".rsvo",x:"Elige cuánto pagas hoy: abono de 25% o 50%, o pago completo."};
       if(ds===3){if(!copied&&!paid)return{k:"pay1",n:4,q:"[data-k]",x:"Copia el número de cuenta y haz tu depósito o transferencia por el monto indicado."};return{k:"pay2",n:4,q:"[data-xa=rv]",x:"Cuando hayas pagado, toca «Ya pagué: subir mi comprobante»."};}
@@ -1797,21 +1824,30 @@ function tick(){
   if(!live||R.hidden)return;
   const s=stage(),key=s.k+"|"+s.x;
   if(prev==="done"&&s.k!=="done"){live=false;last="";prev="";show(`${AV}<div class="rtx"><small class="rstp">Rosi</small><p>¡Gracias por tu compra! 🌹 Si necesitas ayuda otra vez, toca mi carita.</p></div>${X}`,true);H.hidden=true;cur=null;clearTimeout(tmr);tmr=setTimeout(hide,6000);return;}
-  if(key===last){place();return;}
+  if(key===last){if(cur&&!cur.isConnected)spot(s.q);else place();return;}
   last=key;prev=s.k;
-  show(`${AV}<div class="rtx"><small class="rstp">Paso ${s.n} de 6 · Guía en vivo</small><p>${s.x}</p>${s.k==="pay1"?`<div class="rnav"><button class="n" data-r="paid">Ya pagué →</button></div>`:""}</div>${X}`,true);
+  show(`${AV}<div class="rtx"><small class="rstp">Paso ${s.n} de 6 · ${s.num||"Guía en vivo"}</small><p>${s.x}</p>${s.k==="pay1"?`<div class="rnav"><button class="n" data-r="paid">Ya pagué →</button></div>`:""}${s.campo?`<div class="rnav">${fi?`<button data-r="fb">← Atrás</button>`:""}<button class="n" data-r="fn">Siguiente →</button></div>`:""}</div>${X}`,true);
   spot(s.q);
 }
 B.addEventListener("click",()=>{if(!P.hidden){hide();return;}menu();});
 P.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const a=b.dataset.r;
   if(a==="x")stop();
-  else if(a==="live"){setOff(false);live=true;last="";prev="";copied=paid=false;tick();}
+  else if(a==="live"){setOff(false);fref=null;live=true;last="";prev="";copied=paid=false;tick();}
+  else if(a==="fn"){const c=stage().campo;if(c){warn=c[2]?c[2]():"";if(!warn)fi++;}last="";tick();}
+  else if(a==="fb"){fi=Math.max(0,fi-1);warn="";last="";tick();}
   else if(a==="paid"){paid=true;last="";tick();}
   else if(a.startsWith("t:")){st={k:a.slice(2),i:0};draw();}
   else if(a==="b"){st.i?(st.i--,draw()):menu();}
   else if(a==="n"){if(st.i<TOURS[st.k].s.length-1){st.i++;draw();}else{show(`${AV}<div class="rtx"><small class="rstp">Rosi</small><p>¡Listo! 🎉 Cuando necesites ayuda otra vez, toca mi carita.</p><div class="rnav"><button data-r="m">☰ Menú</button></div></div>${X}`,true);H.hidden=true;cur=null;}}
   else if(a==="m")menu();
 });
+/* con la guía activa no deja continuar hasta recorrer todos los datos */
+addEventListener("click",e=>{
+  if(!live||R.hidden||!e.target.closest("[data-a=ds2],[data-xa=rvn]"))return;
+  const s=stage();if(!s.campo)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  warn="Antes de continuar, completa este paso y toca «Siguiente».";last="";tick();spot(s.q);
+},true);
 setInterval(tick,600);
 setInterval(()=>{let h=false;try{h=!!edit;}catch(e){}const sp=document.getElementById("splash");if(!h&&((sp&&!sp.hidden&&!sp.classList.contains("out"))||document.querySelector(".story,.x-disc,#force,#apkwall,.rvview")))h=true;const was=R.hidden;R.hidden=h;if(h){P.hidden=true;H.hidden=true;reserve();}else if(was&&live){last="";}},700);
 })();
