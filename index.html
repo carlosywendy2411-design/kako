@@ -430,6 +430,8 @@ header{position:relative;padding-top:74px}
 #rsp .rdt{display:flex;gap:4px}#rsp .rdt i{width:6px;height:6px;border-radius:50%;background:var(--line)}#rsp .rdt i.on{background:var(--rose);width:14px;border-radius:4px}
 #rsh{position:fixed;z-index:39;pointer-events:none;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 9999px #0007;transition:all .3s ease;animation:rglow 1.6s ease-in-out infinite}
 @keyframes rglow{50%{border-color:#fff}}
+.rstp{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:0 30px 6px 0}
+#rsh.lite{box-shadow:0 0 0 9999px #0003}
 @media (prefers-reduced-motion:reduce){#rsb,#rsb *,#rsp,#rsh{animation:none!important}}
 </style></head><body>
 <div id="splash" aria-hidden="true" class=""><style id="splash-css">
@@ -1706,7 +1708,7 @@ init();
 <style>#myIframe { position:absolute; top: 0px; left: 0px; } @media print {  #myIframe { min-width: 100% ;   max-width: 100%;  width: 100%;  border: none; } body {width: 21cm; height: 100%; max-width: 21cm; }  html {height: 100%; width: 21cm; max-width: 21cm;}  @page { margin: 0.4;} }</style>
 
 <script>
-/* Rosi: mascota que guía la compra, solo cuando el cliente toca su carita */
+/* Rosi: mascota que guía la compra en vivo, solo cuando el cliente la llama */
 (()=>{
 const R=document.createElement("div");R.id="rosi";
 R.innerHTML=`<div id="rsp" hidden></div><button id="rsb" type="button" aria-label="Pedir ayuda para comprar"><svg viewBox="0 0 80 98" aria-hidden="true"><rect x="37" y="72" width="6" height="26" rx="3" fill="#3f8a4d"/><ellipse class="lf" cx="22" cy="86" rx="15" ry="6.5" transform="rotate(-28 22 86)" fill="#4f9a5b"/><ellipse cx="59" cy="88" rx="14" ry="6" transform="rotate(26 59 88)" fill="#3f8a4d"/><g fill="#d63f69" stroke="#b02a52" stroke-width="1.5"><circle cx="40.0" cy="18.0" r="12.5"/><circle cx="58.8" cy="27.0" r="12.5"/><circle cx="63.4" cy="47.3" r="12.5"/><circle cx="50.4" cy="63.6" r="12.5"/><circle cx="29.6" cy="63.6" r="12.5"/><circle cx="16.6" cy="47.3" r="12.5"/><circle cx="21.2" cy="27.0" r="12.5"/></g><circle cx="40" cy="42" r="22" fill="#ffc2d1"/><g class="ey" fill="#3b1a24"><ellipse cx="32.5" cy="40" rx="2.8" ry="3.7"/><ellipse cx="47.5" cy="40" rx="2.8" ry="3.7"/></g><g fill="#fff"><circle cx="33.4" cy="38.6" r="1"/><circle cx="48.4" cy="38.6" r="1"/></g><g fill="#ff8fa9" opacity=".75"><circle cx="26.5" cy="48" r="3.6"/><circle cx="53.5" cy="48" r="3.6"/></g><path d="M34.5 48q5.5 6.5 11 0z" fill="#c2284f" stroke="#3b1a24" stroke-width="1.6" stroke-linejoin="round"/></svg><small>Ayuda</small></button><div id="rsh" hidden></div>`;
@@ -1714,59 +1716,86 @@ document.body.appendChild(R);
 const $r=s=>R.querySelector(s),P=$r("#rsp"),H=$r("#rsh"),B=$r("#rsb");
 document.body.appendChild(H);
 const TOURS={
- buy:{t:"Cómo hacer mi compra",s:[
-  {q:".cstrip",x:"Elige una categoría aquí arriba, o escribe en el buscador lo que quieres encontrar."},
-  {q:"#grid .card .ph",x:"Toca la foto de un producto para ver todas sus fotos, el video y su descripción."},
-  {q:"#grid .card .wa",x:"Cuando te guste, toca este icono verde de WhatsApp para empezar tu pedido."},
-  {x:"Completa «Arma tu pedido»: color, dedicatoria, fecha y horario de entrega, si es a domicilio o retiro, y tu nombre."},
-  {x:"Elige cuánto pagas hoy: un abono (25% o 50%) o el pago completo. Si abonas, el saldo se paga al recibir tu pedido."},
-  {x:"Haz tu depósito o transferencia, sube la foto de tu comprobante y listo: nosotros lo verificamos 🌹"}]},
- pay:{t:"Cómo pagar o reservar",s:[
-  {x:"Elige cuánto quieres pagar hoy: un abono (25% o 50%) o el pago completo."},
-  {q:"[data-k]",x:"Aquí están los datos de la cuenta. Toca «Copiar» para copiar el número y haz tu depósito o transferencia."},
-  {q:"[data-xa=rv]",x:"Después toca «Ya pagué: subir mi comprobante» y adjunta la foto de tu comprobante."},
-  {x:"Con eso queda registrada tu reserva. Puedes revisarla cuando quieras en «Mis reservas»."}]},
+ pay:{t:"¿Cómo funciona el pago?",s:[
+  {x:"Eliges cuánto pagar hoy: un abono (25% o 50%) o el pago completo. Si abonas, el saldo se paga al recibir tu pedido."},
+  {q:"[data-k]",x:"Verás los datos de la cuenta. Toca «Copiar» para copiar el número y haz tu depósito o transferencia."},
+  {q:"[data-xa=rv]",x:"Después toca «Ya pagué: subir mi comprobante» y adjunta la foto."},
+  {x:"Nosotros verificamos tu pago y tu reserva queda confirmada. Puedes revisarla en «Mis reservas»."}]},
  track:{t:"Cómo seguir mi pedido",s:[
   {q:"[data-xa=mine]",x:"En «Mi pedido» ves en qué estado va: recibido, preparando, en camino o entregado. Aparece cuando ya hiciste una reserva."},
-  {q:"[data-xa=rdr]",x:"En «Mis reservas» revisas tus reservas y el estado de tu comprobante."}]},
- form:{t:"Arma tu pedido",s:[
-  {q:"#ord .oc",x:"Toca el color o la opción que prefieres."},
-  {q:"#od-ded",x:"Escribe tu dedicatoria si quieres que vaya en una tarjeta. Es opcional."},
-  {q:"#od-fecha",x:"Elige la fecha en que necesitas tu pedido."},
-  {x:"Marca el horario que prefieres y si lo recibes a domicilio o lo retiras. Si es a domicilio, escribe tu dirección o sector."},
-  {q:"#od-nom",x:"Escribe tu nombre."},
-  {x:"Cuando termines, toca el botón de abajo para continuar y elegir cuánto pagas."}]},
- det:{t:"Detalle del producto",s:[
-  {q:"[data-a=st]",x:"Aquí ves las fotos y el video. Toca la foto o «Ver fotos y video» para verlos en pantalla completa."},
-  {q:"[data-a=dc]",x:"Para pedirlo, cierra con la ✕ y toca el icono verde de WhatsApp en la tarjeta del producto."}]}
+  {q:"[data-xa=rdr]",x:"En «Mis reservas» revisas tus reservas y el estado de tu comprobante."}]}
 };
-let st=null,cur=null;
-const ctx=()=>{try{if(typeof dv!=="undefined"&&dv&&ovs.includes("det")){if(ds===1&&od)return "form";if(ds===2)return["pay",0];if(ds===3)return["pay",1];return "det";}}catch(e){}return null;};
-function spot(q){const el=q&&document.querySelector(q);cur=null;H.hidden=true;if(!el||(!el.offsetParent&&getComputedStyle(el).position!=="fixed"))return;cur=el;try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}setTimeout(place,420);}
+let st=null,cur=null,live=false,mini=false,last="",prev="",copied=false,paid=false;
+const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight;};
+const pick=q=>{if(!q)return null;const L=[...document.querySelectorAll(q)];return L.find(vis)||L[0]||null;};
+function spot(q,soft){const el=pick(q);cur=null;H.hidden=true;H.classList.toggle("lite",!!soft);if(!el||(!el.offsetParent&&getComputedStyle(el).position!=="fixed"))return;cur=el;
+  const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-200){try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}setTimeout(place,450);}else place();}
 function place(){if(!cur||!cur.isConnected){H.hidden=true;return;}const r=cur.getBoundingClientRect();if(!r.width){H.hidden=true;return;}Object.assign(H.style,{left:r.left-6+"px",top:r.top-6+"px",width:r.width+12+"px",height:r.height+12+"px"});H.hidden=false;}
 addEventListener("scroll",()=>{if(cur)requestAnimationFrame(place);},true);addEventListener("resize",place);
+document.addEventListener("click",e=>{if(e.target.closest("[data-k]"))copied=true;},true);
 function talk(){B.classList.remove("talk");void B.offsetWidth;B.classList.add("talk");}
-function close(){P.hidden=true;H.hidden=true;cur=null;st=null;}
+function hide(){P.hidden=true;H.hidden=true;cur=null;}
+function stop(){live=false;mini=false;st=null;last="";prev="";hide();}
+const X=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button>`;
 function menu(){
-  st=null;spot();const c=ctx(),k=Array.isArray(c)?c[0]:c;
-  P.innerHTML=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button><h4>¡Hola! Soy Rosi 🌹</h4><p>¿En qué te ayudo?</p>${c?`<button class="rso f" data-r="ctx">👉 Ayúdame con este paso</button>`:""}<button class="rso" data-r="t:buy">🛍️ Cómo hacer mi compra</button><button class="rso" data-r="t:pay">💳 Cómo pagar o reservar</button><button class="rso" data-r="t:track">📦 Cómo seguir mi pedido</button>`;P.hidden=false;talk();
+  live=false;st=null;spot();
+  P.innerHTML=`${X}<h4>¡Hola! Soy Rosi 🌹</h4><p>¿En qué te ayudo?</p><button class="rso f" data-r="live">🧭 Guíame paso a paso en mi compra</button><button class="rso" data-r="t:pay">💳 ¿Cómo funciona el pago?</button><button class="rso" data-r="t:track">📦 Cómo seguir mi pedido</button>`;P.hidden=false;talk();
 }
 function draw(){
   const T=TOURS[st.k],n=T.s.length,s=T.s[st.i];
-  P.innerHTML=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button><h4>${T.t}</h4><p>${s.x}</p><div class="rnav"><button data-r="b">${st.i?"← Atrás":"☰ Menú"}</button><span class="rdt">${T.s.map((_,j)=>`<i class="${j===st.i?"on":""}"></i>`).join("")}</span><button class="n" data-r="n">${st.i===n-1?"Listo ✓":"Siguiente →"}</button></div>`;
+  P.innerHTML=`${X}<h4>${T.t}</h4><p>${s.x}</p><div class="rnav"><button data-r="b">${st.i?"← Atrás":"☰ Menú"}</button><span class="rdt">${T.s.map((_,j)=>`<i class="${j===st.i?"on":""}"></i>`).join("")}</span><button class="n" data-r="n">${st.i===n-1?"Listo ✓":"Siguiente →"}</button></div>`;
   P.hidden=false;talk();spot(s.q);
 }
-function go(k,i){st={k,i:i||0};draw();}
-B.addEventListener("click",()=>{if(!P.hidden){close();return;}menu();});
+/* ---- guía en vivo: sigue la compra real ---- */
+function stage(){
+  try{
+    if(typeof rv!=="undefined"&&rv&&document.querySelector(".x-rsv")){
+      if(rv.step===3)return{k:"done",n:6,q:'.x-rsv [data-xa=rvs],.x-rsv a[href*="wa.me"]',x:"¡Tu reserva quedó registrada! 🎉 Descarga tu comprobante y envía el mensaje por WhatsApp para que verifiquemos tu pago. Con «Seguir mi pedido» ves cómo va."};
+      if(rv.step===2)return rv.cmp?{k:"cmp2",n:5,q:".x-rsv [data-xa=rvc]",x:"Perfecto, ya tienes tu comprobante. Toca el botón verde para confirmar."}:{k:"cmp",n:5,q:".x-rsv .rvup",x:"Sube la foto de tu comprobante de transferencia: toca aquí y elige la imagen de tu galería."};
+      return{k:"rv1",n:4,q:".x-rsv [data-xa=rvn]",x:"Revisa el monto y escribe tu nombre. Cuando esté listo, toca «Continuar y pagar»."};
+    }
+    if(dv&&ovs.includes("det")){
+      const i=S.items.find(x=>x.id===dv);
+      if(ds===1&&od&&i){
+        if(colList(i).length&&!od.color)return{k:"f1",n:2,q:"#ord .oc",x:"Paso 1: elige el color de tu detalle."};
+        if(!od.fecha)return{k:"f2",n:2,q:"#od-fecha",x:"Elige la fecha en que necesitas tu pedido."};
+        if(od.ent!=="Retiro"&&!od.dir.trim())return{k:"f3",n:2,q:"#od-dir",x:"Escribe tu dirección o sector de entrega. Si prefieres pasar a recogerlo, elige «Retiro» más arriba."};
+        if(!od.nom.trim())return{k:"f4",n:2,q:"#od-nom",x:"Escribe tu nombre."};
+        return{k:"f5",n:2,q:"[data-a=ds2]",x:"¡Todo listo! Si quieres, antes agrega tu dedicatoria y el horario (son opcionales). Luego toca «Continuar →»."};
+      }
+      if(ds===2)return{k:"amt",n:3,q:".rsvo",x:"Elige cuánto pagas hoy: abono de 25% o 50%, o pago completo. Si abonas, el saldo se paga al recibir tu pedido."};
+      if(ds===3){if(!copied&&!paid)return{k:"pay1",n:4,q:"[data-k]",x:"Copia el número de cuenta y haz tu depósito o transferencia por el monto indicado."};return{k:"pay2",n:4,q:"[data-xa=rv]",x:"Cuando hayas pagado, toca «Ya pagué: subir mi comprobante»."};}
+      return{k:"det",n:1,q:"[data-a=dc]",x:"Aquí ves las fotos, el video y la descripción. Cuando te decidas, cierra con la ✕ y toca el icono verde de WhatsApp de este producto."};
+    }
+  }catch(e){}
+  copied=paid=false;
+  return{k:"home",n:1,q:"#grid .card .wa",x:"Elige el detalle que te guste: toca su foto para ver fotos, video y descripción, o toca el icono verde de WhatsApp para pedirlo."};
+}
+function tick(){
+  if(!live||R.hidden||mini)return;
+  const s=stage(),key=s.k+"|"+s.x;
+  if(prev==="done"&&s.k!=="done"){live=false;last="";prev="";P.innerHTML=`${X}<h4>¡Gracias por tu compra! 🌹</h4><p>Si necesitas ayuda otra vez, toca mi carita.</p>`;P.hidden=false;H.hidden=true;cur=null;talk();return;}
+  if(key===last){place();return;}
+  last=key;prev=s.k;
+  P.innerHTML=`${X}<small class="rstp">Paso ${s.n} de 6 · Guía en vivo</small><p>${s.x}</p><div class="rnav"><button data-r="m">☰ Menú</button>${s.k==="pay1"?`<button class="n" data-r="paid">Ya pagué →</button>`:""}</div>`;
+  P.hidden=false;talk();spot(s.q,true);
+}
+B.addEventListener("click",()=>{
+  if(live){mini=!mini;if(mini)hide();else{last="";tick();}return;}
+  if(!P.hidden){hide();return;}
+  menu();
+});
 P.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const a=b.dataset.r;
-  if(a==="x")close();
-  else if(a==="ctx"){const c=ctx();Array.isArray(c)?go(c[0],c[1]):go(c);}
-  else if(a.startsWith("t:"))go(a.slice(2));
+  if(a==="x")stop();
+  else if(a==="live"){live=true;mini=false;last="";prev="";copied=paid=false;tick();}
+  else if(a==="paid"){paid=true;last="";tick();}
+  else if(a.startsWith("t:")){st={k:a.slice(2),i:0};draw();}
   else if(a==="b"){st.i?(st.i--,draw()):menu();}
-  else if(a==="n"){if(st.i<TOURS[st.k].s.length-1){st.i++;draw();}else{P.innerHTML=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button><h4>¡Listo! 🎉</h4><p>Cuando necesites ayuda otra vez, toca mi carita. ¡Que disfrutes tu detalle!</p><button class="rso" data-r="m">☰ Ver el menú de ayuda</button>`;spot();talk();}}
+  else if(a==="n"){if(st.i<TOURS[st.k].s.length-1){st.i++;draw();}else{P.innerHTML=`${X}<h4>¡Listo! 🎉</h4><p>Cuando necesites ayuda otra vez, toca mi carita. ¡Que disfrutes tu detalle!</p><button class="rso" data-r="m">☰ Ver el menú de ayuda</button>`;spot();talk();}}
   else if(a==="m")menu();
 });
-setInterval(()=>{let h=false;try{h=!!edit;}catch(e){}if(!h&&document.querySelector(".story,.x-disc,#force,#apkwall,#splash,.rvview"))h=true;R.hidden=h;if(h&&!P.hidden)close();},700);
+setInterval(tick,600);
+setInterval(()=>{let h=false;try{h=!!edit;}catch(e){}const sp=document.getElementById("splash");if(!h&&((sp&&!sp.hidden&&!sp.classList.contains("out"))||document.querySelector(".story,.x-disc,#force,#apkwall,.rvview")))h=true;const was=R.hidden;R.hidden=h;if(h){P.hidden=true;H.hidden=true;}else if(was&&live){last="";}},700);
 })();
 </script>
 </body></html>
