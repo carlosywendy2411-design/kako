@@ -997,15 +997,21 @@ let os=0,od=null,ds=0,dpc=50;
 const newOd=()=>({color:"",ded:"",fecha:"",hor:"",ent:"Domicilio",dir:lsg("ea_dir"),nom:lsg("ea_nom"),extra:"",url:""});
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const fdate=v=>{const[y,m,d]=v.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});};
+function orderSum(i){
+  const F=[["Producto",i.name+(i.price>0?" · "+money(i.price):"")],colList(i).length&&[colLabel(i),od.color],["Dedicatoria",od.ded.trim()||"Sin dedicatoria"],od.extra.trim()&&["Extras",od.extra.trim()],["Fecha",fdate(od.fecha)+(od.hor?" · "+od.hor:"")],["Entrega",od.ent==="Retiro"?"Retiro en tienda":od.dir.trim()],["A nombre de",od.nom.trim()]].filter(Boolean);
+  return `<div class="ord" id="ord"><div class="ordh"><b>Revisa tu pedido</b><small>Confirma que todo esté bien escrito</small></div>${F.map(([k,v])=>`<div class="of"><label>${k}</label><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(v)}</div></div>`).join("")}<button class="btn" data-a="ds2">Todo está bien, continuar →</button><button class="btn o" data-a="dse">✏️ Editar</button></div>`;
+}
 function orderForm(i){
+  if(od.ok&&!odErr(i))return orderSum(i);
+  od.ok=false;
   const cols=colList(i),chip=(k,v)=>`<button type="button" class="chip ${od[k]===v?"on":""}" data-a="oc" data-f="${k}" data-n="${esc(v)}">${esc(v)}</button>`;
   return `<div class="ord" id="ord"><div class="ordh"><b>Arma tu pedido</b><small>Paso 1 de 3 · completa los datos de tu pedido</small></div>
   ${cols.length?`<div class="of"><label>${colLabel(i)}</label><div class="oc">${cols.map(c=>chip("color",c)).join("")}</div></div>`:""}
   <div class="of"><label for="od-ded">Dedicatoria <small>(opcional)</small></label><textarea id="od-ded" data-od="ded" rows="3" maxlength="180" placeholder="Ej: Para mi mamá, con todo mi amor…">${esc(od.ded)}</textarea><small class="cnt" id="od-cnt">${od.ded.length}/180</small></div>
   <div class="of"><label for="od-extra">Cambios o detalles extra <small>(opcional)</small></label><textarea id="od-extra" data-od="extra" rows="2" maxlength="200" placeholder="Ej: quiero más rosas, otro color de lazo…">${esc(od.extra)}</textarea></div>
   <div class="of"><label for="od-fecha">Fecha de entrega</label><input id="od-fecha" type="date" data-od="fecha" min="${todayStr()}" value="${esc(od.fecha)}"></div>
-  <div class="of"><label>Horario preferido <small>(opcional)</small></label><div class="oc">${HORS.map(h=>chip("hor",h)).join("")}</div></div>
-  <div class="of"><label>¿Cómo lo recibes?</label><div class="oc">${chip("ent","Domicilio")}${chip("ent","Retiro")}</div></div>
+  <div class="of" id="od-hor"><label>Horario preferido <small>(opcional)</small></label><div class="oc">${HORS.map(h=>chip("hor",h)).join("")}</div></div>
+  <div class="of" id="od-ent"><label>¿Cómo lo recibes?</label><div class="oc">${chip("ent","Domicilio")}${chip("ent","Retiro")}</div></div>
   <div class="of" id="od-dirw" ${od.ent==="Retiro"?"hidden":""}><label for="od-dir">Dirección o sector de entrega</label><input id="od-dir" data-od="dir" autocomplete="street-address" placeholder="Calle, número y una referencia" value="${esc(od.dir)}"></div>
   <div class="of"><label for="od-nom">Tu nombre</label><input id="od-nom" data-od="nom" autocomplete="name" value="${esc(od.nom)}"></div>
   <div class="oerr" id="od-err" role="alert"></div>
@@ -1072,7 +1078,7 @@ function detail(){
   ${wiz?mini:`<div class="dph" data-a="st" data-n="${gi}" ${cur?`style="background-image:url('${esc(cur)}')"`:""}>${cur?"":"🌹"}${tagHtml(i)}</div>${ph.length>1?`<div class="gth">${ph.map((u,n)=>`<span class="gt ${u===cur?"on":""}" data-g="${n}" style="background-image:url('${esc(u)}')"></span>`).join("")}</div>`:""}${(ph.length>1||i.vid)?`<button class="btn o" data-a="st" data-n="0">▶ Ver fotos${i.vid?" y video":""}</button>`:""}
   <small class="dcat">${esc(i.cat)}</small><h2>${esc(i.name)}</h2>
   <div class="dprice">${pr||"Consultar precio"}</div>
-  <div>${i.ok?"✓ Disponible":"Agotado por el momento"}</div>
+  <div>${i.ok?"✓ Disponible":"Agotado por el momento"}</div>${i.ok&&!ds?`<button class="btn" data-a="dp">Quiero este detalle</button>`:""}
   <p class="ddesc">${esc(i.desc)||"Personalízalo a tu gusto al pedirlo: color, dedicatoria y más."}</p>`}
   ${stg}
   </div></div>`;
@@ -1197,7 +1203,8 @@ document.addEventListener("click",e=>{
   else if(D.a==="dc"){closeDet();}
   else if(D.a==="dx"){if(e.target===t)closeDet();}
   else if(D.a==="dp"){if(S.cfg.wa){os=1;if(!od)od=newOd();ds=1;}else ds=2;dp=true;dstage();}
-  else if(D.a==="ds2"){const i=S.items.find(x=>x.id===dv);if(!i||!od)return;const m=odErr(i);if(m){const e=$("#od-err");if(e)e.textContent=m;return;}lss("ea_nom",od.nom.trim());if(od.ent!=="Retiro")lss("ea_dir",od.dir.trim());ds=2;dstage();}
+  else if(D.a==="ds2"){const i=S.items.find(x=>x.id===dv);if(!i||!od)return;const m=odErr(i);if(m){const e=$("#od-err");if(e)e.textContent=m;return;}lss("ea_nom",od.nom.trim());if(od.ent!=="Retiro")lss("ea_dir",od.dir.trim());if(!od.ok){od.ok=true;dstage();return;}ds=2;dstage();}
+  else if(D.a==="dse"){if(od){od.ok=false;dstage();}}
   else if(D.a==="dsp"){dpc=+D.p||50;ds=3;dstage();}
   else if(D.a==="dsb"){ds=(os===1&&od)?1:0;if(!ds)dp=false;dstage();}
   else if(D.a==="dsb2"){ds=2;dstage();}
@@ -1723,6 +1730,37 @@ init();
 <style>#myIframe { position:absolute; top: 0px; left: 0px; } @media print {  #myIframe { min-width: 100% ;   max-width: 100%;  width: 100%;  border: none; } body {width: 21cm; height: 100%; max-width: 21cm; }  html {height: 100%; width: 21cm; max-width: 21cm;}  @page { margin: 0.4;} }</style>
 
 <script>
+/* Pedido a medias: se guarda en este celular y se recupera al volver (24 horas) */
+(()=>{
+const K="ea_draft";let d=null,listo=false,n=0;
+try{d=JSON.parse(localStorage.getItem(K));if(d&&Date.now()-d.t>864e5)d=null;}catch(e){}
+function guardar(){
+  if(!listo)return;
+  try{
+    const r=rv&&rv.step<3?rv:null,o=dv&&od&&ds>0;
+    if(!r&&!o){localStorage.removeItem(K);return;}
+    const x={t:Date.now(),dv:o?dv:null,od:o?od:null,ds,dpc,rv:r};
+    try{localStorage.setItem(K,JSON.stringify(x));}
+    catch(e){if(r)x.rv={...r,cmp:"",step:1};localStorage.setItem(K,JSON.stringify(x));}
+  }catch(e){}
+}
+function recuperar(){
+  if(listo)return;
+  if(!d||location.hash||(od&&ds>0)||rv){listo=true;return;}
+  const id=d.dv||(d.rv&&d.rv.pid);
+  if(id&&!S.items.some(i=>i.id===id&&i.ok)){if(++n>30)listo=true;return;}
+  listo=true;
+  try{
+    if(d.dv){dv=d.dv;od=d.od;ds=d.ds;dpc=d.dpc;os=1;dp=true;gi=0;if(!ovs.includes("det"))ovOpen("det");dstage();}
+    if(d.rv){rv=d.rv;rsvDraw();}
+  }catch(e){}
+}
+setInterval(()=>{recuperar();guardar();},500);
+addEventListener("pagehide",guardar);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)guardar();});
+})();
+</script>
+<script>
 /* Rosi: mascota que guía la compra en vivo (barra pequeña que reserva su propio espacio) */
 (()=>{
 const SV=`<svg viewBox="0 0 80 98" aria-hidden="true"><rect x="37" y="72" width="6" height="26" rx="3" fill="#3f8a4d"/><ellipse class="lf" cx="22" cy="86" rx="15" ry="6.5" transform="rotate(-28 22 86)" fill="#4f9a5b"/><ellipse cx="59" cy="88" rx="14" ry="6" transform="rotate(26 59 88)" fill="#3f8a4d"/><g fill="#d63f69" stroke="#b02a52" stroke-width="1.5"><circle cx="40.0" cy="18.0" r="12.5"/><circle cx="58.8" cy="27.0" r="12.5"/><circle cx="63.4" cy="47.3" r="12.5"/><circle cx="50.4" cy="63.6" r="12.5"/><circle cx="29.6" cy="63.6" r="12.5"/><circle cx="16.6" cy="47.3" r="12.5"/><circle cx="21.2" cy="27.0" r="12.5"/></g><circle cx="40" cy="42" r="22" fill="#ffc2d1"/><g class="ey" fill="#3b1a24"><ellipse cx="32.5" cy="40" rx="2.8" ry="3.7"/><ellipse cx="47.5" cy="40" rx="2.8" ry="3.7"/></g><g fill="#fff"><circle cx="33.4" cy="38.6" r="1"/><circle cx="48.4" cy="38.6" r="1"/></g><g fill="#ff8fa9" opacity=".75"><circle cx="26.5" cy="48" r="3.6"/><circle cx="53.5" cy="48" r="3.6"/></g><path d="M34.5 48q5.5 6.5 11 0z" fill="#c2284f" stroke="#3b1a24" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -1784,8 +1822,8 @@ function camposPedido(i){
   L.push(["#od-ded","Escribe tu dedicatoria. Si no quieres ninguna, déjala vacía y toca «Siguiente»."]);
   L.push(["#od-extra","¿Algún cambio o detalle extra? Escríbelo, o toca «Siguiente»."]);
   L.push(["#od-fecha","Elige la fecha de entrega.",v(()=>od.fecha&&od.fecha>=todayStr(),"Elige una fecha válida.")]);
-  L.push(['#ord .oc:has([data-f="hor"])',"Elige el horario preferido (opcional) y toca «Siguiente»."]);
-  L.push(['#ord .oc:has([data-f="ent"])',"¿Cómo lo recibes? Elige «Domicilio» o «Retiro»."]);
+  L.push(["#od-hor .oc","Elige el horario preferido (opcional) y toca «Siguiente»."]);
+  L.push(["#od-ent .oc","¿Cómo lo recibes? Elige «Domicilio» o «Retiro»."]);
   if(od.ent!=="Retiro")L.push(["#od-dir","Escribe tu dirección o sector de entrega, con una referencia.",v(()=>od.dir.trim(),"Falta la dirección.")]);
   L.push(["#od-nom","Escribe tu nombre.",v(()=>od.nom.trim(),"Falta tu nombre.")]);
   return L;
@@ -1810,11 +1848,12 @@ function stage(){
     if(dv&&ovs.includes("det")){
       const i=S.items.find(x=>x.id===dv);
       if(ds===1&&od&&i){
+        if(od.ok)return{k:"res",n:2,q:"[data-a=ds2]",x:"Revisa tu resumen, sobre todo la dedicatoria. Si está bien, toca «Continuar»; si no, «Editar»."};
         return campos(od,camposPedido(i),2,{k:"f5",n:2,q:"[data-a=ds2]",x:"¡Todo listo! Toca «Continuar →»."});
       }
       if(ds===2)return{k:"amt",n:3,q:".rsvo",x:"Elige cuánto pagas hoy: abono de 25% o 50%, o pago completo."};
       if(ds===3){if(!copied&&!paid)return{k:"pay1",n:4,q:"[data-k]",x:"Copia el número de cuenta y haz tu depósito o transferencia por el monto indicado."};return{k:"pay2",n:4,q:"[data-xa=rv]",x:"Cuando hayas pagado, toca «Ya pagué: subir mi comprobante»."};}
-      return{k:"det",n:1,q:"[data-a=dc]",x:"Aquí ves fotos, video y descripción. Para pedirlo, cierra con la ✕ y toca el icono verde de WhatsApp."};
+      return{k:"det",n:1,q:"#dm [data-a=dp]",x:"Aquí ves fotos, video y descripción. Para pedirlo, toca «Quiero este detalle»."};
     }
   }catch(e){}
   copied=paid=false;
