@@ -402,6 +402,35 @@ header{position:relative;padding-top:74px}
 /* icono de WhatsApp en la tarjeta */
 .card .wa{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:pointer}
 .card .wa svg{width:22px;height:22px}
+
+/* Rosi, la mascota guía */
+#rosi{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40}
+#rosi [hidden]{display:none!important}
+#rsb{position:relative;width:62px;height:74px;border:0;background:none;padding:0;cursor:pointer;animation:rbob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 9px #0007);-webkit-tap-highlight-color:transparent}
+#rsb svg{width:100%;height:100%;overflow:visible}
+#rsb small{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);background:var(--rose);color:#fff;font:600 10px/1 Jost,system-ui,sans-serif;padding:3px 9px;border-radius:99px;box-shadow:0 3px 8px #0006}
+#rsb .ey{transform-box:fill-box;transform-origin:center;animation:rblink 4.5s infinite}
+#rsb .lf{transform-box:fill-box;transform-origin:right center;animation:rwave 2.2s ease-in-out infinite}
+#rsb.talk{animation:rtalk .5s ease}
+@keyframes rbob{50%{transform:translateY(-6px)}}
+@keyframes rblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rwave{50%{transform:rotate(-16deg)}}
+@keyframes rtalk{30%{transform:scale(1.14) rotate(-6deg)}60%{transform:scale(.96) rotate(4deg)}}
+#rsp{position:absolute;left:0;bottom:90px;width:min(330px,calc(100vw - 20px));background:var(--card);color:var(--ink);border:1px solid var(--rose);border-radius:20px;padding:14px 14px 12px;box-shadow:0 18px 40px -10px #000c;animation:rpop .3s cubic-bezier(.2,.9,.3,1.2);transform-origin:bottom left}
+#rsp::after{content:"";position:absolute;left:24px;bottom:-8px;width:14px;height:14px;background:var(--card);border-right:1px solid var(--rose);border-bottom:1px solid var(--rose);transform:rotate(45deg)}
+@keyframes rpop{from{opacity:0;transform:scale(.85) translateY(10px)}}
+#rsp h4{font:700 20px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 26px 8px 0;color:var(--gold)}
+#rsp p{font-size:15px;line-height:1.4;margin:0 0 10px}
+#rsp .rx{position:absolute;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:var(--line);color:var(--ink);cursor:pointer}
+#rsp .rso{display:block;width:100%;text-align:left;margin:0 0 7px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0002;color:var(--ink);font:500 14.5px Jost,system-ui,sans-serif;cursor:pointer}
+#rsp .rso.f{border-color:var(--rose);background:linear-gradient(135deg,#e07a9833,#0000)}
+#rsp .rnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rsp .rnav button{border:1px solid var(--rose);background:none;color:var(--ink);border-radius:99px;padding:7px 14px;font:500 14px Jost,system-ui,sans-serif;cursor:pointer}
+#rsp .rnav button.n{background:var(--rose);color:#fff}
+#rsp .rdt{display:flex;gap:4px}#rsp .rdt i{width:6px;height:6px;border-radius:50%;background:var(--line)}#rsp .rdt i.on{background:var(--rose);width:14px;border-radius:4px}
+#rsh{position:fixed;z-index:39;pointer-events:none;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 9999px #0007;transition:all .3s ease;animation:rglow 1.6s ease-in-out infinite}
+@keyframes rglow{50%{border-color:#fff}}
+@media (prefers-reduced-motion:reduce){#rsb,#rsb *,#rsp,#rsh{animation:none!important}}
 </style></head><body>
 <div id="splash" aria-hidden="true" class=""><style id="splash-css">
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);background:radial-gradient(ellipse at 50% 36%,#4d2536 0%,#31202a 46%,#241615 100%);color:#f3e6ea;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .8s ease,transform .8s ease,filter .8s ease}
@@ -1676,4 +1705,68 @@ init();
 </script>
 <style>#myIframe { position:absolute; top: 0px; left: 0px; } @media print {  #myIframe { min-width: 100% ;   max-width: 100%;  width: 100%;  border: none; } body {width: 21cm; height: 100%; max-width: 21cm; }  html {height: 100%; width: 21cm; max-width: 21cm;}  @page { margin: 0.4;} }</style>
 
+<script>
+/* Rosi: mascota que guía la compra, solo cuando el cliente toca su carita */
+(()=>{
+const R=document.createElement("div");R.id="rosi";
+R.innerHTML=`<div id="rsp" hidden></div><button id="rsb" type="button" aria-label="Pedir ayuda para comprar"><svg viewBox="0 0 80 98" aria-hidden="true"><rect x="37" y="72" width="6" height="26" rx="3" fill="#3f8a4d"/><ellipse class="lf" cx="22" cy="86" rx="15" ry="6.5" transform="rotate(-28 22 86)" fill="#4f9a5b"/><ellipse cx="59" cy="88" rx="14" ry="6" transform="rotate(26 59 88)" fill="#3f8a4d"/><g fill="#d63f69" stroke="#b02a52" stroke-width="1.5"><circle cx="40.0" cy="18.0" r="12.5"/><circle cx="58.8" cy="27.0" r="12.5"/><circle cx="63.4" cy="47.3" r="12.5"/><circle cx="50.4" cy="63.6" r="12.5"/><circle cx="29.6" cy="63.6" r="12.5"/><circle cx="16.6" cy="47.3" r="12.5"/><circle cx="21.2" cy="27.0" r="12.5"/></g><circle cx="40" cy="42" r="22" fill="#ffc2d1"/><g class="ey" fill="#3b1a24"><ellipse cx="32.5" cy="40" rx="2.8" ry="3.7"/><ellipse cx="47.5" cy="40" rx="2.8" ry="3.7"/></g><g fill="#fff"><circle cx="33.4" cy="38.6" r="1"/><circle cx="48.4" cy="38.6" r="1"/></g><g fill="#ff8fa9" opacity=".75"><circle cx="26.5" cy="48" r="3.6"/><circle cx="53.5" cy="48" r="3.6"/></g><path d="M34.5 48q5.5 6.5 11 0z" fill="#c2284f" stroke="#3b1a24" stroke-width="1.6" stroke-linejoin="round"/></svg><small>Ayuda</small></button><div id="rsh" hidden></div>`;
+document.body.appendChild(R);
+const $r=s=>R.querySelector(s),P=$r("#rsp"),H=$r("#rsh"),B=$r("#rsb");
+document.body.appendChild(H);
+const TOURS={
+ buy:{t:"Cómo hacer mi compra",s:[
+  {q:".cstrip",x:"Elige una categoría aquí arriba, o escribe en el buscador lo que quieres encontrar."},
+  {q:"#grid .card .ph",x:"Toca la foto de un producto para ver todas sus fotos, el video y su descripción."},
+  {q:"#grid .card .wa",x:"Cuando te guste, toca este icono verde de WhatsApp para empezar tu pedido."},
+  {x:"Completa «Arma tu pedido»: color, dedicatoria, fecha y horario de entrega, si es a domicilio o retiro, y tu nombre."},
+  {x:"Elige cuánto pagas hoy: un abono (25% o 50%) o el pago completo. Si abonas, el saldo se paga al recibir tu pedido."},
+  {x:"Haz tu depósito o transferencia, sube la foto de tu comprobante y listo: nosotros lo verificamos 🌹"}]},
+ pay:{t:"Cómo pagar o reservar",s:[
+  {x:"Elige cuánto quieres pagar hoy: un abono (25% o 50%) o el pago completo."},
+  {q:"[data-k]",x:"Aquí están los datos de la cuenta. Toca «Copiar» para copiar el número y haz tu depósito o transferencia."},
+  {q:"[data-xa=rv]",x:"Después toca «Ya pagué: subir mi comprobante» y adjunta la foto de tu comprobante."},
+  {x:"Con eso queda registrada tu reserva. Puedes revisarla cuando quieras en «Mis reservas»."}]},
+ track:{t:"Cómo seguir mi pedido",s:[
+  {q:"[data-xa=mine]",x:"En «Mi pedido» ves en qué estado va: recibido, preparando, en camino o entregado. Aparece cuando ya hiciste una reserva."},
+  {q:"[data-xa=rdr]",x:"En «Mis reservas» revisas tus reservas y el estado de tu comprobante."}]},
+ form:{t:"Arma tu pedido",s:[
+  {q:"#ord .oc",x:"Toca el color o la opción que prefieres."},
+  {q:"#od-ded",x:"Escribe tu dedicatoria si quieres que vaya en una tarjeta. Es opcional."},
+  {q:"#od-fecha",x:"Elige la fecha en que necesitas tu pedido."},
+  {x:"Marca el horario que prefieres y si lo recibes a domicilio o lo retiras. Si es a domicilio, escribe tu dirección o sector."},
+  {q:"#od-nom",x:"Escribe tu nombre."},
+  {x:"Cuando termines, toca el botón de abajo para continuar y elegir cuánto pagas."}]},
+ det:{t:"Detalle del producto",s:[
+  {q:"[data-a=st]",x:"Aquí ves las fotos y el video. Toca la foto o «Ver fotos y video» para verlos en pantalla completa."},
+  {q:"[data-a=dc]",x:"Para pedirlo, cierra con la ✕ y toca el icono verde de WhatsApp en la tarjeta del producto."}]}
+};
+let st=null,cur=null;
+const ctx=()=>{try{if(typeof dv!=="undefined"&&dv&&ovs.includes("det")){if(ds===1&&od)return "form";if(ds===2)return["pay",0];if(ds===3)return["pay",1];return "det";}}catch(e){}return null;};
+function spot(q){const el=q&&document.querySelector(q);cur=null;H.hidden=true;if(!el||(!el.offsetParent&&getComputedStyle(el).position!=="fixed"))return;cur=el;try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}setTimeout(place,420);}
+function place(){if(!cur||!cur.isConnected){H.hidden=true;return;}const r=cur.getBoundingClientRect();if(!r.width){H.hidden=true;return;}Object.assign(H.style,{left:r.left-6+"px",top:r.top-6+"px",width:r.width+12+"px",height:r.height+12+"px"});H.hidden=false;}
+addEventListener("scroll",()=>{if(cur)requestAnimationFrame(place);},true);addEventListener("resize",place);
+function talk(){B.classList.remove("talk");void B.offsetWidth;B.classList.add("talk");}
+function close(){P.hidden=true;H.hidden=true;cur=null;st=null;}
+function menu(){
+  st=null;spot();const c=ctx(),k=Array.isArray(c)?c[0]:c;
+  P.innerHTML=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button><h4>¡Hola! Soy Rosi 🌹</h4><p>¿En qué te ayudo?</p>${c?`<button class="rso f" data-r="ctx">👉 Ayúdame con este paso</button>`:""}<button class="rso" data-r="t:buy">🛍️ Cómo hacer mi compra</button><button class="rso" data-r="t:pay">💳 Cómo pagar o reservar</button><button class="rso" data-r="t:track">📦 Cómo seguir mi pedido</button>`;P.hidden=false;talk();
+}
+function draw(){
+  const T=TOURS[st.k],n=T.s.length,s=T.s[st.i];
+  P.innerHTML=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button><h4>${T.t}</h4><p>${s.x}</p><div class="rnav"><button data-r="b">${st.i?"← Atrás":"☰ Menú"}</button><span class="rdt">${T.s.map((_,j)=>`<i class="${j===st.i?"on":""}"></i>`).join("")}</span><button class="n" data-r="n">${st.i===n-1?"Listo ✓":"Siguiente →"}</button></div>`;
+  P.hidden=false;talk();spot(s.q);
+}
+function go(k,i){st={k,i:i||0};draw();}
+B.addEventListener("click",()=>{if(!P.hidden){close();return;}menu();});
+P.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const a=b.dataset.r;
+  if(a==="x")close();
+  else if(a==="ctx"){const c=ctx();Array.isArray(c)?go(c[0],c[1]):go(c);}
+  else if(a.startsWith("t:"))go(a.slice(2));
+  else if(a==="b"){st.i?(st.i--,draw()):menu();}
+  else if(a==="n"){if(st.i<TOURS[st.k].s.length-1){st.i++;draw();}else{P.innerHTML=`<button class="rx" data-r="x" aria-label="Cerrar">✕</button><h4>¡Listo! 🎉</h4><p>Cuando necesites ayuda otra vez, toca mi carita. ¡Que disfrutes tu detalle!</p><button class="rso" data-r="m">☰ Ver el menú de ayuda</button>`;spot();talk();}}
+  else if(a==="m")menu();
+});
+setInterval(()=>{let h=false;try{h=!!edit;}catch(e){}if(!h&&document.querySelector(".story,.x-disc,#force,#apkwall,#splash,.rvview"))h=true;R.hidden=h;if(h&&!P.hidden)close();},700);
+})();
+</script>
 </body></html>
