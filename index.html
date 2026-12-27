@@ -398,6 +398,10 @@ header{position:relative;padding-top:74px}
 .sdt{position:absolute;left:0;right:0;bottom:9px;z-index:1;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .sdt i{width:6px;height:6px;border-radius:99px;background:#fff7;box-shadow:0 1px 4px #0006;transition:width .35s,background .35s}
 .sdt i.on{width:17px;background:#fff}
+
+/* icono de WhatsApp en la tarjeta */
+.card .wa{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:pointer}
+.card .wa svg{width:22px;height:22px}
 </style></head><body>
 <div id="splash" aria-hidden="true" class=""><style id="splash-css">
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);background:radial-gradient(ellipse at 50% 36%,#4d2536 0%,#31202a 46%,#241615 100%);color:#f3e6ea;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .8s ease,transform .8s ease,filter .8s ease}
@@ -705,6 +709,7 @@ function pager(total,per){
   const from=pg*per+1,to=Math.min(total,(pg+1)*per);
   el.innerHTML=`<div class="pbar"><button class="pb" data-a="pg" data-n="${pg-1}" ${pg===0?"disabled":""} aria-label="Página anterior">‹</button>${nums.map(n=>n==="…"?`<span class="pdots">…</span>`:`<button class="pb ${n===pg?"on":""}" data-a="pg" data-n="${n}" ${n===pg?'aria-current="page"':""}>${n+1}</button>`).join("")}<button class="pb" data-a="pg" data-n="${pg+1}" ${pg===pages-1?"disabled":""} aria-label="Página siguiente">›</button></div><div class="pinfo">Mostrando ${from}–${to} de ${total}</div>`;
 }
+const WAI=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 /* ===== Portadas con fotos que se deslizan ===== */
 const slPics=i=>[i.img,...(i.imgs||[])].filter(Boolean);
 const slx=i=>{const P=slPics(i);if(P.length<2)return "";const b=u=>`background-image:url('${esc(u)}')`;
@@ -734,7 +739,7 @@ function grid(){
     const LK=lkSet(),msg=encodeURIComponent("Hola, quiero cotizar: "+i.name+"\n"+BASE+i.id);
     return `<article class="card${_ga?" cin":""}" style="--k:${k}"><div class="ph${i.ok?"":" sold"}" data-v="${i.id}" ${i.img?`style="background-image:url('${esc(i.img)}')"`:""}>${i.img?"":"🌹"}${slx(i)}${tagHtml(i)}</div>${cld()?`<button class="lk${LK.has(i.id)?" on":""}" data-xa="lk" data-n="${i.id}" aria-label="Me gusta">${LK.has(i.id)?"♥":"♡"}</button>`:""}
     <div class="b"><small>${esc(i.cat)}</small><h3 data-v="${i.id}">${esc(i.name)}</h3><p>${esc(i.desc)}</p>
-    <div class="r"><b>${i.price>0?"$"+Number(i.price).toFixed(2):"Consultar"}</b></div>
+    <div class="r"><b>${i.price>0?"$"+Number(i.price).toFixed(2):"Consultar"}</b>${i.ok?`<button class="wa" data-xa="cwa" data-n="${i.id}" aria-label="Pedir este detalle">${WAI}</button>`:""}</div>
     ${edit?`<div class="r"><button class="btn s o" data-e="${i.id}">Editar</button><button class="btn s o" data-d="${i.id}">Eliminar</button></div>`:""}</div></article>`}).join(""):`<div class="empty">No hay productos todavía.</div>`;
   _ga=0;slInit();
 }
@@ -1014,7 +1019,7 @@ function detail(){
     if(ds===1&&od)stg=orderForm(i);
     else if(ds===2)stg=i.price>0?`<div class="rsvb" id="stg"><b>Reserva o paga ahora</b><small>Elige cuánto quieres pagar hoy</small><div class="rsvo">${PCTS.map(x=>`<button class="btn ${x===100?"g":x===50?"":"o"}" data-a="dsp" data-p="${x}">${x===100?"Pagar completo":"Abonar "+x+"%"}<small>${money(i.price*x/100)}</small></button>`).join("")}</div><p class="dnote">Si eliges abono, el saldo restante se cancela al recibir el producto.</p><button class="btn s o" data-a="dsb">← Volver</button></div>`:`<div class="rsvb" id="stg"><b>Reserva o paga ahora</b><small>Este detalle aún no tiene un precio publicado. Vuelve pronto.</small><button class="btn s o" data-a="dsb">← Volver</button></div>`;
     else if(ds===3)stg=`<div class="dpay" id="stg"><b>Cómo pagar</b><div>Valor: <b>${pr}</b> · ${dpc===100?"Pago completo":"Abono "+dpc+"%"}</div><div class="rvbig2">Transfiere<b>${money(rsvAb(i.price,dpc))}</b></div>${dpc<100?`<p class="dnote">El saldo restante de <b>${money(i.price-rsvAb(i.price,dpc))}</b> se cancela al recibir el producto.</p>`:""}${accts}<small>Cuando pagues, sube la foto de tu comprobante. Después podrás enviar tu pedido por WhatsApp.</small><button class="btn g" data-xa="rv" data-n="${i.id}" data-p="${dpc}">📎 Ya pagué: subir mi comprobante</button><button class="btn s o" data-a="dsb2">← Cambiar monto</button></div>`;
-    else{const mk=rsvList().findIndex(x=>x.pid===i.id);stg=(mk>=0?`<div class="osent"><b>✓ Ya registraste una reserva de este detalle</b><button class="btn s o" data-xa="rvo" data-n="${mk}">Ver mi reserva</button></div>`:"")+`<button class="btn" data-a="dp">Quiero este detalle</button>`;}
+    else{const mk=rsvList().findIndex(x=>x.pid===i.id);stg=(mk>=0?`<div class="osent"><b>✓ Ya registraste una reserva de este detalle</b><button class="btn s o" data-xa="rvo" data-n="${mk}">Ver mi reserva</button></div>`:"");}
   }
   const mini=`<div class="dmini"><span class="dmi" ${cur?`style="background-image:url('${esc(cur)}')"`:""}>${cur?"":"🌹"}</span><div><b>${esc(i.name)}</b><small>${pr||"Consultar precio"}</small></div></div><div class="dsteps">${["Tu pedido","Monto","Pago"].map((t,k)=>`<span class="${ds-1===k?"on":ds-1>k?"ok":""}"><i>${k+1}</i>${t}</span>`).join("")}</div>`;
   return `<div class="mask" data-a="dx"><div class="mod det"><button class="btn s o dclose" data-a="dc" aria-label="Cerrar">✕</button>
@@ -1024,7 +1029,7 @@ function detail(){
   <div>${i.ok?"✓ Disponible":"Agotado por el momento"}</div>
   <p class="ddesc">${esc(i.desc)||"Personalízalo a tu gusto al pedirlo: color, dedicatoria y más."}</p>`}
   ${stg}
-  ${wiz||!i.ok?"":`<p class="dnote">¿Quieres cambiar colores o personalizarlo? Toca «Quiero este detalle» y cuéntanos tus cambios en el formulario.</p>`}</div></div>`;
+  </div></div>`;
 }
 function form(){
   const i=ed;
@@ -1596,6 +1601,7 @@ document.addEventListener("click",e=>{
   else if(a==="rvq"){const x=rsvList()[+n];if(!x)return;dlg({title:"¿Quitar esta reserva de tu lista?",text:"Solo se quita de este dispositivo.",yes:"Quitar"}).then(y=>{if(!y)return;try{localStorage.setItem("ea_rsv",JSON.stringify(rsvList().filter(z=>z.code!==x.code)));}catch(e){}if((lsg("ea_trk")||"").split(".")[0]===rsvTrk(x).split(".")[0])lss("ea_trk","");openRdr();});}
   else if(a==="cldkey")cldKeyDlg();
   else if(a==="lks0")openLks();
+  else if(a==="cwa"){dv=n;gi=0;os=0;od=null;ds=0;dp=true;if(S.cfg.wa){os=1;od=newOd();ds=1;}else ds=2;if(!ovs.includes("det"))ovOpen("det");dstage();}
   else if(a==="lk"){const st=lkSet(),on=!st.has(n);on?st.add(n):st.delete(n);lss("ea_lk",JSON.stringify([...st]));t.classList.toggle("on",on);t.textContent=on?"♥":"♡";lkSend(n,on);}
   else if(a==="cmps0")openCmps();
   else if(a==="cmpo")cmpOpen(n,t.dataset.u);
